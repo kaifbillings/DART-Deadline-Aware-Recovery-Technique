@@ -38,3 +38,16 @@ Example on the Mac, without any remote helper:
 ```
 
 On the configured Mac environment, package installation uses `.bootstrap/bin/uv pip install --python .venv/bin/python -e ".[dataset]"` rather than pip inside the runtime environment. SciPy is already installed there.
+
+## Verified installation (2026-10-14)
+
+Both official archive MD5 checks passed on the Mac. Preparation confirmed 50,000
+images, 1,000 classes, and 50 images per class. The manifest is located at:
+`/Users/kaibillings/Projects/DART/data/imagenet/validation_manifest.json`.
+
+A native MPS ResNet50 local-only smoke run used 32 distinct seeded images: all
+32 completed before the one-second deadline, 23 predictions were correct, and
+retained activation bytes ended at zero. This small development sample verifies
+label plumbing and metric computation, not full-dataset accuracy or recovery gain.
+Report: `results/imagenet-local-smoke.json` (also retrieved to the Windows repo).
+Manifest SHA256: `c574bbc138d0da3e47d2349240724f202488b1dbdb46270f38f52ab5b52764a4`.

@@ -85,3 +85,12 @@ Orin CUDA correctness, Orin-to-Mac equivalence, useful split speedup, source GPU
 memory/thermal limits, calibrated network outages, and statistically supported
 recovery benefit remain unmeasured. The open-loop runner is a prototype; shared
 reconnection and frozen calibration/evaluation partitions remain to be completed.
+
+## Labeled data readiness (2026-10-14)
+
+The official validation images and devkit passed their published checksums and
+were prepared on the Mac (50,000 images / 1,000 classes). A 32-image native MPS
+local-only smoke test at revision `558b981` completed all requests before deadline
+and classified 23 correctly. Ground-truth labels now feed J directly. This is
+only an integration check; no full-ImageNet or Orin recovery result is claimed.
+See DATASET.md for paths and manifest provenance.
