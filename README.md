@@ -11,6 +11,10 @@ manifests, and source-monotonic timing records. ResNet18 is the default; ResNet5
 is supported for the next stage. No recovery controller or performance benefit
 is claimed by this implementation.
 
+Windows CPU and native Mac MPS correctness checks now pass, including a real-image
+Windows-prefix/Mac-suffix test at all three split points. The Orin is still pending.
+See the [validation record](docs/VALIDATION.md) for exact evidence and limitations.
+
 ## Local Windows setup
 
 Use Python 3.10 or newer with a compatible PyTorch build; the initial validation

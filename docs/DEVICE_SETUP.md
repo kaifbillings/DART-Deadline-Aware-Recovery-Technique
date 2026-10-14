@@ -1,7 +1,14 @@
 # Device setup and SSH deployment
 
-The Orin is not yet available. Mac access requires a verified SSH host and working
-authentication. Windows CPU testing validates protocol and partitioning only.
+The Orin is not yet available. Native MPS and Windows-to-Mac correctness checks
+have passed on a small input set; see [validation](VALIDATION.md). The Mac project
+is installed in `~/Projects/DART`, with Python at `.venv/bin/python`.
+
+The Mac had only system Python 3.9.6, so an isolated `.bootstrap` environment was
+used to install uv and provision Python 3.12.15 for `.venv`. System Python was not
+replaced. Mac PyTorch/torchvision versions are 2.9.1/0.24.1. Source was transferred
+using a Git bundle over SSH because GitHub credentials were not configured on the
+Mac. Its current Git origin is that bundle, not an authenticated GitHub remote.
 
 ## Access
 
@@ -10,6 +17,12 @@ configure an SSH key through the normal local authentication process. Do not put
 passwords, private keys, local addresses, or personal SSH configuration in Git.
 Verify host fingerprints before accepting them. Example aliases in your own SSH
 config are `dart-mac` and `dart-orin`; these are placeholders, not configured hosts.
+
+The supplied Windows setup script installs a dedicated public key. If the key has
+a passphrase, enable/start the Windows `ssh-agent` service and load it with
+`ssh-add` in your own terminal. Automated commands use the dedicated key with
+`-i` and `-o IdentitiesOnly=yes`; without those options the non-default filename
+may not be selected. No password or private key belongs in the repository.
 
 Clone the repository separately on each device and check out the same revision.
 Create a local Python virtual environment with `python3 -m venv .venv`. On macOS,
