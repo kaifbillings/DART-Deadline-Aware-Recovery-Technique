@@ -26,6 +26,13 @@ already extracted. If extraction is interrupted, inspect the partial directory
 before retrying; the final count check prevents a partial corpus being accepted.
 
 The manifest is an inventory, not a frozen experimental partition. Select and
-record disjoint calibration/evaluation image IDs before tuning. Existing recovery
-commands accept one `--image` and `--label`; multi-image manifest-driven trials
-still need integration. Full-corpus accuracy is not implied by preparing the data.
+record disjoint calibration/evaluation image IDs before tuning. The open-loop development harness accepts `--manifest data/imagenet/validation_manifest.json`
+and `--max-images 32`; it selects a reproducible random subset using `--seed`,
+preloads it, and cycles through those images. This is a functional check, not a
+frozen experimental partition or full-corpus evaluation. Full-corpus accuracy is not implied by preparing the data.
+
+Example on the Mac, without any remote helper:
+
+```sh
+.venv/bin/python -m dart.queued --model resnet50 --device mps --policy local --manifest data/imagenet/validation_manifest.json --max-images 32 --rate 5 --duration 4 --deadline-ms 1000 --output results/imagenet-local-smoke.json
+```

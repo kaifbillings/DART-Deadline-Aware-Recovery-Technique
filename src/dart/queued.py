@@ -84,7 +84,7 @@ class LocalQueue:
             job.cancelled = True
 
 
-async def execute(args, model, costs, inputs):
+async def execute(args, model, costs, inputs, labels=None, image_ids=None):
     local = LocalQueue()
     worker = asyncio.create_task(local.worker())
     net_pool = ThreadPoolExecutor(max_workers=args.max_live)
@@ -119,7 +119,10 @@ async def execute(args, model, costs, inputs):
             admitted = pending < args.max_live
             registry.submit(key, deadline, admitted)
             record = {"request_id": key, "arrival": arrival, "actual_submission": time.perf_counter(),
-                      "deadline": deadline, "label": args.label, "attempts": [], "queue_samples": []}
+                      "deadline": deadline,
+                      "label": labels[i % len(inputs)] if labels is not None else args.label,
+                      "image_id": image_ids[i % len(inputs)] if image_ids is not None else args.image if hasattr(args, "image") else None,
+                      "attempts": [], "queue_samples": []}
             state = {"key": key, "record": record, "prefix": None, "local": None,
                      "remote": None, "owner": False, "terminal": not admitted,
                      "consumed": set(), "failed": False}
@@ -257,25 +260,37 @@ def main():
     p.add_argument("--split", choices=["layer1", "layer2", "layer3"], default="layer2")
     p.add_argument("--image")
     p.add_argument("--label", type=int)
+    p.add_argument("--manifest", help="Prepared ImageNet manifest; development subset only")
+    p.add_argument("--dataset-root", help="Override manifest parent for relocated data")
+    p.add_argument("--max-images", type=int, default=32)
     p.add_argument("--output", default="results/queued.json")
     args = p.parse_args()
     if (args.max_live < 1 or args.max_live > 16 or args.deadline_ms <= 0
             or any(not math.isfinite(v) or v < 0 for v in (args.rate, args.duration, args.deadline_ms,
                      args.fixed_ms, args.margin_ms, args.transport_timeout))
             or args.rate == 0 or args.duration == 0 or args.transport_timeout == 0
-            or args.activation_limit_bytes < 0
+            or args.activation_limit_bytes < 0 or args.max_images < 1
+            or (args.manifest and (args.image or args.label is not None))
             or (args.label is not None and (not args.image or not 0 <= args.label < 1000))):
         p.error("max-live must be 1..16 and deadline positive")
     configure(".cache/torch")
     model = SplitResNet(args.model, args.weights, device_for(args.device))
-    x = model.input(args.image, args.seed)
+    labels, image_ids = None, None
+    if args.manifest:
+        from .dataset import load_records
+        records = load_records(args.manifest, args.dataset_root, args.max_images, args.seed)
+        inputs = [model.input(path, args.seed) for path, _, _ in records]
+        labels = [label for _, label, _ in records]
+        image_ids = [image_id for _, _, image_id in records]
+    else:
+        inputs = [model.input(args.image, args.seed + i) for i in range(8)]
+    x = inputs[0]
     activation = model.prefix(x, args.split).cpu()
     costs = {name: measure(fn, model.device, 3, 10)["p95_ms"] / 1000 for name, fn in (
         ("full", lambda: model.full(x).cpu()),
         ("prefix", lambda: model.prefix(x, args.split).cpu()),
         ("suffix", lambda: model.suffix(activation, args.split).cpu()))}
-    inputs = [model.input(args.image, args.seed + i) for i in range(8)]
-    report = asyncio.run(execute(args, model, costs, inputs))
+    report = asyncio.run(execute(args, model, costs, inputs, labels, image_ids))
     write_json(args.output, report)
     print(report["summary"])
 

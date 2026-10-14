@@ -12,6 +12,10 @@ def arrivals(rate, duration, seed, mode="fixed"):
         raise ValueError("Positive finite rate and duration required")
     if mode not in ("fixed", "bursty"):
         raise ValueError("Unknown arrival mode")
+    if mode == "fixed":
+        if rate * duration > 1_000_000:
+            raise ValueError("Trace exceeds one million requests")
+        return [i / rate for i in range(math.ceil(rate * duration)) if i / rate < duration]
     rng = random.Random(seed)
     result = []
     current = 0.0
@@ -19,7 +23,7 @@ def arrivals(rate, duration, seed, mode="fixed"):
         result.append(current)
         # Bursty mode uses a seeded mixture of short/long interarrival times.
         # Expected interval = 0.8 * 0.25/rate + 0.2 * 4/rate = 1/rate.
-        current += (1 / rate if mode == "fixed" else (.25 if rng.random() < .8 else 4) / rate)
+        current += (.25 if rng.random() < .8 else 4) / rate
         if len(result) > 1_000_000:
             raise ValueError("Trace exceeds one million requests")
     return result

@@ -1,5 +1,7 @@
 """Verify official ILSVRC2012 archives and prepare a portable labeled manifest."""
 import argparse
+import json
+import random
 from collections import Counter
 from pathlib import Path
 
@@ -8,6 +10,28 @@ from torchvision.datasets.imagenet import ARCHIVE_META
 from torchvision.datasets.utils import check_integrity
 
 from .runtime import write_json
+
+
+def load_records(manifest, root=None, limit=32, seed=0):
+    """Read a bounded development subset; never infer labels from predictions."""
+    path = Path(manifest).resolve()
+    base = Path(root).expanduser().resolve() if root else path.parent
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("dataset") != "ILSVRC2012 validation" or limit < 1:
+        raise ValueError("Expected an ILSVRC2012 manifest and positive image limit")
+    selected = random.Random(seed).sample(data["records"], min(limit, len(data["records"])))
+    if not selected:
+        raise ValueError("Empty manifest")
+    result = []
+    for record in selected:
+        image = (base / record["path"]).resolve()
+        if not image.is_relative_to(base) or not image.is_file():
+            raise ValueError("Image must exist inside the dataset root")
+        label = record["label"]
+        if type(label) is not int or not 0 <= label < 1000:
+            raise ValueError("Invalid ImageNet class index")
+        result.append((str(image), label, record["path"]))
+    return result
 
 
 def prepare(root):

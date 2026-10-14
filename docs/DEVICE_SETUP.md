@@ -71,6 +71,6 @@ environment manifests, and the source-clock result log. Never claim that the
 local loopback tests establish CUDA/MPS equivalence.
 
 The service is an unauthenticated research protocol. It binds to localhost by
-default; use an SSH tunnel or trusted isolated lab network. It deliberately serves
-one active connection and serial requests in milestone 1. Bounded concurrent
-queues, activation retention, cancellation, and recovery are later milestones.
+default; use an SSH tunnel or trusted isolated lab network. It accepts up to 16 concurrent connections while one worker serializes GPU
+execution. Source activation retention and recovery are implemented as development
+harnesses; cancellation of running work remains logical rather than preemptive.
