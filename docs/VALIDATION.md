@@ -55,10 +55,33 @@ The sample image stays outside Git and was obtained from
 https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg.
 The temporary helper and SSH tunnel are stopped after testing.
 
+## Recovery development and ResNet50 checks (2026-10-14)
+
+- 30 tests passed on Windows CPU and the native Mac environment. Coverage includes
+  stage equivalence, framing, concurrent completion races, activation leases,
+  deadline/queue rules, late results, explicit disconnect, capacity rejection,
+  open-loop accounting, manifest labels, and arrival end boundaries.
+- Pretrained ResNet50 passed nine local comparisons on each device and twelve
+  Windows-prefix/Mac-MPS-suffix comparisons (nine synthetic, three real-image),
+  covering all three splits at the original tolerance.
+- ResNet50 checkpoint state SHA256:
+  `68aa0468cf50a9e2b3d28d44e7e0109f4b4af01ca6670d203ef04ad256ad40ee`.
+- Both devices produced warm full/prefix/suffix/copy profiles, retained as raw
+  samples in `results/*resnet50-profile.json`. These are development costs.
+- All six open-loop policy paths were exercised against a Mac helper delaying
+  responses by 1.5 seconds. Final runs each submitted ten requests at 5/s,
+  with a one-second deadline and four live slots. All reports accounted for every
+  submission and ended with zero retained activation bytes. Returned predictions
+  agreed with the sample's reference prediction. No ground-truth accuracy was
+  inferred from that agreement; J remains null for these unlabeled runs.
+- Reports: `results/mac-cross-resnet50-*.json`, `results/mac-queued-*.json`.
+  Source final policy runs used revision `ea72d6a`; helper code was loaded at
+  `aa53b69` (helper implementation unchanged). These are functional tests with
+  application-level delay and an SSH tunnel, not paired research comparisons.
+
 ## Not established yet
 
-Orin CUDA correctness, Orin-to-Mac equivalence, broad image-suite correctness,
-ImageNet accuracy, useful split speedup, memory/thermal profiles, deadline recovery,
-concurrent request scheduling, and fault tolerance have not been measured.
-Synthetic input success is not a classification-accuracy result. Timing records
-are correctness diagnostics without the later experiment's warm-up/paired design.
+Orin CUDA correctness, Orin-to-Mac equivalence, useful split speedup, source GPU
+memory/thermal limits, calibrated network outages, and statistically supported
+recovery benefit remain unmeasured. The open-loop runner is a prototype; shared
+reconnection and frozen calibration/evaluation partitions remain to be completed.

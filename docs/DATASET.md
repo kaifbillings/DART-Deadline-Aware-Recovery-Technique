@@ -36,3 +36,5 @@ Example on the Mac, without any remote helper:
 ```sh
 .venv/bin/python -m dart.queued --model resnet50 --device mps --policy local --manifest data/imagenet/validation_manifest.json --max-images 32 --rate 5 --duration 4 --deadline-ms 1000 --output results/imagenet-local-smoke.json
 ```
+
+On the configured Mac environment, package installation uses `.bootstrap/bin/uv pip install --python .venv/bin/python -e ".[dataset]"` rather than pip inside the runtime environment. SciPy is already installed there.

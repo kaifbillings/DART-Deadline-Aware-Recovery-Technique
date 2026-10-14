@@ -53,8 +53,9 @@ measured development suffix p95 and explicit margin; none is a hard guarantee.
 The separate `dart.queued` prototype implements open-loop arrivals, bounded admission,
 a serialized FIFO source executor, queued-job cancellation, and queue-aware trigger
 recomputation. It is a functional stress harness, not yet the final experiment runner.
-A common reconnection state machine and frozen-profile/manifest-driven trials remain
-to be integrated. No queue-aware performance improvement is claimed.
+A common reconnection state machine, frozen profile loading, and held-out trial
+partitions remain to be integrated. Manifest-based labeled development inputs are
+available in `dart.queued`; see DATASET.md. No queue-aware performance improvement is claimed.
 
 Cancellation is logical completion/expiry; running attempts are drained. Failed
 remote responses leave remote compute unknown rather than counted as zero. The
@@ -70,7 +71,7 @@ intentionally avoids offload buffers; all continuation policies share their limi
 2. Profile the real source and wired transport; choose split, queue limits, and
    justified timing percentiles. Do not intentionally slow local execution.
 3. Extend the open-loop prototype with shared reconnection state, frozen profiles,
-   manifest-driven inputs, and verified fault trace execution. Test on the actual
+   held-out manifest partitions, and verified fault trace execution. Test on the actual
    source GPU; software integration is not completed merely by having hardware.
 4. Add scoped bidirectional Linux traffic control and verify observed impairment;
    preserve a management path. Application delay hooks do not substitute for it.

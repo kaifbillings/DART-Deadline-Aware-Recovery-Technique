@@ -18,7 +18,7 @@ from .planning import arrivals
 from .policies import POLICIES, AdaptiveTimeout, queue_delay, trigger_at
 from .profile import measure
 from .recovery import remote_attempt
-from .runtime import configure, device_for, manifest, sync, write_json
+from .runtime import configure, device_for, manifest, sync, write_json, file_hash
 
 
 @dataclass
@@ -291,6 +291,8 @@ def main():
         ("prefix", lambda: model.prefix(x, args.split).cpu()),
         ("suffix", lambda: model.suffix(activation, args.split).cpu()))}
     report = asyncio.run(execute(args, model, costs, inputs, labels, image_ids))
+    report["input_manifest_sha256"] = file_hash(args.manifest) if args.manifest else None
+    report["preprocessing"] = str(model.weight_spec.transforms()) if args.manifest or args.image else "seeded synthetic tensors"
     write_json(args.output, report)
     print(report["summary"])
 
