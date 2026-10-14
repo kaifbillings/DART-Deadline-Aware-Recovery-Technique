@@ -9,6 +9,9 @@ description = "Deadline-aware recovery research: split inference correctness sca
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "Pillow>=9"]
 
+[project.optional-dependencies]
+dataset = ["scipy>=1.10"]
+
 [project.scripts]
 dart = "dart.cli:main"
 

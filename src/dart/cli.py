@@ -43,8 +43,12 @@ def main(argv=None):
     parser.add_argument("--rtol", type=float, default=1e-3)
     parser.add_argument("--output", default="results/report.json")
     parser.add_argument("--ready-file", help="Helper writes actual bound port after model loads")
+    parser.add_argument("--response-delay-ms", type=float, default=0,
+                        help="Helper-only response delay test hook, not network emulation")
+    parser.add_argument("--fault-mode", choices=["none", "disconnect-before", "disconnect-after"], default="none")
     args = parser.parse_args(argv)
     if (args.requests < 1 or not math.isfinite(args.timeout) or args.timeout <= 0
+            or not math.isfinite(args.response_delay_ms) or args.response_delay_ms < 0
             or any(not math.isfinite(x) or x < 0 for x in (args.atol, args.rtol))):
         parser.error("Positive requests/timeout and finite nonnegative tolerances required")
     configure(args.cache_dir, args.threads)
@@ -56,7 +60,8 @@ def main(argv=None):
         return 0
     model = SplitResNet(args.model, args.weights, device)
     if args.command == "helper":
-        with HelperServer((args.host, args.port), model, args.timeout) as server:
+        with HelperServer((args.host, args.port), model, args.timeout,
+                          args.response_delay_ms / 1000, args.fault_mode) as server:
             ready = {"host": args.host, "port": server.server_address[1],
                      "identity": model.identity, "environment": environment}
             if args.ready_file:

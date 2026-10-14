@@ -78,12 +78,12 @@ Device selection is explicit; the application does not silently fall back to CPU
 The helper rejects a different weight hash, split/shape mismatch, malformed frames,
 and nonfinite tensors. Binary payloads use bounded framing, not pickle.
 
-## Next gates
+## Recovery development
 
-1. Run the same correctness suite on native Mac MPS and Orin CUDA.
-2. Validate cross-device predictions on actual images at every supported split.
-3. Profile ResNet50 and transport to select a useful fixed split.
-4. Add retained activations, bounded queues, expiry, and duplicate suppression.
-5. Add tuned timeout/immediate-continuation baselines, then the deadline controller.
+See [pre-Orin implementation](docs/PRE_ORIN.md) for profiling, six recovery policies,
+exactly-once completion, bounded activation retention, and preliminary open-loop
+execution. See [ImageNet setup](docs/DATASET.md) for the labeled validation corpus.
 
-Do not interpret single-host CPU results as evidence of Orin–M4 performance.
+Next gates are Orin CUDA correctness and profiling, calibrated network faults,
+manifest-driven trials with shared reconnection, and paired held-out evaluation.
+Do not interpret Windows/Mac functional checks as Orin performance evidence.
