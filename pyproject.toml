@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dart-inference"
+version = "0.1.0"
+description = "Deadline-aware recovery research: split inference correctness scaffold"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=9"]
+
+[project.scripts]
+dart = "dart.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

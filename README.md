@@ -1,1 +1,85 @@
-# DART-Deadline-Aware-Recovery-Technique
+# DART — Deadline-Aware Recovery Technique
+
+Research prototype for deadline-aware local continuation of split inference.
+Intended devices: **Jetson Orin Nano Super source + Apple M4 MacBook Pro helper**.
+
+## Current scope
+
+Milestone 1 scaffold: explicit checkpoint/preprocessing, complete ResNet stage
+splits, FP32 tensor transport, local-versus-remote logit comparison, environment
+manifests, and source-monotonic timing records. ResNet18 is the default; ResNet50
+is supported for the next stage. No recovery controller or performance benefit
+is claimed by this implementation.
+
+## Local Windows setup
+
+Use Python 3.10 or newer with a compatible PyTorch build; the initial validation
+environment uses Python 3.12. Create and activate a project virtual environment:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-cpu.txt
+python -m pip install -e .
+python -m dart probe --output results/environment.json
+python -m unittest discover -s tests -v
+```
+
+The user-specific development environment may have been created with the Codex
+bundled Python. A normal Python install is preferable for independent reuse.
+PyTorch is installed separately so installing this package does not replace a
+Jetson-specific runtime. Weights are downloaded to `.cache/torch`, which is ignored
+by Git. Reports and images are also ignored.
+
+## Verify the model split
+
+```powershell
+python -m dart validate --requests 3 --output results/local-resnet18.json
+python scripts/loopback_smoke.py
+```
+
+`validate` compares complete stage boundaries layer1, layer2, and layer3 against
+the unchanged full classifier. `loopback_smoke.py` starts a separate helper process
+and sends three sequential requests per split over TCP. Both default to explicit
+pretrained weights. `--weights random` runs offline deterministic tests only.
+
+Without `--image`, inputs are seeded synthetic tensors. These establish numerical
+and protocol correctness, **not ImageNet accuracy**. To exercise actual checkpoint
+preprocessing, use `--image path/to/image.jpg` with either command (or with the
+loopback script). The file hash and transforms are recorded. A passing report
+requires both logit closeness and top-1 agreement. A mismatch returns exit code 1.
+
+The comparison runs the full reference first, outside the split timing interval.
+The timing includes prefix execution through returned logits, excluding loading,
+preprocessing, connection setup, and reference computation. It is a diagnostic,
+not a warmed, independent-device performance benchmark. The helper reports its
+own execution duration; clocks are never subtracted across machines.
+
+## Manual source and helper
+
+Terminal 1:
+
+```sh
+python -m dart helper --device cpu --port 50051
+```
+
+Terminal 2:
+
+```sh
+python -m dart client --device cpu --host 127.0.0.1 --port 50051 --split layer2 --output results/client.json
+```
+
+See [device setup](docs/DEVICE_SETUP.md) for SSH, native MPS, and Jetson CUDA.
+Device selection is explicit; the application does not silently fall back to CPU.
+The helper rejects a different weight hash, split/shape mismatch, malformed frames,
+and nonfinite tensors. Binary payloads use bounded framing, not pickle.
+
+## Next gates
+
+1. Run the same correctness suite on native Mac MPS and Orin CUDA.
+2. Validate cross-device predictions on actual images at every supported split.
+3. Profile ResNet50 and transport to select a useful fixed split.
+4. Add retained activations, bounded queues, expiry, and duplicate suppression.
+5. Add tuned timeout/immediate-continuation baselines, then the deadline controller.
+
+Do not interpret single-host CPU results as evidence of Orin–M4 performance.
