@@ -1,0 +1,301 @@
+"""Open-loop source prototype with a serialized FIFO execution queue.
+
+Use for functional stress tests until hardware/data/fault calibration is frozen.
+Deadlines include scheduled-arrival lag. Each request opens its own helper socket.
+"""
+import argparse
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+import time
+import uuid
+import math
+
+from .analysis import score
+from .lifecycle import Registry, ActivationStore
+from .models import SplitResNet
+from .planning import arrivals
+from .policies import POLICIES, AdaptiveTimeout, queue_delay, trigger_at
+from .profile import measure
+from .recovery import remote_attempt
+from .runtime import configure, device_for, manifest, sync, write_json, file_hash
+
+
+@dataclass
+class Job:
+    future: object
+    fn: object
+    cost: float
+    finalize: object = None
+    cancelled: bool = False
+    started: float | None = None
+
+
+class LocalQueue:
+    def __init__(self):
+        self.queue = asyncio.Queue()
+        self.waiting = []
+        self.active = None
+        self.executor = ThreadPoolExecutor(max_workers=1)
+
+    def submit(self, fn, cost, finalize=None):
+        job = Job(asyncio.get_running_loop().create_future(), fn, cost, finalize)
+        self.waiting.append(job)
+        self.queue.put_nowait(job)
+        return job
+
+    def estimate(self):
+        active = self.active
+        return queue_delay(active.cost if active else 0,
+                           max(0, time.perf_counter() - active.started) if active else 0,
+                           [j.cost for j in self.waiting if not j.cancelled])
+
+    @staticmethod
+    def execute(job):
+        start = time.perf_counter()
+        value = job.fn()
+        return {"value": value, "started": start, "ended": time.perf_counter()}
+
+    async def worker(self):
+        while True:
+            job = await self.queue.get()
+            if job is None:
+                self.queue.task_done()
+                return
+            self.waiting.remove(job)
+            try:
+                if job.cancelled:
+                    job.future.set_result({"skipped": True})
+                else:
+                    job.started = time.perf_counter()
+                    self.active = job
+                    result = await asyncio.get_running_loop().run_in_executor(self.executor, self.execute, job)
+                    job.future.set_result(result)
+            except Exception as exc:
+                job.future.set_result({"error": str(exc)})
+            finally:
+                self.active = None
+                if job.finalize:
+                    job.finalize()
+                self.queue.task_done()
+
+    def cancel_queued(self, job):
+        if job is not None and job.started is None:
+            job.cancelled = True
+
+
+async def execute(args, model, costs, inputs, labels=None, image_ids=None):
+    local = LocalQueue()
+    worker = asyncio.create_task(local.worker())
+    net_pool = ThreadPoolExecutor(max_workers=args.max_live)
+    registry = Registry()
+    store = ActivationStore(args.activation_limit_bytes)
+    estimator = AdaptiveTimeout(mean=args.fixed_ms / 1000, deviation=0)
+    states = []
+    pending = 0
+    start = time.perf_counter()
+    run_id = str(uuid.uuid4())
+    offsets = arrivals(args.rate, args.duration, args.seed, args.arrivals)
+    # Network jobs may outlive requests. Their leases continue counting toward limits.
+    remote_tasks = []
+    remote_live = 0
+
+    async def remote_call(key, tensor, metadata):
+        nonlocal remote_live
+        try:
+            return await asyncio.get_running_loop().run_in_executor(
+                net_pool, remote_attempt, args.host, args.port, args.transport_timeout, metadata, tensor)
+        finally:
+            remote_live -= 1
+            store.release(key)
+
+    async def generate():
+        nonlocal pending
+        for i, offset in enumerate(offsets):
+            await asyncio.sleep(max(0, start + offset - time.perf_counter()))
+            key = str(i)
+            arrival = start + offset
+            deadline = arrival + args.deadline_ms / 1000
+            admitted = pending < args.max_live
+            registry.submit(key, deadline, admitted)
+            record = {"request_id": key, "arrival": arrival, "actual_submission": time.perf_counter(),
+                      "deadline": deadline,
+                      "label": labels[i % len(inputs)] if labels is not None else args.label,
+                      "image_id": image_ids[i % len(inputs)] if image_ids is not None else args.image if hasattr(args, "image") else None,
+                      "attempts": [], "queue_samples": []}
+            state = {"key": key, "record": record, "prefix": None, "local": None,
+                     "remote": None, "owner": False, "terminal": not admitted,
+                     "consumed": set(), "failed": False}
+            states.append(state)
+            if not admitted:
+                continue
+            pending += 1
+            x = inputs[i % len(inputs)]
+            if args.policy == "local":
+                state["local"] = local.submit(lambda x=x: model.full(x).cpu(), costs["full"])
+            else:
+                # Host activation retained: its reload is included in measured suffix cost.
+                state["prefix"] = local.submit(lambda x=x: model.prefix(x, args.split).cpu(), costs["prefix"])
+
+    generator = asyncio.create_task(generate())
+    while not generator.done() or pending:
+        for state in states:
+            if state["terminal"]:
+                continue
+            key, record = state["key"], state["record"]
+            now = time.perf_counter()
+            prefix = state["prefix"]
+            if prefix and prefix.future.done() and "prefix" not in state["consumed"]:
+                state["consumed"].add("prefix")
+                result = prefix.future.result()
+                if "error" in result:
+                    record["error"] = result["error"]
+                    registry.requests[key].status = "failed"
+                activation = result.pop("value", None)
+                if activation is not None and now < record["deadline"]:
+                    record["prefix_start"], record["prefix_end"] = result["started"], result["ended"]
+                    if remote_live >= args.max_live or not store.retain(key, activation):
+                        registry.requests[key].status = "rejected"
+                    else:
+                        state["owner"] = True
+                        state["offload"] = time.perf_counter()
+                        metadata = {"type": "infer", "run_id": run_id, "request_id": key,
+                                    "identity": model.identity, "split": args.split}
+                        remote_live += 1
+                        state["remote"] = asyncio.create_task(remote_call(key, store.acquire(key), metadata))
+                        remote_tasks.append(state["remote"])
+            results = []
+            for path in ("remote", "local"):
+                task = state[path].future if path == "local" and state[path] else state[path]
+                if task and task.done() and path not in state["consumed"]:
+                    state["consumed"].add(path)
+                    result = task.result()
+                    if path == "local" and "value" in result:
+                        result = dict(result)
+                        result["prediction"] = int(result.pop("value").argmax())
+                        result["compute_ms"] = (result["ended"] - result["started"]) * 1000
+                    result["path"] = path
+                    results.append(result)
+            for result in sorted(results, key=lambda r: r.get("ended", now)):
+                record["attempts"].append(result)
+                if result.get("error"):
+                    state["failed"] = True
+                elif not result.get("skipped"):
+                    registry.complete(key, result["path"], result["ended"], result["prediction"])
+                    if result["path"] == "remote":
+                        estimator.observe(result["ended"] - state["offload"])
+            registry.expire(key, now)
+            if registry.requests[key].status == "pending" and state["owner"] and state["local"] is None:
+                queue_cost = local.estimate()
+                when = trigger_at(args.policy, offload=state["offload"], deadline=record["deadline"],
+                    queue=queue_cost, suffix=costs["suffix"], margin=args.margin_ms / 1000,
+                    fixed=args.fixed_ms / 1000, adaptive=estimator.timeout, guard=.002,
+                    transport_failed=state["failed"])
+                if now >= when:
+                    record["queue_samples"].append({"time": now, "estimate": queue_cost})
+                    record["planned_trigger"], record["actual_trigger"] = when, now
+                    tensor = store.acquire(key)
+                    state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
+                                                  costs["suffix"], lambda key=key: store.release(key))
+            if registry.requests[key].status != "pending":
+                state["terminal"] = True
+                pending -= 1
+                local.cancel_queued(state["prefix"])
+                local.cancel_queued(state["local"])
+                if state["owner"]:
+                    store.release(key)
+        await asyncio.sleep(.001)
+    await generator
+    await local.queue.join()
+    await asyncio.gather(*remote_tasks)
+    # Include every late/losing completed attempt without accepting another result.
+    for state in states:
+        if state["prefix"]:
+            state["prefix"].future.result().pop("value", None)
+        for path in ("remote", "local"):
+            task = state[path].future if path == "local" and state[path] else state[path]
+            if task and path not in state["consumed"]:
+                result = dict(task.result())
+                if "value" in result:
+                    result["prediction"] = int(result.pop("value").argmax())
+                    result["compute_ms"] = (result["ended"] - result["started"]) * 1000
+                result["path"] = path
+                state["record"]["attempts"].append(result)
+                if "prediction" in result and result["prediction"] is not None:
+                    registry.complete(state["key"], path, result["ended"], result["prediction"])
+        r = registry.requests[state["key"]]
+        state["record"].update(status=r.status, prediction=r.prediction, completion=r.completion,
+                               winner=r.winner, duplicate_results=r.duplicate_results)
+    local.queue.put_nowait(None)
+    await worker
+    local.executor.shutdown()
+    net_pool.shutdown()
+    records = [s["record"] for s in states]
+    return {"run_id": run_id, "kind": "preliminary_open_loop_functional_test",
+            "configuration": vars(args), "identity": model.identity,
+            "environment": manifest(model.device), "costs_seconds": costs,
+            "records": records, "summary": score(records),
+            "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
+            "limitation": "No netem/reconnect controller; remote missing-response compute unknown; drain awaits actual compute."}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--policy", choices=POLICIES, default="deadline")
+    p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")
+    p.add_argument("--weights", choices=["random", "pretrained"], default="pretrained")
+    p.add_argument("--device", choices=["cpu", "cuda", "mps"], default="cpu")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=50051)
+    p.add_argument("--rate", type=float, default=5)
+    p.add_argument("--duration", type=float, default=3)
+    p.add_argument("--deadline-ms", type=float, default=500)
+    p.add_argument("--fixed-ms", type=float, default=50)
+    p.add_argument("--margin-ms", type=float, default=50)
+    p.add_argument("--max-live", type=int, default=8)
+    p.add_argument("--activation-limit-bytes", type=int, default=16 * 1024 * 1024)
+    p.add_argument("--transport-timeout", type=float, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--arrivals", choices=["fixed", "bursty"], default="fixed")
+    p.add_argument("--split", choices=["layer1", "layer2", "layer3"], default="layer2")
+    p.add_argument("--image")
+    p.add_argument("--label", type=int)
+    p.add_argument("--manifest", help="Prepared ImageNet manifest; development subset only")
+    p.add_argument("--dataset-root", help="Override manifest parent for relocated data")
+    p.add_argument("--max-images", type=int, default=32)
+    p.add_argument("--output", default="results/queued.json")
+    args = p.parse_args()
+    if (args.max_live < 1 or args.max_live > 16 or args.deadline_ms <= 0
+            or any(not math.isfinite(v) or v < 0 for v in (args.rate, args.duration, args.deadline_ms,
+                     args.fixed_ms, args.margin_ms, args.transport_timeout))
+            or args.rate == 0 or args.duration == 0 or args.transport_timeout == 0
+            or args.activation_limit_bytes < 0 or args.max_images < 1
+            or (args.manifest and (args.image or args.label is not None))
+            or (args.label is not None and (not args.image or not 0 <= args.label < 1000))):
+        p.error("max-live must be 1..16 and deadline positive")
+    configure(".cache/torch")
+    model = SplitResNet(args.model, args.weights, device_for(args.device))
+    labels, image_ids = None, None
+    if args.manifest:
+        from .dataset import load_records
+        records = load_records(args.manifest, args.dataset_root, args.max_images, args.seed)
+        inputs = [model.input(path, args.seed) for path, _, _ in records]
+        labels = [label for _, label, _ in records]
+        image_ids = [image_id for _, _, image_id in records]
+    else:
+        inputs = [model.input(args.image, args.seed + i) for i in range(8)]
+    x = inputs[0]
+    activation = model.prefix(x, args.split).cpu()
+    costs = {name: measure(fn, model.device, 3, 10)["p95_ms"] / 1000 for name, fn in (
+        ("full", lambda: model.full(x).cpu()),
+        ("prefix", lambda: model.prefix(x, args.split).cpu()),
+        ("suffix", lambda: model.suffix(activation, args.split).cpu()))}
+    report = asyncio.run(execute(args, model, costs, inputs, labels, image_ids))
+    report["input_manifest_sha256"] = file_hash(args.manifest) if args.manifest else None
+    report["preprocessing"] = str(model.weight_spec.transforms()) if args.manifest or args.image else "seeded synthetic tensors"
+    write_json(args.output, report)
+    print(report["summary"])
+
+
+if __name__ == "__main__":
+    main()
