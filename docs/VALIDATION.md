@@ -83,8 +83,8 @@ The temporary helper and SSH tunnel are stopped after testing.
 
 Orin CUDA correctness, Orin-to-Mac equivalence, useful split speedup, source GPU
 memory/thermal limits, calibrated network outages, and statistically supported
-recovery benefit remain unmeasured. The open-loop runner is a prototype; shared
-reconnection and frozen calibration/evaluation partitions remain to be completed.
+recovery benefit remain unmeasured. The open-loop runner remains a development implementation; frozen
+calibration/evaluation partitions and hardware validation remain to be completed.
 
 ## Labeled data readiness (2026-10-14)
 
@@ -94,3 +94,33 @@ local-only smoke test at revision `558b981` completed all requests before deadli
 and classified 23 correctly. Ground-truth labels now feed J directly. This is
 only an integration check; no full-ImageNet or Orin recovery result is claimed.
 See DATASET.md for paths and manifest provenance.
+
+
+## Reconnection and experiment execution (2026-10-16)
+
+Implementation revision: `5c57956`.
+
+- All 37 automated tests passed on Windows CPU and native Apple silicon. Coverage
+  includes health identity/nonce checks, availability generations, TCP interruption
+  and reentry, paired-plan validation, hard child timeout, and resume provenance.
+- Twelve Windows same-host pretrained ResNet50 trials passed (six policies each
+  in healthy and interrupted conditions), including unchanged resume. This initial
+  smoke preceded the additional manifest-hash check in the committed revision.
+- Twelve labeled Mac CPU-source/CPU-helper ResNet50 trials passed on the committed
+  revision, including unchanged resume. Every trial submitted five requests from
+  the same seeded development subset. J was populated from ImageNet labels.
+  These tiny same-host trials do not estimate generalization or policy superiority.
+- Twelve Windows CPU-source/Mac MPS-helper ResNet50 trials passed over an SSH
+  tunnel on the committed revision. Every trial accounted for five submissions,
+  released all retained activation bytes, and resumed without rerunning. Every
+  interrupted trial recorded available/unavailable/available and both scheduled
+  outage transitions. The temporary helper and tunnel were stopped afterward.
+- All trials used split layer2, batch one, frozen host-return profiles, and a TCP
+  disconnect proxy. Outages were 0.6–1.6 seconds in 2.5-second trials; deadlines
+  were 800 ms. No packet-level, Orin, or research-performance claim follows.
+
+Local evidence: `results/runner-smoke-20261016`,
+`results/cross-device-runner-20261016`, and
+`results/mac-labeled-runner-summary-20261016.json`.
+Full labeled evidence remains on the Mac at
+`~/Projects/DART/results/labeled-runner-smoke-20261016`.
