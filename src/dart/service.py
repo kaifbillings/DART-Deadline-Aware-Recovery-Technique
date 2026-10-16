@@ -1,7 +1,8 @@
 import socketserver
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
 
 import torch
 
@@ -30,9 +31,12 @@ class HelperServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
         self.response_delay = response_delay
         self.fault_mode = fault_mode
         self.model = model
+        self.instance_id = str(uuid.uuid4())
         self.frame_timeout = timeout
         self.environment = manifest(model.device)
         self.slots = BoundedSemaphore(16)
+        self.connection_lock = Lock()
+        self.active_connections = 0
         self.executor = ThreadPoolExecutor(max_workers=1)
         super().__init__(address, Handler)
 
@@ -41,8 +45,12 @@ class HelperServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
             self.shutdown_request(request)
             return
         try:
+            with self.connection_lock:
+                self.active_connections += 1
             super().process_request(request, client_address)
         except Exception:
+            with self.connection_lock:
+                self.active_connections -= 1
             self.slots.release()
             raise
 
@@ -50,6 +58,8 @@ class HelperServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
         try:
             super().process_request_thread(request, client_address)
         finally:
+            with self.connection_lock:
+                self.active_connections -= 1
             self.slots.release()
 
     def infer(self, tensor, split):
@@ -70,6 +80,17 @@ class Handler(socketserver.BaseRequestHandler):
         while True:
             try:
                 header, tensor = protocol.receive(self.request, self.server.frame_timeout)
+                if header.get("type") == "health":
+                    if (header.get("identity") != self.server.model.identity
+                            or not isinstance(header.get("nonce"), str)
+                            or not 0 < len(header["nonce"]) <= 128 or tuple(tensor.shape) != (1,)):
+                        raise protocol.ProtocolError("Invalid health request")
+                    with self.server.connection_lock:
+                        quiescent = self.server.active_connections == 1
+                    protocol.send(self.request, {"type": "health_result", "nonce": header["nonce"],
+                        "identity": self.server.model.identity, "instance_id": self.server.instance_id,
+                        "quiescent": quiescent}, torch.zeros(1))
+                    return
                 validate_request(header, tensor, self.server.model)
                 if self.server.fault_mode == "disconnect-before":
                     return

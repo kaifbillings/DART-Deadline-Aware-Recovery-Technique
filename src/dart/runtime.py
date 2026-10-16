@@ -50,7 +50,7 @@ def manifest(device):
         revision, dirty = None, None
     l4t = Path("/etc/nv_tegra_release")
     return {
-        "python": sys.version, "platform": platform.platform(),
+        "python": sys.version, "platform": platform.platform(), "hostname": platform.node(),
         "machine": platform.machine(), "torch": torch.__version__,
         "torchvision": torchvision.__version__, "device": str(device),
         "cuda_runtime": torch.version.cuda,

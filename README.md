@@ -85,5 +85,6 @@ exactly-once completion, bounded activation retention, and preliminary open-loop
 execution. See [ImageNet setup](docs/DATASET.md) for the labeled validation corpus.
 
 Next gates are Orin CUDA correctness and profiling, calibrated network faults,
-manifest-driven trials with shared reconnection, and paired held-out evaluation.
+held-out partitions and paired evaluation on the Orin. The reconnection monitor and
+resumable experiment runner are implemented; see [experiment runner](docs/EXPERIMENT_RUNNER.md).
 Do not interpret Windows/Mac functional checks as Orin performance evidence.

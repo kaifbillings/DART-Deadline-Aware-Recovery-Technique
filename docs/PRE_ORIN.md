@@ -52,9 +52,10 @@ It runs one request at a time, so queue delay is zero in live tests. It uses a
 measured development suffix p95 and explicit margin; none is a hard guarantee.
 The separate `dart.queued` prototype implements open-loop arrivals, bounded admission,
 a serialized FIFO source executor, queued-job cancellation, and queue-aware trigger
-recomputation. It is a functional stress harness, not yet the final experiment runner.
-A common reconnection state machine, frozen profile loading, and held-out trial
-partitions remain to be integrated. Manifest-based labeled development inputs are
+recomputation. It now supports common identity-checked reconnection probes, frozen host-return
+profiles, and scheduled TCP outages. `dart.experiment` executes paired plans with
+process timeouts, immutable resume checks, and invalid-trial exclusion. See
+EXPERIMENT_RUNNER.md. Held-out trial partitions remain to be prepared. Manifest-based labeled development inputs are
 available in `dart.queued`; see DATASET.md. No queue-aware performance improvement is claimed.
 
 Cancellation is logical completion/expiry; running attempts are drained. Failed
@@ -70,12 +71,12 @@ intentionally avoids offload buffers; all continuation policies share their limi
    PyTorch, confirm CUDA, and run all local and cross-device correctness checks.
 2. Profile the real source and wired transport; choose split, queue limits, and
    justified timing percentiles. Do not intentionally slow local execution.
-3. Extend the open-loop prototype with shared reconnection state, frozen profiles,
-   held-out manifest partitions, and verified fault trace execution. Test on the actual
-   source GPU; software integration is not completed merely by having hardware.
+3. Prepare held-out manifest partitions and validate the integrated runner on the
+   actual source GPU. TCP outage execution is implemented; packet-level verification
+   remains a separate hardware-stage requirement.
 4. Add scoped bidirectional Linux traffic control and verify observed impairment;
    preserve a management path. Application delay hooks do not substitute for it.
-5. Obtain labeled ILSVRC2012 validation access, freeze disjoint image IDs and tuning/
+5. The labeled ILSVRC2012 validation set is installed on the Mac. Freeze disjoint image IDs and tuning/
    evaluation traces, tune all baselines fairly, and freeze the representative grid.
 6. Run paired repetitions and held-out conditions, queue/overhead/margin ablations,
    restart-from-input comparison, and then the shared local-or-split selector.
