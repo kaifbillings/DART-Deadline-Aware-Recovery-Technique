@@ -17,5 +17,6 @@
   "service_gate_passed": false,
   "held_out_promotion_allowed": false,
   "helper_and_keep_awake_stopped": true,
-  "next_engineering_target": "Pre-prefix admission before resource saturation; not yet implemented"
+  "next_engineering_target": "Pre-prefix admission before resource saturation; not yet implemented",
+  "mac_report_sync": "Pending: unreachable at numeric address and hostname after verified helper/keep-awake cleanup"
 }

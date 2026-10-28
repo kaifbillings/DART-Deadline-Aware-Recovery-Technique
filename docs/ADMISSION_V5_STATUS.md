@@ -15,3 +15,5 @@ The frozen v5 configuration, profile and source hashes are in `reports/admission
 Measurement finished at approximately 12:44 p.m. Eastern on October 28, 2026. The Mac helper PID 10107 and its keep-awake child PID 10110 were verified stopped. The last verified addresses were Jetson 192.168.1.182 and Mac 192.168.1.163; recheck after any reconnect. No benchmark remains running.
 
 Next is [admission before saturation](ADMISSION_NEXT_STEPS.md), with common policy treatment and unchanged resource limits. This is proposed work, not a validated solution. No further research preference is needed: service preservation remains primary. The original device window ends at 1:16 p.m. Eastern; confirm availability before a later long campaign.
+
+Results and reports were committed and pushed to GitHub and synchronized to the Jetson. The Mac became unreachable after helper cleanup, so its report/documentation synchronization remains pending. The completed experiment evidence was already retrieved; this does not affect the audited results.
