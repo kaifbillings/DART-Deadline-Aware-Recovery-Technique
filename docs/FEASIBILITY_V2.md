@@ -87,3 +87,14 @@ Decision after screening: confirm any useful collaborative region with new seeds
 otherwise retain the deployment as a negative operating point and narrow claims
 to recovery costs and limitations. Do not begin the 540-run held-out evaluation,
 add early exits/detection, or purchase hardware to manufacture a favorable result.
+
+## Prospective confirmation after the initial screen
+
+The completed screen identified layer2 at 25 requests/s and a 500 ms deadline as
+a candidate with equal observed timely/J performance and lower source execution
+work. `confirmation.json` now specifies five fresh paired seeds (5000-5004),
+30 seconds per trial, local-only versus split-only layer2, randomized order
+within pairs. Each trial uses 750 distinct tuning images; the preloading cap is
+800 to accommodate the longer duration. All other resource limits remain fixed.
+This selection used only exploratory tuning results; the confirmation plan was
+written before its trials. It does not confirm DART recovery-policy superiority.
