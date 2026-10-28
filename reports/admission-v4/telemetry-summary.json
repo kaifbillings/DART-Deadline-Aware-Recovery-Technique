@@ -1,0 +1,10 @@
+{
+  "admission-v4-pressure-screen-telemetry": {
+    "samples": 100,
+    "max_observed_sensor_celsius": 49.937
+  },
+  "admission-v4-screen-telemetry": {
+    "samples": 100,
+    "max_observed_sensor_celsius": 49.906
+  }
+}

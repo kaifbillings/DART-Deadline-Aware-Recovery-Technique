@@ -1,0 +1,15 @@
+{
+  "screen": {
+    "windows_authored_sha256": "833f8450ae86643c73776a3d51693a50589dd46da365e50ac2469abec59facf0",
+    "linux_executed_sha256": "0d6d73ca87833ab41a249dec16956a49753c4f6f3217808b342db635b28c58d9",
+    "only_difference": "CRLF versus LF line endings",
+    "parsed_json_equal": true
+  },
+  "pressure-screen": {
+    "windows_authored_sha256": "e4c437a4c00f4db18e7a4f0af0d7bceca86a17a3dc1951c230b73e838db0b729",
+    "linux_executed_sha256": "0beb7b190fc3a8ab19e078dc3dac4193575c00c2c0954a04dd9bc94f61b2b00c",
+    "only_difference": "CRLF versus LF line endings",
+    "parsed_json_equal": true
+  },
+  "note": "Earlier plan predecessor links reference authored Windows bytes; per-run audits and evidence archives bind the exact executed Linux bytes. Confirmation uses the archived executed predecessor and Git byte preservation."
+}
