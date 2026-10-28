@@ -1,0 +1,108 @@
+{
+  "layer2": {
+    "fixed": {
+      "candidates": [
+        {
+          "variant": "fixed-pressure-2",
+          "mean_J": 0.828,
+          "mean_source_ms": 31.764282024047134,
+          "parameters": {
+            "fixed_ms": 120,
+            "capacity_fallback": "local",
+            "pressure_reserve_slots": 2
+          },
+          "service_gate_passed": true
+        },
+        {
+          "variant": "fixed-pressure-3",
+          "mean_J": 0.828,
+          "mean_source_ms": 33.56664650798484,
+          "parameters": {
+            "fixed_ms": 120,
+            "capacity_fallback": "local",
+            "pressure_reserve_slots": 3
+          },
+          "service_gate_passed": true
+        }
+      ],
+      "eligible_selection": {
+        "variant": "fixed-pressure-2",
+        "mean_J": 0.828,
+        "mean_source_ms": 31.764282024047134,
+        "parameters": {
+          "fixed_ms": 120,
+          "capacity_fallback": "local",
+          "pressure_reserve_slots": 2
+        },
+        "service_gate_passed": true
+      },
+      "interpretation": "Common pressure treatment only is eligible for main confirmation; legacy/fallback variants are ablations. Observed paired gate, not statistical equivalence"
+    },
+    "adaptive": {
+      "candidates": [
+        {
+          "variant": "adaptive-pressure-2",
+          "mean_J": 0.802,
+          "mean_source_ms": 25.070882213949517,
+          "parameters": {
+            "fixed_ms": 60,
+            "capacity_fallback": "local",
+            "pressure_reserve_slots": 2
+          },
+          "service_gate_passed": false
+        },
+        {
+          "variant": "adaptive-pressure-3",
+          "mean_J": 0.812,
+          "mean_source_ms": 28.811670522023633,
+          "parameters": {
+            "fixed_ms": 60,
+            "capacity_fallback": "local",
+            "pressure_reserve_slots": 3
+          },
+          "service_gate_passed": false
+        }
+      ],
+      "eligible_selection": null,
+      "interpretation": "Common pressure treatment only is eligible for main confirmation; legacy/fallback variants are ablations. Observed paired gate, not statistical equivalence"
+    },
+    "deadline": {
+      "candidates": [
+        {
+          "variant": "deadline-pressure-2",
+          "mean_J": 0.826,
+          "mean_source_ms": 24.384432898015802,
+          "parameters": {
+            "arrival_reserve_prefixes": 2,
+            "capacity_fallback": "local",
+            "pressure_reserve_slots": 2
+          },
+          "service_gate_passed": false
+        },
+        {
+          "variant": "deadline-pressure-3",
+          "mean_J": 0.828,
+          "mean_source_ms": 27.81334569804676,
+          "parameters": {
+            "arrival_reserve_prefixes": 2,
+            "capacity_fallback": "local",
+            "pressure_reserve_slots": 3
+          },
+          "service_gate_passed": true
+        }
+      ],
+      "eligible_selection": {
+        "variant": "deadline-pressure-3",
+        "mean_J": 0.828,
+        "mean_source_ms": 27.81334569804676,
+        "parameters": {
+          "arrival_reserve_prefixes": 2,
+          "capacity_fallback": "local",
+          "pressure_reserve_slots": 3
+        },
+        "service_gate_passed": true
+      },
+      "interpretation": "Common pressure treatment only is eligible for main confirmation; legacy/fallback variants are ablations. Observed paired gate, not statistical equivalence"
+    }
+  }
+}

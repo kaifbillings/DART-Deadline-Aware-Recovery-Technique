@@ -7,7 +7,7 @@ from unittest.mock import patch
 import torch
 
 from dart.admission import capacity_fallback_enabled, can_finish_local
-from dart.queued import _execute
+from dart.queued import _execute, execute
 
 
 class TinyModel:
@@ -92,7 +92,7 @@ class AdmissionTests(unittest.TestCase):
         self.assertEqual(report['work']['capacity_suffix_executions'], 0)
 
     def test_no_recovery_does_not_gain_local_fallback(self):
-        report = self.run_trace(policy='no_recovery')
+        report = self.run_trace(policy='no_recovery', reserve_slots=1)
         self.assertFalse(any(a['path'] == 'local' for r in report['records'] for a in r['attempts']))
         self.assertTrue(any(r.get('rejection_reason') == 'pending_limit' for r in report['records']))
         self.assertEqual(report['activation_remaining_bytes'], 0)
@@ -129,3 +129,11 @@ class AdmissionTests(unittest.TestCase):
                 for attempt in other['attempts']:
                     if attempt['path'] == 'local' and 'ended' in attempt:
                         self.assertFalse(attempt['queued_at'] <= record['actual_trigger'] < attempt['ended'])
+
+    def test_invalid_pressure_settings_fail_before_network_access(self):
+        for reserve, mode in ((-1, 'local'), (2, 'local'), (.5, 'local'), (1, 'reject')):
+            with self.subTest(reserve=reserve, mode=mode):
+                args = SimpleNamespace(arrival_offsets=[], duration=1, max_live=2,
+                    pressure_reserve_slots=reserve, capacity_fallback=mode)
+                with self.assertRaisesRegex(ValueError, 'Pressure reserve'):
+                    asyncio.run(execute(args, TinyModel(), dict(full=.1, prefix=.1, suffix=.1), [torch.tensor([1., 0.])]))
