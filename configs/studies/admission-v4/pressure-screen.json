@@ -1,0 +1,454 @@
+{
+  "purpose": "tuning",
+  "cases": [
+    {
+      "name": "layer2-healthy-deadline-pressure-2",
+      "block": "layer2-healthy",
+      "variant": "deadline-pressure-2",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 2,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-healthy-adaptive-pressure-3",
+      "block": "layer2-healthy",
+      "variant": "adaptive-pressure-3",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-healthy-local",
+      "block": "layer2-healthy",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 0
+      }
+    },
+    {
+      "name": "layer2-healthy-no_recovery",
+      "block": "layer2-healthy",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 0
+      }
+    },
+    {
+      "name": "layer2-healthy-deadline-pressure-3",
+      "block": "layer2-healthy",
+      "variant": "deadline-pressure-3",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 2,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-healthy-fixed-pressure-3",
+      "block": "layer2-healthy",
+      "variant": "fixed-pressure-3",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-healthy-fixed-pressure-2",
+      "block": "layer2-healthy",
+      "variant": "fixed-pressure-2",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-healthy-immediate-pressure-2",
+      "block": "layer2-healthy",
+      "variant": "immediate-pressure-2",
+      "policy": "immediate",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-healthy-adaptive-pressure-2",
+      "block": "layer2-healthy",
+      "variant": "adaptive-pressure-2",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-healthy-immediate-pressure-3",
+      "block": "layer2-healthy",
+      "variant": "immediate-pressure-3",
+      "policy": "immediate",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-response_stall-fixed-pressure-3",
+      "block": "layer2-response_stall",
+      "variant": "fixed-pressure-3",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-response_stall-deadline-pressure-3",
+      "block": "layer2-response_stall",
+      "variant": "deadline-pressure-3",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 2,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-response_stall-deadline-pressure-2",
+      "block": "layer2-response_stall",
+      "variant": "deadline-pressure-2",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 2,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-response_stall-fixed-pressure-2",
+      "block": "layer2-response_stall",
+      "variant": "fixed-pressure-2",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-response_stall-no_recovery",
+      "block": "layer2-response_stall",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 0
+      }
+    },
+    {
+      "name": "layer2-response_stall-adaptive-pressure-3",
+      "block": "layer2-response_stall",
+      "variant": "adaptive-pressure-3",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-response_stall-immediate-pressure-2",
+      "block": "layer2-response_stall",
+      "variant": "immediate-pressure-2",
+      "policy": "immediate",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-response_stall-adaptive-pressure-2",
+      "block": "layer2-response_stall",
+      "variant": "adaptive-pressure-2",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60,
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 2
+      }
+    },
+    {
+      "name": "layer2-response_stall-immediate-pressure-3",
+      "block": "layer2-response_stall",
+      "variant": "immediate-pressure-3",
+      "policy": "immediate",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 3
+      }
+    },
+    {
+      "name": "layer2-response_stall-local",
+      "block": "layer2-response_stall",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer2",
+      "seed": 6301,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "capacity_fallback": "local",
+        "pressure_reserve_slots": 0
+      }
+    }
+  ],
+  "base_parameters": {
+    "purpose": "tuning",
+    "model": "resnet50",
+    "weights": "pretrained",
+    "device": "cuda",
+    "split": "layer3",
+    "max_images": 800,
+    "fixed_ms": 116.13,
+    "margin_ms": 0,
+    "overhead_ms": 0.3678473295803997,
+    "guard_ms": 1.411070480404307,
+    "max_live": 8,
+    "activation_limit_bytes": 16777216,
+    "transport_timeout": 8.99124,
+    "health_interval": 0.25201,
+    "health_timeout": 2.18908,
+    "trial_timeout": 180,
+    "capacity_fallback": "local",
+    "pressure_reserve_slots": 1,
+    "arrival_reserve_prefixes": 0
+  },
+  "profile_sha256": "37b1a8a900595faf0f92a01cd76af5830dd88816b6cf7bfb698322da6283caf8",
+  "manifest_sha256": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03",
+  "implementation_sha256": "bfcfed94509d501c251ee89067159037d8d1a61b6a7e4fbebecfe3373f761e74",
+  "selection": "Second tuning stage, two shared pressure thresholds (reserves 2/3) with unchanged timers and resource limits. DART must match local J and timely completion in both conditions. Choose eligible DART reserve by lower mean source work, and use that same reserve for every recovering policy in confirmation. Retain every result.",
+  "polling_guard_contract": "1 ms intentional polling plus measured excess-loop-lag p99",
+  "source_screen_sha256": "833f8450ae86643c73776a3d51693a50589dd46da365e50ac2469abec59facf0"
+}
