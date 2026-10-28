@@ -1,3 +1,4 @@
 configs/frozen/** -text
 configs/studies/admission-v4/confirmation.json -text
 configs/studies/admission-v4/timer-*.json -text
+configs/studies/admission-v5/** -text

@@ -51,7 +51,7 @@ class AdmissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             can_finish_local(**dict(budget, queue=float('nan')))
 
-    def run_trace(self, policy='immediate', mode='local', byte_limit=64, full_cost=.003, reserve_slots=0, margin_ms=500):
+    def run_trace(self, policy='immediate', mode='local', byte_limit=64, full_cost=.003, reserve_slots=0, margin_ms=500, model=None):
         args = SimpleNamespace(max_live=2, activation_limit_bytes=byte_limit,
             fixed_ms=0, deadline_ms=500, duration=.35, label=0, policy=policy,
             split='layer2', transport_timeout=2, margin_ms=margin_ms, guard_ms=0,
@@ -59,7 +59,7 @@ class AdmissionTests(unittest.TestCase):
             capacity_fallback=mode)
         health = SimpleNamespace(available=True, generation=0, events=[], samples=[])
         with patch('dart.queued.remote_attempt', delayed_remote), patch('dart.queued.manifest', return_value={}):
-            return asyncio.run(_execute(args, TinyModel(),
+            return asyncio.run(_execute(args, model or TinyModel(),
                 dict(full=full_cost, prefix=.05, suffix=.003), [torch.tensor([1., 0.])],
                 None, None, [0, .15, .151, .30], health, None, 'unused', 0))
 
@@ -137,3 +137,28 @@ class AdmissionTests(unittest.TestCase):
                     pressure_reserve_slots=reserve, capacity_fallback=mode)
                 with self.assertRaisesRegex(ValueError, 'Pressure reserve'):
                     asyncio.run(execute(args, TinyModel(), dict(full=.1, prefix=.1, suffix=.1), [torch.tensor([1., 0.])]))
+
+    def test_finished_continuation_does_not_retain_an_unleased_activation(self):
+        import weakref
+        class TrackingModel(TinyModel):
+            def __init__(self):
+                self.activations = []
+                self.alive_at_full = []
+            def prefix(self, tensor, split):
+                time.sleep(.04)
+                activation = tensor.clone()
+                self.activations.append(weakref.ref(activation))
+                return activation
+            def suffix(self, tensor, split):
+                time.sleep(.002)
+                return tensor.clone()
+            def full(self, tensor):
+                self.alive_at_full.append(sum(ref() is not None for ref in self.activations))
+                return tensor.clone()
+        model = TrackingModel()
+        report = self.run_trace(model=model)
+        self.assertTrue(all(r['status'] == 'completed' for r in report['records']))
+        # Two real network attempts still own tensors; the completed capacity
+        # continuation must not be held by job closures, futures, or loop locals.
+        self.assertEqual(model.alive_at_full, [2])
+        self.assertFalse(any(ref() is not None for ref in model.activations))

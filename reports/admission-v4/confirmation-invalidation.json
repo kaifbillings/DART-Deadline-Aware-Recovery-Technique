@@ -1,0 +1,9 @@
+{
+  "status": "invalidated_for_bounded_memory_validation",
+  "completed_indexed_trials": 46,
+  "interrupted_index_entries": 1,
+  "planned_trials": 60,
+  "reason": "Completed queue jobs retained activation references through function closures after the tracked store lease was released. Result-future and loop references are also cleared in the corrected implementation.",
+  "selection_basis": "Implementation defect verified by an object-lifetime regression; no confirmation performance outcomes were used to choose the stop.",
+  "disposition": "Retain all raw v4 records as diagnostic evidence. Do not resume this confirmation or treat v4 bookkeeping bounds as proof of actual activation lifetimes. New source fingerprint, recalibration and new seeds required."
+}

@@ -1,4 +1,6 @@
-# Admission-aware recovery: v4 results
+# Admission-aware recovery: v4 diagnostic results
+
+**Validity update:** A completed-job reference-retention defect was verified during confirmation. The run was stopped with 46 indexed completed trials and one interrupted entry. The v4 screens and partial confirmation remain diagnostic evidence; their bookkeeping checks do not establish actual activation lifetime bounds. See `reports/admission-v4/confirmation-invalidation.json` and the corrected v5 work.
 
 Scope: tuning and fresh-seed confirmation only. The 35,000-image held-out evaluation partition remains untouched. Source execution is measured host-return duration, including late/losing work; it is not an energy measurement.
 

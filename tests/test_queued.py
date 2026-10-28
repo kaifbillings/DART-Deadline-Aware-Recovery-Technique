@@ -96,3 +96,38 @@ class QueueDispatchRegressionTests(unittest.TestCase):
         self.assertGreater(normal,.2)
         self.assertEqual(trigger_at('fixed',**common,arrival_reserve=.04),.1)
         with self.assertRaises(ValueError):trigger_at('deadline',**common,arrival_reserve=-1)
+
+
+class QueueReferenceLifetimeTests(unittest.TestCase):
+    def test_completed_cancelled_and_failed_jobs_release_closure_payloads(self):
+        import gc
+        import weakref
+        class Payload:
+            pass
+        async def check():
+            queue = LocalQueue()
+            worker = asyncio.create_task(queue.worker())
+            retained_jobs = []
+            for mode in ('completed', 'cancelled', 'failed'):
+                payload = Payload()
+                reference = weakref.ref(payload)
+                def run(payload=payload, mode=mode):
+                    if mode == 'failed':
+                        raise RuntimeError('expected failure')
+                    return 0
+                job = queue.submit(run, .001, lambda payload=payload: None)
+                retained_jobs.append(job)
+                del payload, run
+                if mode == 'cancelled':
+                    queue.cancel_queued(job)
+                await queue.queue.join()
+                gc.collect()
+                self.assertIsNone(reference(), mode)
+                self.assertIsNone(job.fn)
+                self.assertIsNone(job.finalize)
+                if mode == 'failed':
+                    self.assertIn('error', job.future.result())
+            queue.queue.put_nowait(None)
+            await worker
+            queue.executor.shutdown()
+        asyncio.run(check())

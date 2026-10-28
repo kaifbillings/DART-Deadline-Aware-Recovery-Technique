@@ -85,9 +85,16 @@ class LocalQueue:
                 job.future.set_result({"error": str(exc)})
             finally:
                 self.active = None
-                if job.finalize:
-                    job.finalize()
-                self.queue.task_done()
+                # Completed/cancelled jobs stay in request records. Do not let their
+                # closures retain activation storage after its lease is released.
+                job.fn = None
+                finalize, job.finalize = job.finalize, None
+                try:
+                    if finalize:
+                        finalize()
+                finally:
+                    finalize = None
+                    self.queue.task_done()
 
     def cancel_queued(self, job):
         if job is not None and job.dispatched is None:
@@ -262,6 +269,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                                 tensor = store.acquire(key)
                                 state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
                                     costs["suffix"], lambda key=key: store.release(key))
+                                tensor = None
                             elif record["helper_available_at_arrival"]:
                                 record["activation_payload_bytes"] = activation.numel() * activation.element_size()
                                 remote_live += 1
@@ -271,6 +279,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                             else:
                                 state["failed"] = True
                                 record["offload_skipped"] = "helper_unavailable_at_arrival"
+                    activation = None
                 results = []
                 for path in ("remote", "local"):
                     task = state[path].future if path == "local" and state[path] else state[path]
@@ -278,7 +287,6 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         state["consumed"].add(path)
                         result = task.result()
                         if path == "local" and "value" in result:
-                            result = dict(result)
                             result["prediction"] = int(result.pop("value").argmax())
                             result["compute_ms"] = (result["ended"] - result["started"]) * 1000
                         result["path"] = path
@@ -321,6 +329,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         tensor = store.acquire(key)
                         state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
                                                       costs["suffix"], lambda key=key: store.release(key))
+                        tensor = None
                 if registry.requests[key].status != "pending":
                     state["terminal"] = True
                     pending -= 1
@@ -341,7 +350,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
             for path in ("remote", "local"):
                 task = state[path].future if path == "local" and state[path] else state[path]
                 if task and path not in state["consumed"]:
-                    result = dict(task.result())
+                    result = task.result()
                     if "value" in result:
                         result["prediction"] = int(result.pop("value").argmax())
                         result["compute_ms"] = (result["ended"] - result["started"]) * 1000
