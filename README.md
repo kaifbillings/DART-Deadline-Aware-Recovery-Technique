@@ -121,3 +121,8 @@ checks. The corrected 24-trial screen and 60-trial confirmation are audited.
 DART failed the no-loss gate; held-out evaluation remains paused. See the
 [v5 results](docs/ADMISSION_V5_RESULTS.md) and [next target](docs/ADMISSION_NEXT_STEPS.md).
 V4 partial confirmation is retained as diagnostic evidence.
+
+The [earlier admission prototype](docs/EARLY_ADMISSION_IMPLEMENTATION.md) now
+reserves prefix resources and routes new work locally before saturation, with
+shared hysteresis and completion budgets. It is opt-in and locally tested;
+fresh calibration and hardware validation remain required before any no-loss claim.

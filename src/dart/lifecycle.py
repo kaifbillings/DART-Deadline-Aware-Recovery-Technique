@@ -51,18 +51,44 @@ class ActivationStore:
             raise ValueError("Negative byte limit")
         self.limit, self.used, self.peak = byte_limit, 0, 0
         self.items = {}
+        self.reservations = {}
+        self.reserved = 0
+        self.committed_peak = 0
         self.lock = Lock()
+
+    def reserve(self, key, size):
+        """Reserve before queuing a prefix; reservations share the byte cap."""
+        if not isinstance(size, int) or size <= 0:
+            raise ValueError("Reservation size must be a positive integer")
+        with self.lock:
+            if key in self.items or key in self.reservations:
+                raise ValueError("Duplicate activation key")
+            if self.used + self.reserved + size > self.limit:
+                return False
+            self.reservations[key] = size
+            self.reserved += size
+            self.committed_peak = max(self.committed_peak, self.used + self.reserved)
+            return True
+
+    def cancel_reservation(self, key):
+        with self.lock:
+            self.reserved -= self.reservations.pop(key, 0)
 
     def retain(self, key, tensor):
         with self.lock:
             if key in self.items:
                 raise ValueError("Duplicate activation key")
             size = tensor.numel() * tensor.element_size()
-            if self.used + size > self.limit:
+            reservation = self.reservations.get(key)
+            if reservation is not None and size > reservation:
                 return False
+            if self.used + self.reserved - (reservation or 0) + size > self.limit:
+                return False
+            self.reserved -= self.reservations.pop(key, 0)
             self.items[key] = [tensor, size, 1]
             self.used += size
             self.peak = max(self.peak, self.used)
+            self.committed_peak = max(self.committed_peak, self.used + self.reserved)
             return True
 
     def acquire(self, key):

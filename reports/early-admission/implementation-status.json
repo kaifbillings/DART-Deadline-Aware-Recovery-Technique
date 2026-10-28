@@ -1,0 +1,21 @@
+{
+  "status": "implemented_local_tests_passed_hardware_validation_pending",
+  "implementation_sha256": "52044add240246df99ed68c3d802e76176f9c083d5f2af6459fa08c4d371056b",
+  "tests_passed": 78,
+  "new_tests": 15,
+  "test_command": "python -m unittest discover -s tests -v",
+  "test_log_sha256": "5796aa67bfaf926f1b7eb3c42367795713993f4ac99b77eee96158b8edab7638",
+  "test_log_path": "results/early-admission-tests-final.log",
+  "hardware_run_started": false,
+  "evaluation_images_used": 0,
+  "service_criterion": "No observed reduction in paired correct-before-deadline or timely completion versus local-only in every confirmation condition/seed",
+  "service_criterion_changed": false,
+  "hardware_service_gate_passed": null,
+  "resource_limits": {
+    "pending": 8,
+    "remote_attempts": 8,
+    "retained_and_reserved_activation_bytes": 16777216
+  },
+  "enabled_by_default": false,
+  "initial_test_failure": "An assertion expected three adaptive continuations; learned remote timing can legitimately avoid the last continuation. Corrected assertion; no criterion or cap was relaxed."
+}

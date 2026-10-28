@@ -15,7 +15,7 @@ from pathlib import Path
 from .connectivity import HelperHealth
 from .faults import DisconnectProxy
 
-from .admission import capacity_fallback_enabled, can_finish_local
+from .admission import EarlyAdmission, capacity_fallback_enabled, can_finish_local
 from .analysis import score
 from .work_metrics import summarize as work_summary
 from .lifecycle import Registry, ActivationStore
@@ -117,6 +117,15 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
             or (reserve_slots and (reserve_slots >= args.max_live
                 or getattr(args, "capacity_fallback", "reject") != "local"))):
         raise ValueError("Pressure reserve must be an integer below max-live and requires local capacity fallback")
+    early_slots = getattr(args, "early_admission_reserve_slots", 0)
+    if type(early_slots) is not int or early_slots < 0:
+        raise ValueError('Invalid early admission thresholds')
+    if early_slots:
+        EarlyAdmission(args.max_live, early_slots, getattr(args, 'admission_resume_pending', 1))
+        if getattr(args, 'capacity_fallback', 'reject') != 'local':
+            raise ValueError('Early admission requires local capacity fallback')
+        if type(costs.get('activation_bytes')) is not int or costs['activation_bytes'] <= 0:
+            raise ValueError('Early admission requires measured activation bytes')
     proxy = None
     host, port = args.host, args.port
     if getattr(args, "fault_intervals", None) is not None:
@@ -140,6 +149,9 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
     # Git/environment collection must not block the event loop servicing the proxy.
     environment = await asyncio.to_thread(manifest, model.device)
     capacity_fallback = capacity_fallback_enabled(args.policy, getattr(args, "capacity_fallback", "reject"))
+    early = (EarlyAdmission(args.max_live, args.early_admission_reserve_slots,
+                           getattr(args, 'admission_resume_pending', 1))
+             if capacity_fallback and getattr(args, 'early_admission_reserve_slots', 0) else None)
     local = LocalQueue()
     worker = asyncio.create_task(local.worker())
     net_pool = ThreadPoolExecutor(max_workers=args.max_live)
@@ -190,6 +202,39 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 deadline = arrival + args.deadline_ms / 1000
                 full_capacity = capacity_fallback and remote_live >= args.max_live
                 rejection = "pending_limit" if pending >= args.max_live else None
+                admission = None
+                if early and rejection is None:
+                    # No await between this snapshot, reservation, and queue submission.
+                    # Prefix jobs already count in queue; add only their future suffix.
+                    debt_states = [s for s in states if not s['terminal'] and s['local'] is None
+                                   and (s['prefix'] is not None or s['owner'])]
+                    debt = len(debt_states) * costs['suffix']
+                    protect_deadline = min([deadline] + [s['record']['deadline'] for s in states if not s['terminal']])
+                    budget = dict(now=time.perf_counter(), deadline=protect_deadline,
+                                  queue=local.estimate() + debt,
+                                  overhead=getattr(args, 'overhead_ms', 0) / 1000,
+                                  guard=getattr(args, 'guard_ms', 2) / 1000)
+                    split_ok = can_finish_local(**budget, compute=costs['prefix'] + costs['suffix'])
+                    full_ok = can_finish_local(**budget, compute=costs['full'])
+                    remote_committed = remote_live + len(store.reservations)
+                    fits = store.used + store.reserved + costs['activation_bytes'] <= store.limit
+                    admission = early.decide(pending=pending, remote_committed=remote_committed,
+                        helper_available=health.available, activation_fits=fits,
+                        split_feasible=split_ok, full_feasible=full_ok)
+                    admission.update(time=budget['now'], pending=pending, remote_live=remote_live,
+                        remote_committed=remote_committed, activation_used=store.used,
+                        activation_reserved=store.reserved, activation_required=costs['activation_bytes'],
+                        activation_limit=store.limit, helper_available=health.available,
+                        queue_seconds=budget['queue'] - debt, recovery_debt_seconds=debt,
+                        recovery_debt_request_ids=[s['key'] for s in debt_states],
+                        budget_seconds=budget, split_feasible=split_ok, full_feasible=full_ok,
+                        split_compute_seconds=costs['prefix'] + costs['suffix'], full_compute_seconds=costs['full'])
+                    full_capacity = admission['route'] == 'local'
+                    if admission['route'] == 'reject':
+                        rejection = 'admission_completion_budget'
+                    elif admission['route'] == 'split':
+                        if not store.reserve(key, costs['activation_bytes']):
+                            raise RuntimeError('Atomic admission reservation failed')
                 capacity_budget = local_budget(deadline, costs["full"]) if rejection is None and full_capacity else None
                 if capacity_budget is not None and not capacity_budget["feasible"]:
                     rejection = "capacity_deadline_budget"
@@ -209,6 +254,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 if capacity_budget is not None:
                     record["capacity_budget_seconds"] = capacity_budget
                 states.append(state)
+                if admission is not None:
+                    record['early_admission'] = admission
                 if not admitted:
                     record["rejection_reason"] = rejection
                     continue
@@ -216,9 +263,10 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 pending_peak = max(pending_peak, pending)
                 x = inputs[i % len(inputs)]
                 if args.policy == "local" or full_capacity:
-                    state["local_kind"] = "full_capacity" if full_capacity else "full_primary"
+                    state["local_kind"] = ('full_admission' if early and full_capacity else
+                                           'full_capacity' if full_capacity else 'full_primary')
                     if full_capacity:
-                        record["offload_skipped"] = "remote_capacity_at_arrival"
+                        record["offload_skipped"] = 'early_admission' if early else "remote_capacity_at_arrival"
                     state["local"] = local.submit(lambda x=x: model.full(x).cpu(), costs["full"])
                 else:
                     # Host activation retained: its reload is included in measured suffix cost.
@@ -251,7 +299,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         elif remote_full and not record["capacity_budget_seconds"]["feasible"]:
                             rejection = "capacity_deadline_budget"
                         elif not store.retain(key, activation):
-                            rejection = "activation_limit"
+                            rejection = 'activation_reservation_mismatch' if early else "activation_limit"
                         if rejection is not None:
                             record["rejection_reason"] = rejection
                             registry.requests[key].status = "rejected"
@@ -270,7 +318,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                                 state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
                                     costs["suffix"], lambda key=key: store.release(key))
                                 tensor = None
-                            elif record["helper_available_at_arrival"]:
+                            elif record["helper_available_at_arrival"] and (not early or health.available):
                                 record["activation_payload_bytes"] = activation.numel() * activation.element_size()
                                 remote_live += 1
                                 remote_peak = max(remote_peak, remote_live)
@@ -278,7 +326,9 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                                 remote_tasks.append(state["remote"])
                             else:
                                 state["failed"] = True
-                                record["offload_skipped"] = "helper_unavailable_at_arrival"
+                                record["offload_skipped"] = ('helper_unavailable_after_prefix'
+                                    if record['helper_available_at_arrival'] else 'helper_unavailable_at_arrival')
+                    store.cancel_reservation(key)
                     activation = None
                 results = []
                 for path in ("remote", "local"):
@@ -337,6 +387,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     local.cancel_queued(state["local"])
                     if state["owner"]:
                         store.release(key)
+                        state['owner'] = False
             await asyncio.sleep(.001)
         await generator
         await local.queue.join()
@@ -346,6 +397,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
             if state["prefix"]:
                 result = state["prefix"].future.result()
                 result.pop("value", None)
+                store.cancel_reservation(state['key'])
                 state["record"]["prefix_attempt"] = dict(result)
             for path in ("remote", "local"):
                 task = state[path].future if path == "local" and state[path] else state[path]
@@ -374,6 +426,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "adaptive_success_observations": adaptive_observations,
                 "work": work_summary(records, args.policy, args.duration),
                 "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
+                "activation_committed_peak_bytes": store.committed_peak,
+                "activation_reserved_remaining_bytes": store.reserved,
                 "remote_peak_requests": remote_peak, "remote_remaining_requests": remote_live,
                 "pending_peak_requests": pending_peak,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
@@ -386,6 +440,18 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         await local.queue.join()
         if "remote_tasks" in locals():
             await asyncio.gather(*remote_tasks, return_exceptions=True)
+        if 'store' in locals():
+            # A cancelled generator/runner still drains prefix jobs before freeing promises.
+            for state in states:
+                for path in ('prefix', 'local'):
+                    job = state[path]
+                    if job and job.future.done():
+                        job.future.result().pop('value', None)
+                if state['owner']:
+                    store.release(state['key'])
+                    state['owner'] = False
+            for key in list(store.reservations):
+                store.cancel_reservation(key)
         local.queue.put_nowait(None)
         await worker
         local.executor.shutdown()
@@ -400,6 +466,10 @@ def main():
                    help="Shared capacity fallback for recovering policies; resource caps stay unchanged")
     p.add_argument("--pressure-reserve-slots", type=int, default=0,
                    help="Expedite at most one local recovery under pending pressure; requires local capacity fallback")
+    p.add_argument('--early-admission-reserve-slots', type=int, default=0,
+                   help='Opt-in pre-prefix admission headroom; requires local capacity fallback')
+    p.add_argument('--admission-resume-pending', type=int, default=1,
+                   help='Resume offload only when pending and committed remote slots drain to this level')
     p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")
     p.add_argument("--weights", choices=["random", "pretrained"], default="pretrained")
     p.add_argument("--device", choices=["cpu", "cuda", "mps"], default="cpu")
@@ -487,6 +557,8 @@ def main():
             ("full", lambda: model.full(x).cpu()),
             ("prefix", lambda: model.prefix(x, args.split).cpu()),
             ("suffix", lambda: model.suffix(activation, args.split).cpu()))}
+    costs['activation_bytes'] = activation.numel() * activation.element_size()
+    activation = None
     report = asyncio.run(execute(args, model, costs, inputs, labels, image_ids))
     report["profile_sha256"] = file_hash(args.profile) if args.profile else None
     report["trial_sha256"] = file_hash(args.trial) if args.trial else None

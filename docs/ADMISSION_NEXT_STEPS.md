@@ -1,5 +1,7 @@
 # Next engineering target: admission before saturation
 
+Update: the [earlier admission prototype](EARLY_ADMISSION_IMPLEMENTATION.md) is now implemented with local regression coverage. The sequence below records its motivation and the remaining hardware validation requirements. No new hardware campaign has been run.
+
 ## Decision from v5
 
 The completed, audited confirmation is a valid negative result for the user's no-planned-service-loss objective. DART rejected 45 of 7,500 submissions across its ten trials; local-only rejected or expired none. Keep v5 immutable and the 35,000-image evaluation partition untouched. Do not relax the criterion or replace unfavorable confirmation trials.
@@ -31,6 +33,6 @@ If split inference cannot meet the objective at this operating point, keep local
 
 ## Session handoff
 
-V5 measurement finished at approximately 12:44 p.m. Eastern on October 28, 2026, inside the user's four-hour window ending 1:16 p.m. The Mac helper and its experiment keep-awake child were stopped afterward. Source code for this next admission strategy has not been implemented or validated. Confirm device availability before another long hardware campaign outside that window.
+V5 measurement finished at approximately 12:44 p.m. Eastern on October 28, 2026, inside the user's four-hour window ending 1:16 p.m. The Mac helper and its experiment keep-awake child were stopped afterward. The next admission strategy subsequently reached a code-and-local-test checkpoint; hardware validation is still pending. Confirm device availability before another long hardware campaign outside that window.
 
 Reproduction and evidence: [v5 results](ADMISSION_V5_RESULTS.md), [diagnostic records](../reports/admission-v5/confirmation/failure-diagnostics.json), and [original prospective method](ADMISSION_V5.md).
