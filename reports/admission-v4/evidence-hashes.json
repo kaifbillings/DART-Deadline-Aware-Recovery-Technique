@@ -1,4 +1,8 @@
 {
+  "confirmation-invalidated.tar.gz": {
+    "bytes": 6124034,
+    "sha256": "0e2b0e956cec50a36d23d259c7f87cbc6b9d0668c729c29514387fc090b8dc65"
+  },
   "pressure-screen.tar.gz": {
     "bytes": 949383,
     "sha256": "8ca4f6816d19126ea571437fae0ac6c953956c3cfe868b52f180d112baf906d7"

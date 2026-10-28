@@ -1,4 +1,6 @@
-# Admission-aware fallback: engineering checkpoint
+# Admission-aware fallback: historical v4 checkpoint
+
+**Validity update:** Actual activation references could outlive the tracked leases in this version. V4 confirmation was stopped for that defect. See [the corrected v5 checkpoint](ADMISSION_V5_STATUS.md); retain the material below as method history, not validation of the corrected runtime.
 
 Status: initial implementation, with local regression validation only. Hardware performance has not been measured for this version. The v3 results and freezes are unchanged, and held-out evaluation remains paused.
 
