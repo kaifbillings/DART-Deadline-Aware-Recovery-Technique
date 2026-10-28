@@ -156,3 +156,44 @@ Evidence is retained on the Jetson under `~/Projects/DART/results` and copied
 locally into `results/orin-20261028`. These correctness tests used localhost SSH
 forwarding through Windows across Wi-Fi. The extra hop and encryption preclude
 interpreting these times as direct Orin-to-Mac network performance.
+
+
+### Recovery runner audit and Wi-Fi interruption
+
+The first 12 labeled CUDA/MPS trials completed and resumed without rerunning, but
+the final audit rejected that smoke run: one trial began with an unexpected failed
+initial health probe (200 ms timeout), then recovered before the planned outage.
+Keep this evidence; it is not a clean paired validation result. This exposed a
+missing child startup gate, fixed in `964b5a8`. A planned trial now requires its
+own initial helper probe to succeed before any arrivals. A regression test proves
+no workload starts when that probe fails; all 38 tests pass on Windows and Orin.
+
+A separate repeat with a uniform 500 ms probe timeout stopped after three complete
+trials when the Jetson's actual Wi-Fi connection dropped and its DHCP address
+changed. The next trial was marked invalid_report by the helper preflight gate.
+Remaining trials were not run. This is infrastructure failure, not a zero-score
+policy result. The device did not reboot: NetworkManager logs showed repeated
+reassociation and DHCP restarts with strong signal. Wi-Fi power saving was on;
+its role is a hypothesis being tested, not an established cause.
+
+Evidence: `results/orin-mac-runner-20261028` and
+`results/orin-mac-runner-20261028-probe500ms` on the Jetson; a local archive is
+`results/orin-20261028/orin-results-20261028.tar.gz`.
+
+
+After the user temporarily disabled Wi-Fi power saving, a fresh run at revision
+`964b5a8` passed all 12 labeled trials (six policies in healthy and interrupted
+conditions), five submissions per trial, batch one, split layer2. Probe timeout
+was 500 ms for every policy; probe interval was 100 ms. Every outage trial recorded
+available/unavailable/available, all reports released retained activations, and
+resume left the progress index unchanged. The helper code remained loaded from
+`99d476b`; its implementation was unchanged by `964b5a8`.
+
+This successful run is `results/orin-mac-runner-20261028-wifi-nosave` on the Jetson.
+The complete evidence archive is copied to
+`results/orin-20261028/orin-results-final-20261028.tar.gz` locally and extracted
+under `results/orin-20261028/final`. Earlier unsuccessful audits are retained.
+The temporary MPS helper and active test tunnels were stopped after validation.
+A single stable run does not establish that power saving caused the earlier
+failures. Final research still needs a stable fixed transport configuration,
+representative calibration, held-out partitions, and independent repetitions.

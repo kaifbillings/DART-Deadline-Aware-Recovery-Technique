@@ -77,6 +77,34 @@ Orin-to-Mac Wi-Fi path. A final network design and impairment scope must be fixe
 before research measurements. Reserve device addresses in the router if DHCP
 keeps changing them; do not guess an unused static address.
 
+## Wi-Fi stability during setup
+
+NetworkManager recorded repeated reassociation and DHCP restarts while the device
+remained booted. Signal was strong and Wi-Fi power saving was initially enabled.
+The user temporarily disabled power saving with:
+
+```sh
+sudo iw dev wlP1p1s0 set power_save off
+iw dev wlP1p1s0 get power_save
+```
+
+This is a diagnostic change, not proof of the cause. It can revert on reconnect
+or reboot. A router DHCP reservation can stabilize the address, but cannot by
+itself prevent radio disconnects. Do not assign an arbitrary static address or
+turn off DHCP across the network. Before research runs, fix and record the
+connection settings and verify a stable management connection. The `sudo`
+password stays in the user's terminal; unattended sudo was not enabled.
+
+## Validation outcome
+
+The Jetson passed 38 regression tests, 24 local CUDA split comparisons across
+ResNet18/50, and 12 ResNet50 CUDA-to-MPS comparisons at the original tolerances.
+A fresh six-policy healthy/outage smoke run passed all 12 labeled trials after
+the temporary Wi-Fi adjustment, including resume and activation cleanup.
+Earlier runs with startup-probe and real Wi-Fi failures are retained and excluded
+from claims of clean validation. See VALIDATION.md for revisions and evidence.
+One cuSPARSELt packaging metadata warning remains as documented above.
+
 ## Remaining research gates
 
 Freeze disjoint calibration/tuning/evaluation image IDs and traces; establish
