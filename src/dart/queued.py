@@ -105,6 +105,10 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
             or (labels is not None and len(labels) != len(inputs))
             or (image_ids is not None and len(image_ids) != len(inputs))):
         raise ValueError("Invalid trace, input lengths, or timing costs")
+    reserve_slots = getattr(args, "pressure_reserve_slots", 0)
+    if (not isinstance(reserve_slots, int) or not 0 <= reserve_slots < args.max_live
+            or (reserve_slots and getattr(args, "capacity_fallback", "reject") != "local")):
+        raise ValueError("Pressure reserve must be an integer below max-live and requires local capacity fallback")
     proxy = None
     host, port = args.host, args.port
     if getattr(args, "fault_intervals", None) is not None:
@@ -138,6 +142,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         adaptive_observations = 0
         states = []
         pending = 0
+        pending_peak = 0
         start = time.perf_counter()
         run_id = str(uuid.uuid4())
         if proxy:
@@ -169,7 +174,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
             return dict(budget, feasible=can_finish_local(**budget))
 
         async def generate():
-            nonlocal pending
+            nonlocal pending, pending_peak
             for i, offset in enumerate(offsets):
                 await asyncio.sleep(max(0, start + offset - time.perf_counter()))
                 key = str(i)
@@ -200,6 +205,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     record["rejection_reason"] = rejection
                     continue
                 pending += 1
+                pending_peak = max(pending_peak, pending)
                 x = inputs[i % len(inputs)]
                 if args.policy == "local" or full_capacity:
                     state["local_kind"] = "full_capacity" if full_capacity else "full_primary"
@@ -294,7 +300,18 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         overhead=getattr(args, "overhead_ms", 0) / 1000,
                         guard=getattr(args, "guard_ms", 2) / 1000,
                         transport_failed=state["failed"])
-                    if now >= when:
+                    reserve_slots = getattr(args, "pressure_reserve_slots", 0)
+                    pressure_due = (capacity_fallback and reserve_slots > 0
+                        and pending >= args.max_live - reserve_slots
+                        and not any(s["local"] and not s["local"].future.done() for s in states)
+                        and local_budget(record["deadline"], costs["suffix"])["feasible"])
+                    if now >= when or pressure_due:
+                        pressure_only = now < when
+                        record["recovery_trigger_reason"] = "pending_pressure" if pressure_only else "policy_timer"
+                        record["policy_trigger"] = when
+                        record["pending_at_recovery"] = pending
+                        if pressure_only:
+                            when = now
                         record["queue_samples"].append({"time": now, "estimate": queue_cost,
                             "arrival_reserve_seconds": getattr(args, "arrival_reserve_prefixes", 0) * costs["prefix"]})
                         record["trigger_lateness_ms"] = (now - when) * 1000
@@ -348,6 +365,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "work": work_summary(records, args.policy, args.duration),
                 "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
                 "remote_peak_requests": remote_peak, "remote_remaining_requests": remote_live,
+                "pending_peak_requests": pending_peak,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
     finally:
         if "generator" in locals() and not generator.done():
@@ -370,6 +388,8 @@ def main():
     p.add_argument("--policy", choices=POLICIES, default="deadline")
     p.add_argument("--capacity-fallback", choices=["reject", "local"], default="reject",
                    help="Shared capacity fallback for recovering policies; resource caps stay unchanged")
+    p.add_argument("--pressure-reserve-slots", type=int, default=0,
+                   help="Expedite at most one local recovery under pending pressure; requires local capacity fallback")
     p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")
     p.add_argument("--weights", choices=["random", "pretrained"], default="pretrained")
     p.add_argument("--device", choices=["cpu", "cuda", "mps"], default="cpu")

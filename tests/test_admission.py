@@ -51,10 +51,11 @@ class AdmissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             can_finish_local(**dict(budget, queue=float('nan')))
 
-    def run_trace(self, policy='immediate', mode='local', byte_limit=64, full_cost=.003):
+    def run_trace(self, policy='immediate', mode='local', byte_limit=64, full_cost=.003, reserve_slots=0, margin_ms=500):
         args = SimpleNamespace(max_live=2, activation_limit_bytes=byte_limit,
             fixed_ms=0, deadline_ms=500, duration=.35, label=0, policy=policy,
-            split='layer2', transport_timeout=2, margin_ms=500, guard_ms=0,
+            split='layer2', transport_timeout=2, margin_ms=margin_ms, guard_ms=0,
+            pressure_reserve_slots=reserve_slots,
             capacity_fallback=mode)
         health = SimpleNamespace(available=True, generation=0, events=[], samples=[])
         with patch('dart.queued.remote_attempt', delayed_remote), patch('dart.queued.manifest', return_value={}):
@@ -108,3 +109,23 @@ class AdmissionTests(unittest.TestCase):
         self.assertEqual(report['work']['capacity_full_executions'], 0)
         self.assertFalse(report['records'][3]['capacity_budget_seconds']['feasible'])
         self.assertEqual(report['activation_remaining_bytes'], 0)
+
+    def test_pressure_response_precedes_timer_without_extra_capacity(self):
+        report = self.run_trace(policy='deadline', reserve_slots=1, margin_ms=0)
+        records = report['records']
+        accelerated = [r for r in records if r.get('recovery_trigger_reason') == 'pending_pressure']
+        self.assertTrue(accelerated)
+        self.assertTrue(all(r['status'] == 'completed' for r in records))
+        self.assertLessEqual(report['pending_peak_requests'], 2)
+        self.assertEqual(report['remote_peak_requests'], 2)
+        self.assertEqual(report['remote_remaining_requests'], 0)
+        self.assertEqual(report['activation_remaining_bytes'], 0)
+        for record in accelerated:
+            self.assertLess(record['actual_trigger'], record['policy_trigger'])
+            self.assertGreaterEqual(record['pending_at_recovery'], 1)
+            for other in records:
+                if other is record:
+                    continue
+                for attempt in other['attempts']:
+                    if attempt['path'] == 'local' and 'ended' in attempt:
+                        self.assertFalse(attempt['queued_at'] <= record['actual_trigger'] < attempt['ended'])

@@ -52,19 +52,23 @@ async def run(args, model, inputs, image_ids):
             a=(await call(lambda:model.prefix(inputs[0],split).cpu()))['value']
             await call(lambda:model.suffix(a,split).cpu())
         dispatch.clear();lag.clear()
+        contexts = [('layer2','full'),('layer2','prefix'),('layer2','mixed'),('layer3','prefix'),('layer3','mixed')]
+        if getattr(args, 'include_capacity_mix', False):
+            contexts += [('layer2','capacity_mix'), ('layer3','capacity_mix')]
         for rate in (10,25):
-            for split,mode in [('layer2','full'),('layer2','prefix'),('layer2','mixed'),('layer3','prefix'),('layer3','mixed')]:
+            for split,mode in contexts:
                 samples=defaultdict(list);tasks=[];origin=time.perf_counter()
                 async def request(i,x):
-                    if mode=='full':
+                    if mode=='full' or (mode=='capacity_mix' and i%2==0):
                         r=await call(lambda:model.full(x).cpu());samples['full'].append(elapsed(r))
                         if int(r['value'].argmax())!=expected[i]:raise ValueError('Full prediction mismatch')
                     else:
                         r=await call(lambda:model.prefix(x,split).cpu());samples['prefix'].append(elapsed(r))
-                        if mode=='mixed' and i%2==0:
+                        if (mode=='mixed' and i%2==0) or (mode=='capacity_mix' and i%4==1):
                             activation=r['value']
                             # Half of prefixes receive delayed continuation, alongside future arrivals.
-                            await asyncio.sleep(.18 if rate==10 else .36)
+                            if mode=='mixed':
+                                await asyncio.sleep(.18 if rate==10 else .36)
                             r=await call(lambda:model.suffix(activation,split).cpu());samples['suffix'].append(elapsed(r))
                             samples['suffix_queue_wait'].append((r['started']-r['queued_at'])*1000)
                             if int(r['value'].argmax())!=expected[i]:raise ValueError('Split prediction mismatch')
@@ -88,7 +92,7 @@ async def run(args, model, inputs, image_ids):
         splits={}
         for split in ('layer2','layer3'):
             splits[split]={key:envelope([p['stats'][metric] for p in phases if p['split']==split and metric in p['stats']]) for key,metric in [('prefix','prefix'),('host_suffix','suffix')]}
-        return {'kind':'loaded_calibration_v3','cost_contract':'host_return_v1','identity':model.identity,
+        return {'kind':'loaded_calibration_v4' if getattr(args, 'include_capacity_mix', False) else 'loaded_calibration_v3','cost_contract':'host_return_v1','identity':model.identity,
                 'environment':environment,'implementation_sha256':implementation_hash(),
                 'input_manifest_sha256':file_hash(args.manifest),'image_ids':image_ids,
                 'configuration':vars(args),'phases':phases,'splits':splits,
@@ -110,6 +114,8 @@ def main():
     p.add_argument('--dataset-root',required=True)
     p.add_argument('--output',required=True)
     p.add_argument('--count',type=int,default=200)
+    p.add_argument('--include-capacity-mix',action='store_true',
+                   help='Add 50% full / 25% prefix+immediate suffix / 25% prefix-only contexts')
     args=p.parse_args()
     if args.count<20:raise ValueError('At least twenty calibration images required')
     if Path(args.output).exists():raise FileExistsError(args.output)

@@ -1,4 +1,4 @@
-# DART — Deadline-Aware Recovery Technique
+# DART â€” Deadline-Aware Recovery Technique
 
 Research prototype for deadline-aware local continuation of split inference.
 Intended devices: **Jetson Orin Nano Super source + Apple M4 MacBook Pro helper**.
@@ -112,5 +112,5 @@ execution timing and tests measured prefix-work reserves. See its report for
 148 completed tuning/confirmation trials and the remaining admission bottleneck.
 
 The [admission fallback engineering checkpoint](docs/ADMISSION_FALLBACK.md) adds
-shared bounded local fallback for recovering policies. Hardware validation and
-pending-pressure protection remain next; held-out evaluation stays paused.
+shared bounded local fallback and pending-pressure protection for recovering
+policies. Hardware validation remains next; held-out evaluation stays paused.

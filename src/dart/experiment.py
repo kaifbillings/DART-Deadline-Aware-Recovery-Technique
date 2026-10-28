@@ -142,6 +142,7 @@ def main():
     parser.add_argument("--guard-ms", type=float, default=2)
     parser.add_argument("--capacity-fallback", choices=["reject", "local"], default="reject")
     parser.add_argument("--arrival-reserve-prefixes", type=float, default=0)
+    parser.add_argument("--pressure-reserve-slots", type=int, default=0)
     parser.add_argument("--max-live", type=int, default=8)
     parser.add_argument("--activation-limit-bytes", type=int, default=16 * 1024 * 1024)
     parser.add_argument("--transport-timeout", type=float, default=2)
@@ -197,7 +198,7 @@ def main():
         command = [sys.executable, "-m", "dart.queued", "--trial", str(trial_path),
                    "--profile", str(Path(args.profile).resolve()), "--output", str(report_path)]
         for key in ("purpose", "model", "weights", "device", "host", "port", "split", "max_images", "fixed_ms",
-                    "margin_ms", "overhead_ms", "guard_ms", "capacity_fallback", "arrival_reserve_prefixes", "max_live", "activation_limit_bytes",
+                    "margin_ms", "overhead_ms", "guard_ms", "capacity_fallback", "arrival_reserve_prefixes", "pressure_reserve_slots", "max_live", "activation_limit_bytes",
                     "transport_timeout", "health_interval", "health_timeout", "manifest", "dataset_root"):
             value = getattr(args, key)
             if value is not None:
