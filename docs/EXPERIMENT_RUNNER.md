@@ -88,7 +88,9 @@ process limit covering setup, warm-up, execution and drain. A child that exceeds
 it is killed, marked invalid, and stops the experiment. It is never assigned a
 scientific zero score. Missing remote replies still leave remote compute unknown.
 An unavailable helper at trial startup also stops the experiment rather than
-silently turning an intended healthy trial into a local-only run.
+silently turning an intended healthy trial into a local-only run. The child also
+requires its own initial probe through the trial proxy to succeed before starting
+arrivals; a successful earlier parent preflight is insufficient.
 
 ## Outputs and resume
 

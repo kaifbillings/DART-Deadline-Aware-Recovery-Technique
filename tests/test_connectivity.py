@@ -59,6 +59,16 @@ class ConnectivityTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 normalize_intervals(intervals)
 
+    def test_planned_trial_rejects_failed_initial_probe(self):
+        args = SimpleNamespace(arrival_offsets=[0], duration=1, host="localhost", port=1,
+                               trial="planned.json")
+        model = SimpleNamespace(identity={})
+        with patch("dart.connectivity.probe", side_effect=TimeoutError("startup jitter")), \
+                patch("dart.queued._execute") as run:
+            with self.assertRaisesRegex(ValueError, "successful initial helper probe"):
+                asyncio.run(execute(args, model, {"full": .1, "prefix": .1, "suffix": .1}, [object()]))
+            run.assert_not_called()
+
     def test_outage_reentry_does_not_replay_existing_requests(self):
         torch.set_num_threads(1)
         model = SplitResNet(weights="random")

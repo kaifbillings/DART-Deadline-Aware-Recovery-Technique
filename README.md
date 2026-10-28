@@ -73,7 +73,8 @@ Terminal 2:
 python -m dart client --device cpu --host 127.0.0.1 --port 50051 --split layer2 --output results/client.json
 ```
 
-See [device setup](docs/DEVICE_SETUP.md) for SSH, native MPS, and Jetson CUDA.
+See [device setup](docs/DEVICE_SETUP.md) for SSH and native MPS, and
+[Orin setup](docs/JETSON_SETUP.md) for the installed Jetson CUDA environment.
 Device selection is explicit; the application does not silently fall back to CPU.
 The helper rejects a different weight hash, split/shape mismatch, malformed frames,
 and nonfinite tensors. Binary payloads use bounded framing, not pickle.
@@ -84,7 +85,8 @@ See [pre-Orin implementation](docs/PRE_ORIN.md) for profiling, six recovery poli
 exactly-once completion, bounded activation retention, and preliminary open-loop
 execution. See [ImageNet setup](docs/DATASET.md) for the labeled validation corpus.
 
-Next gates are Orin CUDA correctness and profiling, calibrated network faults,
-held-out partitions and paired evaluation on the Orin. The reconnection monitor and
+Initial Orin CUDA and Orin-to-Mac split correctness checks have passed. Next gates
+are representative calibration, calibrated network faults, held-out partitions,
+and paired evaluation on the Orin. The reconnection monitor and
 resumable experiment runner are implemented; see [experiment runner](docs/EXPERIMENT_RUNNER.md).
 Do not interpret Windows/Mac functional checks as Orin performance evidence.

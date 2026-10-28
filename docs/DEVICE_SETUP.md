@@ -1,6 +1,7 @@
 # Device setup and SSH deployment
 
-The Orin is not yet available. Native MPS and Windows-to-Mac correctness checks
+The Orin is now available; see [Orin setup](JETSON_SETUP.md) for its platform and
+validation status. Native MPS and Windows-to-Mac correctness checks
 have passed on a small input set; see [validation](VALIDATION.md). The Mac project
 is installed in `~/Projects/DART`, with Python at `.venv/bin/python`.
 

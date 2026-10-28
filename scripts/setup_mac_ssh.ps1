@@ -19,23 +19,21 @@ if (-not (Test-Path -LiteralPath $dartKeyPath)) {
 if (-not (Test-Path -LiteralPath "$dartKeyPath.pub")) {
     throw 'Public key file is missing. Existing private key was not changed.'
 }
-$dartInstallCommand = @'
-umask 077
-mkdir -p "$HOME/.ssh"
-touch "$HOME/.ssh/authorized_keys"
-IFS= read -r dart_key
-dart_key=$(printf '%s' "$dart_key" | tr -d '\r')
-if ! grep -qxF "$dart_key" "$HOME/.ssh/authorized_keys"; then
-    printf '%s\n' "$dart_key" >> "$HOME/.ssh/authorized_keys"
-fi
-chmod 700 "$HOME/.ssh"
-chmod 600 "$HOME/.ssh/authorized_keys"
-'@
-Write-Host 'Enter the Mac login password when SSH asks. Only the public key is sent.'
-Get-Content -LiteralPath "$dartKeyPath.pub" | & ssh $Destination $dartInstallCommand
-if ($LASTEXITCODE -ne 0) { throw 'Public key installation failed.' }
+# Copy bytes with SCP: Windows PowerShell native argument/pipeline conversion can
+# corrupt a public key passed through a multiline remote shell command.
+& ssh-keygen -lf "$dartKeyPath.pub"
+if ($LASTEXITCODE -ne 0) { throw 'Local public key is invalid. No remote files were changed.' }
+$dartTransferName = 'dart-public-key-' + [guid]::NewGuid().ToString('N') + '.pub'
+Write-Host 'Enter the destination login password when asked (possibly twice). Only the public key is sent.'
+& scp -o ConnectTimeout=10 "$dartKeyPath.pub" "${Destination}:$dartTransferName"
+if ($LASTEXITCODE -ne 0) { throw 'Public key transfer failed.' }
+# Generated filename contains only safe characters. No double quotes or shell
+# variables cross Windows native argument parsing. Keep a unique backup before append.
+$dartInstallCommand = "umask 077 && mkdir -p ~/.ssh && ssh-keygen -lf ~/$dartTransferName && touch ~/.ssh/authorized_keys && cp -p ~/.ssh/authorized_keys ~/.ssh/authorized_keys.before-$dartTransferName && (grep -qxF -f ~/$dartTransferName ~/.ssh/authorized_keys || (printf '\n' >> ~/.ssh/authorized_keys && cat ~/$dartTransferName >> ~/.ssh/authorized_keys)) && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys && rm ~/$dartTransferName"
+& ssh -o ConnectTimeout=10 $Destination $dartInstallCommand
+if ($LASTEXITCODE -ne 0) { throw 'Public key installation failed. The transferred public key was left for inspection.' }
 & ssh -i $dartKeyPath -o IdentitiesOnly=yes -o BatchMode=yes $Destination 'uname -m'
 if ($LASTEXITCODE -ne 0) {
-    throw 'Unattended login failed. If the key has a passphrase, unlock it in your SSH agent and retry.'
+    throw 'Unattended login failed. The server may reject the key or the local key may be locked; inspect SSH verbose diagnostics before changing credentials.'
 }
 Write-Host 'DART SSH key authentication works. Tell the coding assistant setup is complete.'

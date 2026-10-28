@@ -109,6 +109,8 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
                           getattr(args, "health_interval", .25), getattr(args, "health_timeout", .2))
     try:
         await health.start()
+        if getattr(args, "trial", None) and not health.available:
+            raise ValueError("Trial requires a successful initial helper probe before arrivals")
         return await _execute(args, model, costs, inputs, labels, image_ids, offsets, health, proxy, host, port)
     finally:
         await health.close()

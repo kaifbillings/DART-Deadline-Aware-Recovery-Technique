@@ -81,9 +81,9 @@ The temporary helper and SSH tunnel are stopped after testing.
 
 ## Not established yet
 
-Orin CUDA correctness, Orin-to-Mac equivalence, useful split speedup, source GPU
-memory/thermal limits, calibrated network outages, and statistically supported
-recovery benefit remain unmeasured. The open-loop runner remains a development implementation; frozen
+Initial Orin CUDA and Orin-to-Mac equivalence checks are now recorded below.
+Useful split speedup, sustained source GPU memory/thermal limits, calibrated network
+outages, and statistically supported recovery benefit remain unmeasured. The open-loop runner remains a development implementation; frozen
 calibration/evaluation partitions and hardware validation remain to be completed.
 
 ## Labeled data readiness (2026-10-14)
@@ -124,3 +124,35 @@ Local evidence: `results/runner-smoke-20261016`,
 `results/mac-labeled-runner-summary-20261016.json`.
 Full labeled evidence remains on the Mac at
 `~/Projects/DART/results/labeled-runner-smoke-20261016`.
+
+
+## Orin hardware setup and correctness (2026-10-28)
+
+Source and helper revision during tests: `99d476b`. The source was the physical
+Orin Nano Super, running Jetson Linux R39.2.1 with PyTorch 2.12.1+cu132 and
+CUDA 13.2, Python 3.12.3, float32 and TF32 disabled. The helper was the existing
+Mac MPS environment (PyTorch 2.9.1 / torchvision 0.24.1). See JETSON_SETUP.md for
+hardware, installation provenance, and the unresolved cuSPARSELt metadata warning.
+`pip check` is NOT clean; actual tested execution succeeds. No vendor files were
+patched and no driver, power mode, or system Python changes were made.
+
+- All 37 existing regression tests passed on the Jetson (CPU unit/integration
+  coverage); separate GPU validation established CUDA execution.
+- Twenty-four local CUDA comparisons passed: ResNet18 and ResNet50, three split
+  points, three synthetic inputs and one real image per model. Maximum logit
+  difference between full and split execution on the same GPU was zero.
+- Twelve ResNet50 Orin-CUDA-prefix/Mac-MPS-suffix comparisons passed: three
+  synthetic inputs and one real image at each split. All top predictions matched;
+  maximum absolute logit difference was 2.861023e-6. Original tolerances remained
+  atol=1e-4 and rtol=1e-3. The checkpoint state hash matched the prior ResNet50 hash.
+- A 32-image labeled development subset was copied from the Mac's verified
+  validation corpus with seed 17; its manifest retains the source-manifest hash.
+  This is not a held-out partition or an ImageNet accuracy evaluation.
+- A preliminary ResNet50 CUDA host-return profile was generated (5 warm-ups,
+  30 samples per measured path). It is a warm synthetic development profile,
+  not final calibration. A bounded tegrastats sample was captured separately.
+
+Evidence is retained on the Jetson under `~/Projects/DART/results` and copied
+locally into `results/orin-20261028`. These correctness tests used localhost SSH
+forwarding through Windows across Wi-Fi. The extra hop and encryption preclude
+interpreting these times as direct Orin-to-Mac network performance.

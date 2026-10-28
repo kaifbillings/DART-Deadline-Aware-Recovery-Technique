@@ -1,0 +1,5 @@
+# Validated only on Jetson Linux R39.2.1 / Python 3.12 (JetPack 7.2.1).
+# Do not use this file for JetPack 6 or CPU/Mac environments.
+--index-url https://download.pytorch.org/whl/cu132
+torch==2.12.1
+torchvision==0.27.1

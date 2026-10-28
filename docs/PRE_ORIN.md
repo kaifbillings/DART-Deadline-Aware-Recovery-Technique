@@ -1,7 +1,8 @@
-# Pre Orin implementation and remaining gates
+# Implementation and remaining hardware gates
 
-The Mac is available as an MPS helper. Windows is a temporary CPU source for
-functional checks only; it is not a proxy for the Orin's timing or memory behavior.
+The Mac is available as an MPS helper, and the Orin CUDA source is installed.
+See JETSON_SETUP.md and VALIDATION.md for hardware-stage evidence. Earlier Windows
+CPU checks remain functional evidence only, not a proxy for Orin behavior.
 
 ## Implemented foundations
 
@@ -67,9 +68,10 @@ intentionally avoids offload buffers; all continuation policies share their limi
 
 ## Next work and Orin dependent decisions
 
-1. On arrival: record JetPack, power/cooling/storage/memory, install supported
-   PyTorch, confirm CUDA, and run all local and cross-device correctness checks.
-2. Profile the real source and wired transport; choose split, queue limits, and
+1. Initial Orin environment capture, CUDA setup, and local/cross-device correctness
+   checks are complete. Verify sustained cooling and memory behavior before final runs.
+2. Extend preliminary source profiles to representative inputs and the final Wi-Fi
+   transport; choose split, queue limits, and
    justified timing percentiles. Do not intentionally slow local execution.
 3. Prepare held-out manifest partitions and validate the integrated runner on the
    actual source GPU. TCP outage execution is implemented; packet-level verification
@@ -81,5 +83,5 @@ intentionally avoids offload buffers; all continuation policies share their limi
 6. Run paired repetitions and held-out conditions, queue/overhead/margin ablations,
    restart-from-input comparison, and then the shared local-or-split selector.
 
-The current work reduces implementation risk before the board arrives; it does
+The current work reduces implementation risk and establishes initial CUDA correctness; it does
 not complete the proposal's evaluation or establish a performance advantage.
