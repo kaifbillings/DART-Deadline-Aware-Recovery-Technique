@@ -10,7 +10,8 @@ requests/s, full/prefix/mixed phases, and twenty one-second dormant continuation
 per split. Mixed phases continue half of prefixes after 180/360 ms respectively.
 Layer 2 and layer 3 budgets are the maximum measured context p99 for each path;
 this is an explicit empirical envelope, not a pooled percentile or guarantee.
-Local dispatch and loop-lag p99 set overhead and guard. No tuning labels choose
+Local dispatch p99 sets overhead. Guard is the 1 ms intentional polling
+interval plus loop-lag p99. No tuning labels choose
 these costs. Calibration source and data hashes are saved with the report.
 
 After calibration, use the same measured budgets for every policy. Test healthy
@@ -38,3 +39,10 @@ Orin mode, source and input hashes. A failed readiness check is infrastructure
 failure, not a zero performance score. A surviving helper probe does not imply
 inference tail latency is acceptable. Record helper holds explicitly; this does
 not replace physical disconnect/reconnection or packet-level DDIL experiments.
+
+The initial screen plan omitted the known 1 ms polling interval from its guard.
+It was stopped during the healthy layer-3 block, before stall-policy results
+were inspected. Preserve its partial records under `results/loaded-v3-screen`;
+they are not the final screen. The corrected prospective plan is
+`screen-poll-guard.json`, with a new output directory `results/loaded-v3-screen-r2`.
+No model cost or candidate was changed in this correction.

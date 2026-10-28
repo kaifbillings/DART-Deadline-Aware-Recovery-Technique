@@ -1,0 +1,69 @@
+"""Audit and summarize a complete v3 tuning study; refuse partial results."""
+import argparse,csv,hashlib,json
+from collections import Counter,defaultdict
+from pathlib import Path
+import numpy as np
+from dart.analysis import paired_interval
+
+p=argparse.ArgumentParser();p.add_argument('--evidence',required=True);p.add_argument('--study',required=True);p.add_argument('--plan',required=True);p.add_argument('--output',required=True);args=p.parse_args()
+base=Path(args.evidence);root=base/'results'/args.study
+plan_path=base/args.plan
+hash_file=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+plan=json.loads(plan_path.read_text());index=json.loads((root/'index.json').read_text());config=json.loads((root/'configuration.json').read_text())
+assert config['plan_sha256']==hash_file(plan_path)
+assert config['implementation_sha256']==plan['implementation_sha256']
+allowed={r['path'] for r in json.loads(Path('configs/frozen/imagenet-partitions-v1/tuning.json').read_text())['records']}
+paired=defaultdict(list);rows=[];details=[]
+for i,case in enumerate(plan['cases']):
+ e=index['runs'][str(i)];assert e['status']=='complete',case['name']
+ f=root/e['report'];assert hash_file(f)==e['sha256'];r=json.loads(f.read_text())
+ inp=f.with_name(f.stem+'-input.json');assert hash_file(inp)==r['trial_sha256'];trial=json.loads(inp.read_text())
+ assert r['profile_sha256']==plan['profile_sha256'] and r['input_manifest_sha256']==plan['manifest_sha256']
+ assert r['configuration']['purpose']=='tuning' and r['activation_remaining_bytes']==0
+ ids=[v['image_id'] for v in r['records']]
+ assert len(ids)==len(set(ids))==r['summary']['submitted']==len(trial['arrivals_seconds'])
+ assert set(ids)<=allowed
+ paired[case['block']].append((ids,trial['arrivals_seconds'],trial['stall_intervals_seconds']))
+ errors=[];queue_errors=[];dispatch=[];triggers=[]
+ for rec in r['records']:
+  if 'trigger_lateness_ms' in rec:triggers.append(rec['trigger_lateness_ms'])
+  for attempt in [rec.get('prefix_attempt',{})]+[a for a in rec['attempts'] if a['path']=='local']:
+   if attempt.get('error'):errors.append(attempt['error'])
+   if 'dispatch_delay_ms' in attempt:dispatch.append(attempt['dispatch_delay_ms'])
+  a=next((a for a in rec['attempts'] if a['path']=='local' and 'started' in a),None)
+  if a and rec['queue_samples']:
+   estimate=rec['queue_samples'][-1]['estimate']*1000;actual=(a['started']-a['queued_at'])*1000;queue_errors.append(actual-estimate)
+   details.append(dict(case=case['name'],request=rec['request_id'],queue_estimate_ms=estimate,actual_queue_ms=actual,queue_error_ms=actual-estimate,dispatch_delay_ms=a['dispatch_delay_ms'],trigger_lateness_ms=rec['trigger_lateness_ms'],completion_lateness_ms=(a['ended']-rec['deadline'])*1000))
+ assert not errors
+ percentile=lambda x:float(np.percentile(x,95)) if x else None
+ rows.append(dict(name=case['name'],split=case['split'],scenario=case['scenario'],variant=case['variant'],policy=case['policy'],seed=case['seed'],rate=case['rate'],deadline_ms=case['deadline_ms'],parameters=case['parameters'],**r['summary'],**r['work'],health_unavailable_events=sum(not v['available'] for v in r['health_events']),rejection_reasons=dict(Counter(v.get('rejection_reason','unknown') for v in r['records'] if v['status']=='rejected')),queue_error_p95_ms=percentile(queue_errors),dispatch_delay_p95_ms=percentile(dispatch),trigger_lateness_p95_ms=percentile(triggers)))
+assert all(all(x==values[0] for x in values) for values in paired.values())
+out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
+audit={'complete_trials':len(rows),'submitted':sum(r['submitted'] for r in rows),'paired_inputs_and_arrivals_match':True,'evaluation_images_used':0,'source_errors':0,'activation_cleanup_passed':True,'plan_sha256':hash_file(plan_path),'profile_sha256':plan['profile_sha256'],'implementation_sha256':plan['implementation_sha256']}
+(out/'audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
+(out/'rows.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')
+keys=['name','split','scenario','variant','seed','rate','deadline_ms','submitted','completed','rejected','expired','J','deadline_completion_rate','source_execution_ms_per_submission','executed_local_continuations','health_unavailable_events','queue_error_p95_ms','dispatch_delay_p95_ms','trigger_lateness_p95_ms']
+with (out/'summary.csv').open('w',newline='') as f:
+ w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(rows)
+if details:
+ with (out/'queue-diagnostics.csv').open('w',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(details[0]));w.writeheader();w.writerows(details)
+selection={};comparisons={}
+for split in sorted({r['split'] for r in rows}):
+ selection[split]={}
+ for policy in ('fixed','adaptive','deadline'):
+  candidates=[]
+  for variant in sorted({r['variant'] for r in rows if r['split']==split and r['policy']==policy}):
+   group=[r for r in rows if r['split']==split and r['variant']==variant]
+   candidates.append({'variant':variant,'mean_J':float(np.mean([r['J'] for r in group])),'mean_source_ms':float(np.mean([r['source_execution_ms_per_submission'] for r in group])),'parameters':group[0]['parameters']})
+  selection[split][policy]=min(candidates,key=lambda c:(-c['mean_J'],c['mean_source_ms'],c['variant']))
+ for scenario in ('healthy','response_stall'):
+  group=[r for r in rows if r['split']==split and r['scenario']==scenario]
+  ref={r['seed']:r for r in group if r['policy']=='fixed'}
+  if len(ref)>=2 and len(ref)==sum(r['policy']=='fixed' for r in group):
+   for policy in ('deadline','adaptive','local','no_recovery'):
+    g={r['seed']:r for r in group if r['policy']==policy}
+    if g.keys()==ref.keys():comparisons[f'{split}/{scenario}/{policy}-minus-fixed']={k:paired_interval({s:r[k] for s,r in g.items()},{s:r[k] for s,r in ref.items()}) for k in ('J','deadline_completion_rate','source_execution_ms_per_submission')}
+(out/'selection.json').write_text(json.dumps(selection,indent=2),encoding='utf-8')
+(out/'paired-comparisons.json').write_text(json.dumps(comparisons,indent=2),encoding='utf-8')
+print(json.dumps(audit));print(json.dumps(selection,indent=2))

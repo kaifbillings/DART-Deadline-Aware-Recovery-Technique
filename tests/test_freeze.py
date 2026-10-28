@@ -69,3 +69,20 @@ class FreezeTests(unittest.TestCase):
   from dart.freeze_settings import derive
   for data in ({'kind':'invalid_calibration'}, {'kind':'representative_calibration','full':{'count':999}}):
    with self.assertRaises(ValueError): derive(data)
+
+class LoadedProfileTests(unittest.TestCase):
+ def test_explicit_loaded_budget_and_legacy_profile(self):
+  from types import SimpleNamespace
+  from unittest.mock import patch
+  from dart.profile import load_costs
+  identity={'weights':'test'};model=SimpleNamespace(identity=identity,device='cpu')
+  environment=dict.fromkeys(('device','machine','hostname','platform','torch','torchvision','threads','precision'),'test')
+  with tempfile.TemporaryDirectory() as d,patch('dart.profile.manifest',return_value=environment):
+   path=Path(d)/'profile.json'
+   profile={'cost_contract':'host_return_v1','identity':identity,'environment':environment,'full':{'p95_ms':40},'splits':{'layer2':{'prefix':{'p95_ms':20},'host_suffix':{'p95_ms':30}}}}
+   path.write_text(json.dumps(profile));self.assertEqual(load_costs(path,model,'layer2'),{'full':.04,'prefix':.02,'suffix':.03})
+   profile['splits']['layer2']['prefix']={'budget_ms':27,'selection':'maximum context p99'}
+   path.write_text(json.dumps(profile));self.assertEqual(load_costs(path,model,'layer2')['prefix'],.027)
+   profile['splits']['layer2']['prefix']['budget_ms']=-1
+   path.write_text(json.dumps(profile))
+   with self.assertRaises(ValueError):load_costs(path,model,'layer2')
