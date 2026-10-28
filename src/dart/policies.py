@@ -38,11 +38,11 @@ class AdaptiveTimeout:
 
 
 def trigger_at(policy, *, offload, deadline, queue=0, suffix=0, overhead=0,
-               margin=0, guard=0, fixed=.1, adaptive=.1, transport_failed=False):
+               margin=0, guard=0, arrival_reserve=0, fixed=.1, adaptive=.1, transport_failed=False):
     if policy not in POLICIES:
         raise ValueError("Unknown policy")
     nonnegative(offload=offload, deadline=deadline, queue=queue, suffix=suffix,
-                overhead=overhead, margin=margin, guard=guard, fixed=fixed, adaptive=adaptive)
+                overhead=overhead, margin=margin, guard=guard, arrival_reserve=arrival_reserve, fixed=fixed, adaptive=adaptive)
     if policy == "no_recovery":
         return math.inf
     if policy in ("local", "immediate") or transport_failed:
@@ -51,7 +51,7 @@ def trigger_at(policy, *, offload, deadline, queue=0, suffix=0, overhead=0,
         return offload + fixed
     if policy == "adaptive":
         return offload + adaptive
-    return max(offload, deadline - queue - suffix - overhead - margin - guard)
+    return max(offload, deadline - queue - suffix - overhead - margin - guard - arrival_reserve)
 
 
 def queue_delay(active_cost, active_elapsed, waiting_costs):

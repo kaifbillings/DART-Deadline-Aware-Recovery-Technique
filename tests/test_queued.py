@@ -54,3 +54,45 @@ class QueueTests(unittest.TestCase):
         self.assertGreater(report["summary"]["rejected"], 0)
         self.assertEqual(report["activation_remaining_bytes"], 0)
         self.assertTrue(all(r["status"] in ("completed", "rejected", "expired") for r in report["records"]))
+
+class QueueDispatchRegressionTests(unittest.TestCase):
+    def test_executor_delay_is_not_execution_progress(self):
+        async def check():
+            queue=LocalQueue();gate=threading.Event();entered=threading.Event()
+            def block():
+                entered.set();gate.wait(3)
+            blocker=queue.executor.submit(block)
+            self.assertTrue(entered.wait(1))
+            job=queue.submit(lambda:42,.1)
+            worker=asyncio.create_task(queue.worker())
+            try:
+                await asyncio.sleep(.03)
+                self.assertIsNotNone(job.dispatched)
+                self.assertIsNone(job.started)
+                self.assertAlmostEqual(queue.estimate(),.1)
+                queue.submit(lambda:7,.04)
+                self.assertAlmostEqual(queue.estimate(),.14)
+                # Dispatched jobs own their lifetime even before the thread begins.
+                queue.cancel_queued(job)
+                self.assertFalse(job.cancelled)
+                gate.set();result=await job.future
+                self.assertEqual(result['value'],42)
+                self.assertGreaterEqual(result['dispatch_delay_ms'],20)
+                self.assertGreaterEqual(result['started'],result['dispatched'])
+            finally:
+                gate.set();await queue.queue.join();queue.queue.put_nowait(None)
+                await worker;queue.executor.shutdown()
+        asyncio.run(check())
+
+    def test_arrival_reserve_advances_deadline_trigger_only(self):
+        from dart.policies import trigger_at
+        common=dict(offload=0,deadline=.25,queue=0,suffix=.02)
+        normal=trigger_at('deadline',**common)
+        reserved=trigger_at('deadline',**common,arrival_reserve=.04)
+        self.assertAlmostEqual(normal-reserved,.04)
+        # A new 40 ms prefix after the reserved trigger cannot jump ahead of
+        # an already queued continuation; budgeting does not inspect the trace.
+        self.assertLess(reserved,.2)
+        self.assertGreater(normal,.2)
+        self.assertEqual(trigger_at('fixed',**common,arrival_reserve=.04),.1)
+        with self.assertRaises(ValueError):trigger_at('deadline',**common,arrival_reserve=-1)

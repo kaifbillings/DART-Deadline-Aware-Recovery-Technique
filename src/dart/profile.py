@@ -19,9 +19,11 @@ def load_costs(path, model, split):
     for key in ("device", "machine", "hostname", "platform", "torch", "torchvision", "threads", "precision"):
         if report["environment"].get(key) != current.get(key):
             raise ValueError(f"Profile environment mismatch: {key}")
-    costs = {"full": report["full"]["p95_ms"] / 1000,
-             "prefix": report["splits"][split]["prefix"]["p95_ms"] / 1000,
-             "suffix": report["splits"][split]["host_suffix"]["p95_ms"] / 1000}
+    def budget(stat):
+        return stat["budget_ms"] if "budget_ms" in stat else stat["p95_ms"]
+    costs = {"full": budget(report["full"]) / 1000,
+             "prefix": budget(report["splits"][split]["prefix"]) / 1000,
+             "suffix": budget(report["splits"][split]["host_suffix"]) / 1000}
     if any(not math.isfinite(v) or v <= 0 for v in costs.values()):
         raise ValueError("Profile costs must be finite and positive")
     return costs

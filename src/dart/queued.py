@@ -35,6 +35,7 @@ class Job:
     cancelled: bool = False
     started: float | None = None
     submitted: float | None = None
+    dispatched: float | None = None
 
 
 class LocalQueue:
@@ -53,14 +54,16 @@ class LocalQueue:
     def estimate(self):
         active = self.active
         return queue_delay(active.cost if active else 0,
-                           max(0, time.perf_counter() - active.started) if active else 0,
+                           max(0, time.perf_counter() - active.started) if active and active.started is not None else 0,
                            [j.cost for j in self.waiting if not j.cancelled])
 
     @staticmethod
     def execute(job):
         start = time.perf_counter()
+        job.started = start
         value = job.fn()
-        return {"value": value, "started": start, "ended": time.perf_counter(), "queued_at": job.submitted}
+        return {"value": value, "started": start, "ended": time.perf_counter(), "queued_at": job.submitted, "dispatched": job.dispatched,
+                "dispatch_delay_ms": (start - job.dispatched) * 1000}
 
     async def worker(self):
         while True:
@@ -73,7 +76,7 @@ class LocalQueue:
                 if job.cancelled:
                     job.future.set_result({"skipped": True})
                 else:
-                    job.started = time.perf_counter()
+                    job.dispatched = time.perf_counter()
                     self.active = job
                     result = await asyncio.get_running_loop().run_in_executor(self.executor, self.execute, job)
                     job.future.set_result(result)
@@ -86,7 +89,7 @@ class LocalQueue:
                 self.queue.task_done()
 
     def cancel_queued(self, job):
-        if job is not None and job.started is None:
+        if job is not None and job.dispatched is None:
             job.cancelled = True
 
 
@@ -168,6 +171,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                           "deadline": deadline,
                           "label": labels[i % len(inputs)] if labels is not None else args.label,
                           "image_id": image_ids[i % len(inputs)] if image_ids is not None else args.image if hasattr(args, "image") else None,
+                          "pending_at_arrival": pending, "remote_live_at_arrival": remote_live,
+                          "activation_bytes_at_arrival": store.used,
                           "helper_available_at_arrival": health.available, "helper_generation": health.generation,
                           "attempts": [], "queue_samples": []}
                 state = {"key": key, "record": record, "prefix": None, "local": None,
@@ -175,6 +180,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                          "consumed": set(), "failed": False}
                 states.append(state)
                 if not admitted:
+                    record["rejection_reason"] = "pending_limit"
                     continue
                 pending += 1
                 x = inputs[i % len(inputs)]
@@ -203,6 +209,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     if activation is not None and now < record["deadline"]:
                         record["prefix_start"], record["prefix_end"] = result["started"], result["ended"]
                         if (record["helper_available_at_arrival"] and remote_live >= args.max_live) or not store.retain(key, activation):
+                            record["rejection_reason"] = "remote_limit" if remote_live >= args.max_live else "activation_limit"
                             registry.requests[key].status = "rejected"
                         else:
                             state["owner"] = True
@@ -243,12 +250,15 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     queue_cost = local.estimate()
                     when = trigger_at(args.policy, offload=state["offload"], deadline=record["deadline"],
                         queue=queue_cost, suffix=costs["suffix"], margin=args.margin_ms / 1000,
+                        arrival_reserve=getattr(args, "arrival_reserve_prefixes", 0) * costs["prefix"],
                         fixed=args.fixed_ms / 1000, adaptive=estimator.timeout,
                         overhead=getattr(args, "overhead_ms", 0) / 1000,
                         guard=getattr(args, "guard_ms", 2) / 1000,
                         transport_failed=state["failed"])
                     if now >= when:
-                        record["queue_samples"].append({"time": now, "estimate": queue_cost})
+                        record["queue_samples"].append({"time": now, "estimate": queue_cost,
+                            "arrival_reserve_seconds": getattr(args, "arrival_reserve_prefixes", 0) * costs["prefix"]})
+                        record["trigger_lateness_ms"] = (now - when) * 1000
                         record["planned_trigger"], record["actual_trigger"] = when, now
                         tensor = store.acquire(key)
                         state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
@@ -342,6 +352,8 @@ def main():
     p.add_argument("--health-timeout", type=float, default=.2)
     p.add_argument("--overhead-ms", type=float, default=0)
     p.add_argument("--guard-ms", type=float, default=2)
+    p.add_argument("--arrival-reserve-prefixes", type=float, default=0,
+                   help="DART-only extra prefix-cost budget; no future arrival trace is consulted")
     p.add_argument("--output", default="results/queued.json")
     args = p.parse_args()
     if args.trial:
@@ -357,7 +369,7 @@ def main():
     if (args.max_live < 1 or args.max_live > 16 or args.deadline_ms <= 0
             or any(not math.isfinite(v) or v < 0 for v in (args.rate, args.duration, args.deadline_ms,
                      args.fixed_ms, args.margin_ms, args.transport_timeout, args.health_interval,
-                     args.health_timeout, args.overhead_ms, args.guard_ms))
+                     args.health_timeout, args.overhead_ms, args.guard_ms, args.arrival_reserve_prefixes))
             or args.health_interval == 0 or args.health_timeout == 0 or args.rate == 0 or args.duration == 0 or args.transport_timeout == 0
             or args.activation_limit_bytes < 0 or args.max_images < 1
             or (args.manifest and (args.image or args.label is not None))
