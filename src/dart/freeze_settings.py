@@ -33,7 +33,7 @@ def derive(report):
         transport_timeout=max(2., ceil_ms(samples['remote_roundtrip']['max_ms'] * 2) / 1000),
         health_interval=max(.05, ceil_ms(report['health_probe']['p99_ms'] * 5) / 1000),
         health_timeout=max(.5, ceil_ms(report['health_probe']['max_ms'] * 2) / 1000),
-        trial_timeout=180)
+        trial_timeout=180, capacity_fallback="reject", arrival_reserve_prefixes=0)
     return params
 
 

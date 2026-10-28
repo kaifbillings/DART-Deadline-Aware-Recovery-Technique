@@ -39,11 +39,15 @@ class ExperimentTests(unittest.TestCase):
             plan.write_text(json.dumps(make_plan(10, 100, 1)))
             profile.write_text(json.dumps({"cost_contract": "host_return_v1", "identity": {}}))
             argv = ["experiment", "--plan", str(plan), "--profile", str(profile),
-                    "--output-dir", str(output), "--max-blocks", "1"]
+                    "--output-dir", str(output), "--max-blocks", "1",
+                    "--capacity-fallback", "local", "--arrival-reserve-prefixes", "2"]
             with patch("sys.argv", argv), patch("dart.experiment.wait_idle", return_value="test"), \
-                    patch("dart.experiment.subprocess.run", side_effect=subprocess.TimeoutExpired("child", .01)):
+                    patch("dart.experiment.subprocess.run", side_effect=subprocess.TimeoutExpired("child", .01)) as child:
                 with self.assertRaises(SystemExit):
                     main()
+            command = child.call_args.args[0]
+            self.assertEqual(command[command.index("--capacity-fallback") + 1], "local")
+            self.assertEqual(command[command.index("--arrival-reserve-prefixes") + 1], "2.0")
             index = json.loads((output / "index.json").read_text())
             self.assertEqual(len(index["runs"]), 1)
             self.assertEqual(index["runs"]["0"]["status"], "invalid_process_timeout")

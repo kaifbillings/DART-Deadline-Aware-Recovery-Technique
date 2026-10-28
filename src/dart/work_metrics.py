@@ -5,6 +5,7 @@ import numpy as np
 def summarize(records, policy, duration):
     prefix_ms = local_ms = nonwinning_ms = helper_ms = payload = 0
     recovery_count = timely_remote_recovery = unknown_helper = cancelled = 0
+    capacity_full = capacity_suffix = 0
     waits = []
     for r in records:
         prefix = r.get('prefix_attempt', {})
@@ -20,7 +21,10 @@ def summarize(records, policy, duration):
                 cancelled += bool(a.get('skipped'))
                 cost = a.get('compute_ms', 0) or 0
                 local_ms += cost
-                if policy != 'local' and 'compute_ms' in a:
+                if 'compute_ms' in a:
+                    capacity_full += a.get('execution_kind') == 'full_capacity'
+                    capacity_suffix += a.get('execution_kind') == 'suffix_capacity'
+                if policy != 'local' and 'compute_ms' in a and a.get('execution_kind') != 'full_capacity':
                     recovery_count += 1
                     timely_remote_recovery += remote_timely
                     if r['winner'] != 'local':
@@ -36,6 +40,7 @@ def summarize(records, policy, duration):
             'source_execution_ms_per_submission': (prefix_ms + local_ms) / n if n else None,
             'prefix_execution_ms': prefix_ms, 'local_execution_ms': local_ms,
             'executed_local_continuations': recovery_count,
+            'capacity_full_executions': capacity_full, 'capacity_suffix_executions': capacity_suffix,
             'continuations_with_observed_timely_remote_result': timely_remote_recovery,
             'nonwinning_continuation_ms': nonwinning_ms, 'cancelled_local_jobs': cancelled,
             'observed_helper_compute_ms': helper_ms, 'unknown_helper_attempts': unknown_helper,

@@ -15,6 +15,7 @@ from pathlib import Path
 from .connectivity import HelperHealth
 from .faults import DisconnectProxy
 
+from .admission import capacity_fallback_enabled, can_finish_local
 from .analysis import score
 from .work_metrics import summarize as work_summary
 from .lifecycle import Registry, ActivationStore
@@ -126,6 +127,7 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
 async def _execute(args, model, costs, inputs, labels, image_ids, offsets, health, proxy, host, port):
     # Git/environment collection must not block the event loop servicing the proxy.
     environment = await asyncio.to_thread(manifest, model.device)
+    capacity_fallback = capacity_fallback_enabled(args.policy, getattr(args, "capacity_fallback", "reject"))
     local = LocalQueue()
     worker = asyncio.create_task(local.worker())
     net_pool = ThreadPoolExecutor(max_workers=args.max_live)
@@ -143,6 +145,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         # Network jobs may outlive requests. Their leases continue counting toward limits.
         remote_tasks = []
         remote_live = 0
+        remote_peak = 0
 
         async def remote_call(key, tensor, metadata):
             nonlocal remote_live, adaptive_observations
@@ -158,6 +161,13 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 remote_live -= 1
                 store.release(key)
 
+        def local_budget(deadline, compute):
+            budget = dict(now=time.perf_counter(), deadline=deadline,
+                queue=local.estimate(), compute=compute,
+                overhead=getattr(args, "overhead_ms", 0) / 1000,
+                guard=getattr(args, "guard_ms", 2) / 1000)
+            return dict(budget, feasible=can_finish_local(**budget))
+
         async def generate():
             nonlocal pending
             for i, offset in enumerate(offsets):
@@ -165,7 +175,12 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 key = str(i)
                 arrival = start + offset
                 deadline = arrival + args.deadline_ms / 1000
-                admitted = pending < args.max_live
+                full_capacity = capacity_fallback and remote_live >= args.max_live
+                rejection = "pending_limit" if pending >= args.max_live else None
+                capacity_budget = local_budget(deadline, costs["full"]) if rejection is None and full_capacity else None
+                if capacity_budget is not None and not capacity_budget["feasible"]:
+                    rejection = "capacity_deadline_budget"
+                admitted = rejection is None
                 registry.submit(key, deadline, admitted)
                 record = {"request_id": key, "arrival": arrival, "actual_submission": time.perf_counter(),
                           "deadline": deadline,
@@ -176,15 +191,20 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                           "helper_available_at_arrival": health.available, "helper_generation": health.generation,
                           "attempts": [], "queue_samples": []}
                 state = {"key": key, "record": record, "prefix": None, "local": None,
-                         "remote": None, "owner": False, "terminal": not admitted,
+                         "remote": None, "owner": False, "terminal": not admitted, "local_kind": None,
                          "consumed": set(), "failed": False}
+                if capacity_budget is not None:
+                    record["capacity_budget_seconds"] = capacity_budget
                 states.append(state)
                 if not admitted:
-                    record["rejection_reason"] = "pending_limit"
+                    record["rejection_reason"] = rejection
                     continue
                 pending += 1
                 x = inputs[i % len(inputs)]
-                if args.policy == "local":
+                if args.policy == "local" or full_capacity:
+                    state["local_kind"] = "full_capacity" if full_capacity else "full_primary"
+                    if full_capacity:
+                        record["offload_skipped"] = "remote_capacity_at_arrival"
                     state["local"] = local.submit(lambda x=x: model.full(x).cpu(), costs["full"])
                 else:
                     # Host activation retained: its reload is included in measured suffix cost.
@@ -208,8 +228,18 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     record["prefix_attempt"] = dict(result)
                     if activation is not None and now < record["deadline"]:
                         record["prefix_start"], record["prefix_end"] = result["started"], result["ended"]
-                        if (record["helper_available_at_arrival"] and remote_live >= args.max_live) or not store.retain(key, activation):
-                            record["rejection_reason"] = "remote_limit" if remote_live >= args.max_live else "activation_limit"
+                        remote_full = record["helper_available_at_arrival"] and remote_live >= args.max_live
+                        rejection = None
+                        if remote_full and capacity_fallback:
+                            record["capacity_budget_seconds"] = local_budget(record["deadline"], costs["suffix"])
+                        if remote_full and not capacity_fallback:
+                            rejection = "remote_limit"
+                        elif remote_full and not record["capacity_budget_seconds"]["feasible"]:
+                            rejection = "capacity_deadline_budget"
+                        elif not store.retain(key, activation):
+                            rejection = "activation_limit"
+                        if rejection is not None:
+                            record["rejection_reason"] = rejection
                             registry.requests[key].status = "rejected"
                         else:
                             state["owner"] = True
@@ -219,9 +249,16 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                             hold = getattr(args, "response_hold_ms", 0) if any(a <= offsets[int(key)] < b for a, b in getattr(args, "stall_intervals", [])) else 0
                             metadata["response_hold_ms"] = hold
                             record["injected_response_hold_ms"] = hold
-                            if record["helper_available_at_arrival"]:
+                            if remote_full:
+                                record["offload_skipped"] = "remote_capacity_after_prefix"
+                                state["local_kind"] = "suffix_capacity"
+                                tensor = store.acquire(key)
+                                state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
+                                    costs["suffix"], lambda key=key: store.release(key))
+                            elif record["helper_available_at_arrival"]:
                                 record["activation_payload_bytes"] = activation.numel() * activation.element_size()
                                 remote_live += 1
+                                remote_peak = max(remote_peak, remote_live)
                                 state["remote"] = asyncio.create_task(remote_call(key, store.acquire(key), metadata))
                                 remote_tasks.append(state["remote"])
                             else:
@@ -238,6 +275,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                             result["prediction"] = int(result.pop("value").argmax())
                             result["compute_ms"] = (result["ended"] - result["started"]) * 1000
                         result["path"] = path
+                        if path == "local":
+                            result["execution_kind"] = state["local_kind"]
                         results.append(result)
                 for result in sorted(results, key=lambda r: r.get("ended", now)):
                     record["attempts"].append(result)
@@ -260,6 +299,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                             "arrival_reserve_seconds": getattr(args, "arrival_reserve_prefixes", 0) * costs["prefix"]})
                         record["trigger_lateness_ms"] = (now - when) * 1000
                         record["planned_trigger"], record["actual_trigger"] = when, now
+                        state["local_kind"] = "suffix_recovery"
                         tensor = store.acquire(key)
                         state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
                                                       costs["suffix"], lambda key=key: store.release(key))
@@ -288,6 +328,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         result["prediction"] = int(result.pop("value").argmax())
                         result["compute_ms"] = (result["ended"] - result["started"]) * 1000
                     result["path"] = path
+                    if path == "local":
+                        result["execution_kind"] = state["local_kind"]
                     state["record"]["attempts"].append(result)
                     if "prediction" in result and result["prediction"] is not None:
                         registry.complete(state["key"], path, result["ended"], result["prediction"])
@@ -305,6 +347,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "adaptive_success_observations": adaptive_observations,
                 "work": work_summary(records, args.policy, args.duration),
                 "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
+                "remote_peak_requests": remote_peak, "remote_remaining_requests": remote_live,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
     finally:
         if "generator" in locals() and not generator.done():
@@ -325,6 +368,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--purpose", choices=["development", "tuning", "evaluation"], default="development")
     p.add_argument("--policy", choices=POLICIES, default="deadline")
+    p.add_argument("--capacity-fallback", choices=["reject", "local"], default="reject",
+                   help="Shared capacity fallback for recovering policies; resource caps stay unchanged")
     p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")
     p.add_argument("--weights", choices=["random", "pretrained"], default="pretrained")
     p.add_argument("--device", choices=["cpu", "cuda", "mps"], default="cpu")
