@@ -106,8 +106,9 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
             or (image_ids is not None and len(image_ids) != len(inputs))):
         raise ValueError("Invalid trace, input lengths, or timing costs")
     reserve_slots = getattr(args, "pressure_reserve_slots", 0)
-    if (not isinstance(reserve_slots, int) or not 0 <= reserve_slots < args.max_live
-            or (reserve_slots and getattr(args, "capacity_fallback", "reject") != "local")):
+    if (not isinstance(reserve_slots, int) or reserve_slots < 0
+            or (reserve_slots and (reserve_slots >= args.max_live
+                or getattr(args, "capacity_fallback", "reject") != "local"))):
         raise ValueError("Pressure reserve must be an integer below max-live and requires local capacity fallback")
     proxy = None
     host, port = args.host, args.port
