@@ -21,5 +21,9 @@
   "keep_awake_child_stopped": true,
   "keep_awake_pid": 10610,
   "raw_evidence_directory": "results/admission-v6-evidence",
-  "next_target": "Executable per-deadline completion reservations and coordinated draining; not implemented in v6."
+  "next_target": "Executable per-deadline completion reservations and coordinated draining; not implemented in v6.",
+  "mac_controller_synced": true,
+  "mac_controller_revision": "57f8a51",
+  "mac_final_report_sync": "Pending: unreachable after verified helper cleanup, including a retry after one targeted wake attempt.",
+  "jetson_final_report_sync": "Completed"
 }
