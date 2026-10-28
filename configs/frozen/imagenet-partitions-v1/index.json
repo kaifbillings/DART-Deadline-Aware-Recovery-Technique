@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "seed": "dart-imagenet-v1-20261028",
+  "source_manifest_sha256": "c574bbc138d0da3e47d2349240724f202488b1dbdb46270f38f52ab5b52764a4",
+  "prior_exposure_sha256": "a723dc5a65c918a2e832fb435659c40c003c720503476689873fa4bd86852db1",
+  "prior_exposure_count": 64,
+  "counts_per_class": {
+    "development": 5,
+    "calibration": 5,
+    "tuning": 5,
+    "evaluation": 35
+  },
+  "partitions": {
+    "development": {
+      "file": "development.json",
+      "sha256": "fea9a36955dbcf8d750b0a90511d8c0edaaab0d08a2768ac1bf6392b23df1b88",
+      "count": 5000
+    },
+    "calibration": {
+      "file": "calibration.json",
+      "sha256": "dbd18199e6c4e4d253201994980bfc31f051e93181dbc9b2c88b6ef56579c64c",
+      "count": 5000
+    },
+    "tuning": {
+      "file": "tuning.json",
+      "sha256": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03",
+      "count": 5000
+    },
+    "evaluation": {
+      "file": "evaluation.json",
+      "sha256": "a5a3bc9c3db5b660306c3f5524c9cc95192c19c039eb2da1fbd975c45d2a26b8",
+      "count": 35000
+    }
+  },
+  "scope": "Held out from DART controller calibration/tuning, not from pretrained-model selection."
+}

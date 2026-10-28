@@ -9,7 +9,7 @@ from torchvision.datasets import ImageNet
 from torchvision.datasets.imagenet import ARCHIVE_META
 from torchvision.datasets.utils import check_integrity
 
-from .runtime import write_json
+from .runtime import write_json, file_hash
 
 
 def load_records(manifest, root=None, limit=32, seed=0):
@@ -27,6 +27,8 @@ def load_records(manifest, root=None, limit=32, seed=0):
         image = (base / record["path"]).resolve()
         if not image.is_relative_to(base) or not image.is_file():
             raise ValueError("Image must exist inside the dataset root")
+        if record.get("sha256") and file_hash(image) != record["sha256"]:
+            raise ValueError("Image content differs from frozen manifest")
         label = record["label"]
         if type(label) is not int or not 0 <= label < 1000:
             raise ValueError("Invalid ImageNet class index")

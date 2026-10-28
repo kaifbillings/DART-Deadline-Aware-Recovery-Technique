@@ -1,0 +1,126 @@
+{
+  "paths": [
+    "val/n01667114/ILSVRC2012_val_00019560.JPEG",
+    "val/n01728920/ILSVRC2012_val_00004351.JPEG",
+    "val/n01796340/ILSVRC2012_val_00025998.JPEG",
+    "val/n01843383/ILSVRC2012_val_00030629.JPEG",
+    "val/n01985128/ILSVRC2012_val_00013474.JPEG",
+    "val/n02006656/ILSVRC2012_val_00017690.JPEG",
+    "val/n02051845/ILSVRC2012_val_00021063.JPEG",
+    "val/n02093428/ILSVRC2012_val_00013442.JPEG",
+    "val/n02093754/ILSVRC2012_val_00025302.JPEG",
+    "val/n02093859/ILSVRC2012_val_00008502.JPEG",
+    "val/n02093859/ILSVRC2012_val_00016342.JPEG",
+    "val/n02096177/ILSVRC2012_val_00032177.JPEG",
+    "val/n02097130/ILSVRC2012_val_00043796.JPEG",
+    "val/n02105505/ILSVRC2012_val_00048075.JPEG",
+    "val/n02111500/ILSVRC2012_val_00036234.JPEG",
+    "val/n02125311/ILSVRC2012_val_00012457.JPEG",
+    "val/n02281787/ILSVRC2012_val_00019795.JPEG",
+    "val/n02319095/ILSVRC2012_val_00025570.JPEG",
+    "val/n02325366/ILSVRC2012_val_00035244.JPEG",
+    "val/n02389026/ILSVRC2012_val_00019729.JPEG",
+    "val/n02457408/ILSVRC2012_val_00041441.JPEG",
+    "val/n02483708/ILSVRC2012_val_00021406.JPEG",
+    "val/n02492660/ILSVRC2012_val_00035886.JPEG",
+    "val/n02655020/ILSVRC2012_val_00021476.JPEG",
+    "val/n02655020/ILSVRC2012_val_00032907.JPEG",
+    "val/n02699494/ILSVRC2012_val_00020568.JPEG",
+    "val/n02777292/ILSVRC2012_val_00005105.JPEG",
+    "val/n02804610/ILSVRC2012_val_00035715.JPEG",
+    "val/n02939185/ILSVRC2012_val_00012210.JPEG",
+    "val/n02974003/ILSVRC2012_val_00007176.JPEG",
+    "val/n03062245/ILSVRC2012_val_00031300.JPEG",
+    "val/n03063599/ILSVRC2012_val_00046597.JPEG",
+    "val/n03179701/ILSVRC2012_val_00019796.JPEG",
+    "val/n03196217/ILSVRC2012_val_00042585.JPEG",
+    "val/n03250847/ILSVRC2012_val_00040670.JPEG",
+    "val/n03291819/ILSVRC2012_val_00047163.JPEG",
+    "val/n03314780/ILSVRC2012_val_00009520.JPEG",
+    "val/n03633091/ILSVRC2012_val_00044816.JPEG",
+    "val/n03661043/ILSVRC2012_val_00036001.JPEG",
+    "val/n03709823/ILSVRC2012_val_00042613.JPEG",
+    "val/n03773504/ILSVRC2012_val_00021466.JPEG",
+    "val/n03777568/ILSVRC2012_val_00028447.JPEG",
+    "val/n03791053/ILSVRC2012_val_00004789.JPEG",
+    "val/n03840681/ILSVRC2012_val_00009398.JPEG",
+    "val/n03877845/ILSVRC2012_val_00003937.JPEG",
+    "val/n03877845/ILSVRC2012_val_00019573.JPEG",
+    "val/n03903868/ILSVRC2012_val_00004595.JPEG",
+    "val/n03942813/ILSVRC2012_val_00024161.JPEG",
+    "val/n04090263/ILSVRC2012_val_00029019.JPEG",
+    "val/n04200800/ILSVRC2012_val_00048900.JPEG",
+    "val/n04264628/ILSVRC2012_val_00025138.JPEG",
+    "val/n04366367/ILSVRC2012_val_00024864.JPEG",
+    "val/n04465501/ILSVRC2012_val_00041033.JPEG",
+    "val/n04553703/ILSVRC2012_val_00025144.JPEG",
+    "val/n04554684/ILSVRC2012_val_00004800.JPEG",
+    "val/n07579787/ILSVRC2012_val_00002221.JPEG",
+    "val/n07583066/ILSVRC2012_val_00013427.JPEG",
+    "val/n07583066/ILSVRC2012_val_00015522.JPEG",
+    "val/n07583066/ILSVRC2012_val_00040141.JPEG",
+    "val/n07745940/ILSVRC2012_val_00012216.JPEG",
+    "val/n07760859/ILSVRC2012_val_00028257.JPEG",
+    "val/n09428293/ILSVRC2012_val_00008791.JPEG",
+    "val/n12768682/ILSVRC2012_val_00035438.JPEG",
+    "val/n13037406/ILSVRC2012_val_00023237.JPEG"
+  ],
+  "evidence": [
+    {
+      "report": "results/imagenet-local-smoke.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0004-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0011-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0003-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0002-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0010-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0005-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0007-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0000-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0008-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0009-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0001-attempt-1.json",
+      "count": 32
+    },
+    {
+      "report": "results/labeled-runner-smoke-20261016/runs/trial-0006-attempt-1.json",
+      "count": 32
+    }
+  ],
+  "conservative_seeds": [
+    0,
+    17
+  ]
+}

@@ -34,6 +34,7 @@ def main(argv=None):
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--split", choices=SPLITS, default="layer2")
     parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--allow-peer", help="Helper-only permitted source IPv4 address")
     parser.add_argument("--port", type=int, default=50051)
     parser.add_argument("--timeout", type=float, default=30)
     parser.add_argument("--image", help="Optional local image; otherwise seeded synthetic input")
@@ -61,7 +62,7 @@ def main(argv=None):
     model = SplitResNet(args.model, args.weights, device)
     if args.command == "helper":
         with HelperServer((args.host, args.port), model, args.timeout,
-                          args.response_delay_ms / 1000, args.fault_mode) as server:
+                          args.response_delay_ms / 1000, args.fault_mode, args.allow_peer) as server:
             ready = {"host": args.host, "port": server.server_address[1],
                      "identity": model.identity, "environment": environment}
             if args.ready_file:

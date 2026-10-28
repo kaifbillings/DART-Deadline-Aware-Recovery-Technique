@@ -25,9 +25,10 @@ class HelperServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     allow_reuse_address = True
     daemon_threads = True
 
-    def __init__(self, address, model, timeout=30, response_delay=0, fault_mode="none"):
+    def __init__(self, address, model, timeout=30, response_delay=0, fault_mode="none", allowed_peer=None):
         if response_delay < 0 or fault_mode not in ("none", "disconnect-before", "disconnect-after"):
             raise ValueError("Invalid helper fault configuration")
+        self.allowed_peer = allowed_peer
         self.response_delay = response_delay
         self.fault_mode = fault_mode
         self.model = model
@@ -39,6 +40,9 @@ class HelperServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
         self.active_connections = 0
         self.executor = ThreadPoolExecutor(max_workers=1)
         super().__init__(address, Handler)
+
+    def verify_request(self, request, client_address):
+        return self.allowed_peer is None or client_address[0] == self.allowed_peer
 
     def process_request(self, request, client_address):
         if not self.slots.acquire(blocking=False):
