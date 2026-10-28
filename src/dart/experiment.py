@@ -74,12 +74,12 @@ def source_hash():
     return h.hexdigest()
 
 
-def wait_idle(host, port, identity, budget=10):
+def wait_idle(host, port, identity, budget=10, probe_timeout=.5):
     deadline = time.monotonic() + budget
     error = None
     while time.monotonic() < deadline:
         try:
-            return probe(host, port, min(.5, max(.01, (deadline - time.monotonic()) / 3)), identity, True)
+            return probe(host, port, min(probe_timeout, max(.01, (deadline - time.monotonic()) / 3)), identity, True)
         except (OSError, EOFError, ValueError) as exc:
             error = str(exc)
             time.sleep(.1)
@@ -207,7 +207,7 @@ def main():
         started = time.monotonic()
         with (output / f"{stem}.log").open("w", encoding="utf-8") as log:
             try:
-                entry["helper_instance_before"] = wait_idle(args.host, args.port, profile["identity"])
+                entry["helper_instance_before"] = wait_idle(args.host, args.port, profile["identity"], probe_timeout=args.health_timeout)
                 result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=args.trial_timeout)
                 entry["returncode"] = result.returncode
                 if result.returncode:

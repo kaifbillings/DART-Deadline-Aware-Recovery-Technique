@@ -340,7 +340,7 @@
   ],
   "profile_sha256": "b53d945af91b5c4d603536e1d56dcd1dce43d2a82e222b0d6a11bc0c02675f34",
   "manifest_sha256": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03",
-  "implementation_sha256": "3d81ad8487743635751b29eddb2cf4ed65d643770aab4b549b7e21e206a0c497",
+  "implementation_sha256": "64ad71f634aed522e944bf31e021d64082232bfdd484d94c3127f2ef84c7c863",
   "base_parameters": {
     "purpose": "tuning",
     "model": "resnet50",

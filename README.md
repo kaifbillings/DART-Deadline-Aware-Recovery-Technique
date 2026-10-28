@@ -94,3 +94,10 @@ hardware/network, so these measurements do not establish an offloading speedup.
 The TCP-disconnection pilot is an integration check; held-out scientific runs
 and packet-level network characterization remain separate work.
 See [experiment runner](docs/EXPERIMENT_RUNNER.md) for restart/resume behavior.
+
+## Revised feasibility study
+
+The held-out evaluation is paused while the tuning-only feasibility and response-
+stall study tests whether collaboration offers a useful trade-off. See
+[the v2 protocol](docs/FEASIBILITY_V2.md) and [execution status](docs/FEASIBILITY_V2_STATUS.md).
+Existing v1 freezes remain historical artifacts bound to their original source.

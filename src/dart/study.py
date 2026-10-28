@@ -134,7 +134,7 @@ def main():
         atomic_json(out / 'index.json', index)
         started = time.monotonic()
         try:
-            wait_idle(args.host, args.port, profile['identity'])
+            wait_idle(args.host, args.port, profile['identity'], probe_timeout=params['health_timeout'])
             with (out / (stem + '.log')).open('w') as log:
                 completed = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=180)
             if completed.returncode:

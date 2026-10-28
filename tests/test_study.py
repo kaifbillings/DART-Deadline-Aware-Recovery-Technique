@@ -49,3 +49,10 @@ class StudyTests(unittest.TestCase):
    finally: server.shutdown();thread.join()
   self.assertEqual(report['records'][0]['winner'],'local')
   self.assertEqual(report['adaptive_success_observations'],1)
+
+ def test_preflight_uses_calibrated_probe_timeout(self):
+  from unittest.mock import patch
+  from dart.experiment import wait_idle
+  with patch('dart.experiment.probe',return_value='instance') as fake:
+   self.assertEqual(wait_idle('host',1,{},probe_timeout=1.2),'instance')
+   self.assertEqual(fake.call_args.args[2],1.2)
