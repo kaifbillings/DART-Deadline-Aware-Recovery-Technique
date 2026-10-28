@@ -296,6 +296,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--purpose", choices=["development", "tuning", "evaluation"], default="development")
     p.add_argument("--policy", choices=POLICIES, default="deadline")
     p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")
     p.add_argument("--weights", choices=["random", "pretrained"], default="pretrained")
@@ -343,12 +344,23 @@ def main():
             or (args.manifest and (args.image or args.label is not None))
             or (args.label is not None and (not args.image or not 0 <= args.label < 1000))):
         p.error("max-live must be 1..16 and deadline positive")
+    if args.purpose != "development" and (not args.manifest or not args.profile):
+        raise ValueError("Frozen runs require a partition manifest and frozen profile")
     configure(".cache/torch")
     model = SplitResNet(args.model, args.weights, device_for(args.device))
     labels, image_ids = None, None
     if args.manifest:
-        from .dataset import load_records
-        records = load_records(args.manifest, args.dataset_root, args.max_images, args.seed)
+        from .dataset import load_records, validate_partition
+        validate_partition(args.manifest, args.purpose)
+        limit = args.max_images
+        if args.purpose != "development":
+            needed = len(args.arrival_offsets) if args.trial else len(arrivals(args.rate, args.duration, args.seed, args.arrivals))
+            if needed > limit:
+                raise ValueError("Frozen runs require one distinct image per request; increase max-images")
+            limit = needed
+        records = load_records(args.manifest, args.dataset_root, limit, args.seed)
+        if args.purpose != "development" and len(records) != limit:
+            raise ValueError("Partition has fewer distinct images than trial requests")
         inputs = [model.input(path, args.seed) for path, _, _ in records]
         labels = [label for _, label, _ in records]
         image_ids = [image_id for _, _, image_id in records]

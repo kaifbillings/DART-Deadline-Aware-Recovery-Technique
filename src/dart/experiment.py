@@ -114,6 +114,8 @@ def collect_summary(output, trials, index):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--settings", help="Immutable calibrated settings with input hashes")
+    parser.add_argument("--purpose", choices=["development", "tuning", "evaluation"], default="development")
     parser.add_argument("--plan", required=True)
     parser.add_argument("--profile", required=True)
     parser.add_argument("--output-dir", required=True)
@@ -140,10 +142,20 @@ def main():
     parser.add_argument("--trial-timeout", type=float, default=120,
                         help="Hard process limit including load, warmup, arrivals and drain")
     args = parser.parse_args()
+    if args.settings:
+        from .settings import apply_settings
+        apply_settings(args, sys.argv[1:])
+    if args.purpose != "development":
+        from .dataset import validate_partition
+        if not args.manifest:
+            raise ValueError("Frozen runs require a partition manifest")
+        validate_partition(args.manifest, args.purpose)
     if (not math.isfinite(args.trial_timeout) or args.trial_timeout <= 0
             or (args.max_blocks is not None and args.max_blocks < 1)):
         parser.error("Positive trial-timeout and max-blocks required")
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    if plan.get("purpose", "development") != args.purpose:
+        raise ValueError("Plan purpose differs from input partition")
     profile = json.loads(Path(args.profile).read_text(encoding="utf-8"))
     if profile.get("cost_contract") != "host_return_v1":
         raise ValueError("Regenerate a host_return_v1 profile before experiments")
@@ -154,7 +166,7 @@ def main():
     config = {k: v for k, v in vars(args).items() if k not in ("resume", "output_dir")}
     config.update(plan_sha256=file_hash(args.plan), profile_sha256=file_hash(args.profile),
                   manifest_sha256=file_hash(args.manifest) if args.manifest else None,
-                  source_sha256=source_hash(), python=sys.version)
+                  source_sha256=source_hash(), settings_sha256=file_hash(args.settings) if args.settings else None, python=sys.version)
     if args.resume:
         if json.loads((output / "configuration.json").read_text(encoding="utf-8")) != config:
             raise ValueError("Resume requires identical plan, profile, inputs, settings and source")
@@ -176,7 +188,7 @@ def main():
         atomic_json(trial_path, trial)
         command = [sys.executable, "-m", "dart.queued", "--trial", str(trial_path),
                    "--profile", str(Path(args.profile).resolve()), "--output", str(report_path)]
-        for key in ("model", "weights", "device", "host", "port", "split", "max_images", "fixed_ms",
+        for key in ("purpose", "model", "weights", "device", "host", "port", "split", "max_images", "fixed_ms",
                     "margin_ms", "overhead_ms", "guard_ms", "max_live", "activation_limit_bytes",
                     "transport_timeout", "health_interval", "health_timeout", "manifest", "dataset_root"):
             value = getattr(args, key)

@@ -136,6 +136,12 @@ async def run(args, model, images, records):
                 'elapsed_seconds': time.perf_counter() - origin,
                 'transport': 'direct device Wi-Fi TCP, via source loopback proxy identical to runner',
                 'limitations': 'Sequential healthy path, not loaded capacity or a deadline guarantee; no evaluation images used.'}
+    except Exception as exc:
+        write_json(args.output + ".failed.json", {"kind": "invalid_calibration", "error": str(exc),
+            "completed_images": len(local_samples), "full_samples_ms": local_samples,
+            "split_samples": split_samples, "health_samples_ms": health,
+            "environment": manifest(model.device), "configuration": vars(args)})
+        raise
     finally:
         timer_running = False
         await tick
@@ -154,7 +160,7 @@ def main():
     p.add_argument('--port', type=int, default=50051)
     p.add_argument('--slot', type=int, choices=range(5), default=0)
     p.add_argument('--warm-seconds', type=float, default=60)
-    p.add_argument('--timeout', type=float, default=3)
+    p.add_argument('--timeout', type=float, default=30)
     p.add_argument('--device', choices=['cuda', 'cpu'], default='cuda')
     p.add_argument('--output', required=True)
     args = p.parse_args()

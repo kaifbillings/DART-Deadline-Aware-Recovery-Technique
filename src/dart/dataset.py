@@ -68,3 +68,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def validate_partition(path, purpose):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if purpose == "development" and data.get("partition") in (None, "development"):
+        return
+    if (data.get("partition_schema") != 1 or data.get("partition") != purpose
+            or data.get("count") != len(data["records"])
+            or any(not r.get("sha256") for r in data["records"])):
+        raise ValueError("Frozen input partition does not match experiment purpose")

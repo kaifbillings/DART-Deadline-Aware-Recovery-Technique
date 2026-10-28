@@ -31,3 +31,28 @@ class FreezeTests(unittest.TestCase):
   helper=object.__new__(HelperServer); helper.allowed_peer='192.0.2.1'
   self.assertTrue(helper.verify_request(None,('192.0.2.1',1234)))
   self.assertFalse(helper.verify_request(None,('192.0.2.2',1234)))
+
+ def test_purpose_and_frozen_settings_cannot_be_overridden(self):
+  from types import SimpleNamespace
+  from dart.dataset import validate_partition
+  from dart.settings import apply_settings, KEYS
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d); f=root/'input.json'; f.write_text(json.dumps({'partition':'evaluation','partition_schema':1,'count':0,'records':[]}))
+   with self.assertRaises(ValueError): validate_partition(f,'tuning')
+   with self.assertRaises(ValueError): validate_partition(f,'development')
+   validate_partition(f,'evaluation')
+   settings=root/'settings.json'; h=hashlib.sha256(f.read_bytes()).hexdigest()
+   settings.write_text(json.dumps({'schema':1,'parameters':dict.fromkeys(KEYS,1),'inputs':{k+'_sha256':h for k in ('plan','profile','manifest')}}))
+   args=SimpleNamespace(settings=str(settings),plan=str(f),profile=str(f),manifest=str(f))
+   with self.assertRaises(ValueError): apply_settings(args,['--fixed-ms=12'])
+   apply_settings(args,[])
+   f.write_text('changed')
+   with self.assertRaises(ValueError): apply_settings(args,[])
+ def test_tuning_and_evaluation_traces_are_independent(self):
+  from dart.planning import make_plan
+  from dart.experiment import validate_plan
+  tune=make_plan(40,25,3,seed_start=1000,purpose='tuning',jitter=True)
+  final=make_plan(40,25,3,seed_start=10000,purpose='evaluation',jitter=True)
+  validate_plan(tune);validate_plan(final)
+  signatures=lambda p:{tuple(t['arrivals_seconds']) for t in p['runs']}
+  self.assertFalse(signatures(tune)&signatures(final))
