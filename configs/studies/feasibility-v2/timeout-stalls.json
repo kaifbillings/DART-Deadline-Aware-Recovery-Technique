@@ -1,0 +1,483 @@
+{
+  "purpose": "tuning",
+  "cases": [
+    {
+      "name": "tune-healthy-deadline-15",
+      "block": "tune-healthy",
+      "variant": "deadline-15",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "margin_ms": 15
+      }
+    },
+    {
+      "name": "tune-healthy-adaptive-120",
+      "block": "tune-healthy",
+      "variant": "adaptive-120",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "tune-healthy-local",
+      "block": "tune-healthy",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "tune-healthy-fixed-20",
+      "block": "tune-healthy",
+      "variant": "fixed-20",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 20
+      }
+    },
+    {
+      "name": "tune-healthy-fixed-60",
+      "block": "tune-healthy",
+      "variant": "fixed-60",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "tune-healthy-deadline-5",
+      "block": "tune-healthy",
+      "variant": "deadline-5",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "margin_ms": 5
+      }
+    },
+    {
+      "name": "tune-healthy-deadline-0.18",
+      "block": "tune-healthy",
+      "variant": "deadline-0.18",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "margin_ms": 0.18
+      }
+    },
+    {
+      "name": "tune-healthy-fixed-120",
+      "block": "tune-healthy",
+      "variant": "fixed-120",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "tune-healthy-immediate",
+      "block": "tune-healthy",
+      "variant": "immediate",
+      "policy": "immediate",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "tune-healthy-no_recovery",
+      "block": "tune-healthy",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "tune-healthy-adaptive-60",
+      "block": "tune-healthy",
+      "variant": "adaptive-60",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "tune-healthy-adaptive-20",
+      "block": "tune-healthy",
+      "variant": "adaptive-20",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 20
+      }
+    },
+    {
+      "name": "tune-response_stall-deadline-0.18",
+      "block": "tune-response_stall",
+      "variant": "deadline-0.18",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "margin_ms": 0.18
+      }
+    },
+    {
+      "name": "tune-response_stall-deadline-15",
+      "block": "tune-response_stall",
+      "variant": "deadline-15",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "margin_ms": 15
+      }
+    },
+    {
+      "name": "tune-response_stall-no_recovery",
+      "block": "tune-response_stall",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "tune-response_stall-adaptive-20",
+      "block": "tune-response_stall",
+      "variant": "adaptive-20",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 20
+      }
+    },
+    {
+      "name": "tune-response_stall-fixed-60",
+      "block": "tune-response_stall",
+      "variant": "fixed-60",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "tune-response_stall-immediate",
+      "block": "tune-response_stall",
+      "variant": "immediate",
+      "policy": "immediate",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "tune-response_stall-adaptive-120",
+      "block": "tune-response_stall",
+      "variant": "adaptive-120",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "tune-response_stall-adaptive-60",
+      "block": "tune-response_stall",
+      "variant": "adaptive-60",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "tune-response_stall-deadline-5",
+      "block": "tune-response_stall",
+      "variant": "deadline-5",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "margin_ms": 5
+      }
+    },
+    {
+      "name": "tune-response_stall-fixed-20",
+      "block": "tune-response_stall",
+      "variant": "fixed-20",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 20
+      }
+    },
+    {
+      "name": "tune-response_stall-fixed-120",
+      "block": "tune-response_stall",
+      "variant": "fixed-120",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "tune-response_stall-local",
+      "block": "tune-response_stall",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer3",
+      "seed": 4000,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 6,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    }
+  ],
+  "profile_sha256": "b53d945af91b5c4d603536e1d56dcd1dce43d2a82e222b0d6a11bc0c02675f34",
+  "manifest_sha256": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03",
+  "implementation_sha256": "106161458e4d7498340f8312d6ea99f6d23c8f05dffe368a93e0457ed640207b",
+  "base_parameters": {
+    "purpose": "tuning",
+    "model": "resnet50",
+    "weights": "pretrained",
+    "device": "cuda",
+    "split": "layer3",
+    "max_images": 588,
+    "fixed_ms": 116.13,
+    "margin_ms": 0.18,
+    "overhead_ms": 0.56,
+    "guard_ms": 1.07,
+    "max_live": 8,
+    "activation_limit_bytes": 16777216,
+    "transport_timeout": 8.99124,
+    "health_interval": 0.25201,
+    "health_timeout": 2.18908,
+    "trial_timeout": 180
+  },
+  "stall_semantics": "Requests selected by shared arrival offset; helper holds reply after computing, without closing socket or delaying health probes. Not a GPU pause or packet blackhole."
+}

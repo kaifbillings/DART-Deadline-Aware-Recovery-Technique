@@ -16,6 +16,7 @@ from .connectivity import HelperHealth
 from .faults import DisconnectProxy
 
 from .analysis import score
+from .work_metrics import summarize as work_summary
 from .lifecycle import Registry, ActivationStore
 from .models import SplitResNet
 from .planning import arrivals
@@ -33,6 +34,7 @@ class Job:
     finalize: object = None
     cancelled: bool = False
     started: float | None = None
+    submitted: float | None = None
 
 
 class LocalQueue:
@@ -43,7 +45,7 @@ class LocalQueue:
         self.executor = ThreadPoolExecutor(max_workers=1)
 
     def submit(self, fn, cost, finalize=None):
-        job = Job(asyncio.get_running_loop().create_future(), fn, cost, finalize)
+        job = Job(asyncio.get_running_loop().create_future(), fn, cost, finalize, submitted=time.perf_counter())
         self.waiting.append(job)
         self.queue.put_nowait(job)
         return job
@@ -58,7 +60,7 @@ class LocalQueue:
     def execute(job):
         start = time.perf_counter()
         value = job.fn()
-        return {"value": value, "started": start, "ended": time.perf_counter()}
+        return {"value": value, "started": start, "ended": time.perf_counter(), "queued_at": job.submitted}
 
     async def worker(self):
         while True:
@@ -191,6 +193,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         record["error"] = result["error"]
                         registry.requests[key].status = "failed"
                     activation = result.pop("value", None)
+                    record["prefix_attempt"] = dict(result)
                     if activation is not None and now < record["deadline"]:
                         record["prefix_start"], record["prefix_end"] = result["started"], result["ended"]
                         if (record["helper_available_at_arrival"] and remote_live >= args.max_live) or not store.retain(key, activation):
@@ -200,7 +203,11 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                             state["offload"] = time.perf_counter()
                             metadata = {"type": "infer", "run_id": run_id, "request_id": key,
                                         "identity": model.identity, "split": args.split}
+                            hold = getattr(args, "response_hold_ms", 0) if any(a <= offsets[int(key)] < b for a, b in getattr(args, "stall_intervals", [])) else 0
+                            metadata["response_hold_ms"] = hold
+                            record["injected_response_hold_ms"] = hold
                             if record["helper_available_at_arrival"]:
+                                record["activation_payload_bytes"] = activation.numel() * activation.element_size()
                                 remote_live += 1
                                 state["remote"] = asyncio.create_task(remote_call(key, store.acquire(key), metadata))
                                 remote_tasks.append(state["remote"])
@@ -256,7 +263,9 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         # Include every late/losing completed attempt without accepting another result.
         for state in states:
             if state["prefix"]:
-                state["prefix"].future.result().pop("value", None)
+                result = state["prefix"].future.result()
+                result.pop("value", None)
+                state["record"]["prefix_attempt"] = dict(result)
             for path in ("remote", "local"):
                 task = state[path].future if path == "local" and state[path] else state[path]
                 if task and path not in state["consumed"]:
@@ -279,6 +288,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "configuration": vars(args), "identity": model.identity,
                 "environment": environment, "costs_seconds": costs,
                 "records": records, "summary": score(records),
+                "work": work_summary(records, args.policy, args.duration),
                 "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
     finally:
@@ -337,6 +347,8 @@ def main():
         args.deadline_ms, args.duration = trial["deadline_ms"], trial["duration_seconds"]
         args.arrival_offsets = trial["arrivals_seconds"]
         args.fault_intervals = trial["outage_intervals_seconds"]
+        args.stall_intervals = trial.get("stall_intervals_seconds", [])
+        args.response_hold_ms = trial.get("response_hold_ms", 0)
     if (args.max_live < 1 or args.max_live > 16 or args.deadline_ms <= 0
             or any(not math.isfinite(v) or v < 0 for v in (args.rate, args.duration, args.deadline_ms,
                      args.fixed_ms, args.margin_ms, args.transport_timeout, args.health_interval,

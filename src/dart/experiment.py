@@ -28,6 +28,12 @@ def validate_trial(trial, duration):
             or any(type(x) not in (int, float) or not math.isfinite(x) or not 0 <= x < duration for x in offsets)
             or offsets != sorted(offsets)):
         raise ValueError("Arrival offsets must be a sorted nonempty bounded trace")
+    hold = trial.get("response_hold_ms", 0)
+    if type(hold) not in (int, float) or not math.isfinite(hold) or not 0 <= hold <= 30000:
+        raise ValueError("Invalid response hold")
+    stalls = normalize_intervals(trial.get("stall_intervals_seconds", []))
+    if any(end > duration for _, end in stalls):
+        raise ValueError("Stall window ends after arrivals")
     intervals = normalize_intervals(trial["outage_intervals_seconds"])
     if any(end > duration for _, end in intervals):
         raise ValueError("Outage ends after run duration")
@@ -44,7 +50,7 @@ def validate_plan(plan):
     for block in blocks.values():
         if len(block) != len(POLICIES) or {t["policy"] for t in block} != set(POLICIES):
             raise ValueError("Each paired block must contain each policy exactly once")
-        for key in ("seed", "deadline_ms", "arrivals_seconds", "outage_intervals_seconds", "scenario", "load_fraction"):
+        for key in ("seed", "deadline_ms", "arrivals_seconds", "outage_intervals_seconds", "scenario", "load_fraction", "response_hold_ms", "stall_intervals_seconds"):
             if any(t.get(key) != block[0].get(key) for t in block):
                 raise ValueError(f"Paired block differs in {key}")
         if sorted(t["order"] for t in block) != list(range(len(POLICIES))):
