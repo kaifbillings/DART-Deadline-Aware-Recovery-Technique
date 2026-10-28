@@ -36,3 +36,16 @@ class StudyTests(unittest.TestCase):
   self.assertAlmostEqual(work['source_execution_ms'],600);self.assertEqual(work['nonwinning_continuation_ms'],500);self.assertEqual(work['continuations_with_observed_timely_remote_result'],1)
   records[0]['attempts'][0]['compute_ms']=None
   self.assertEqual(summarize(records,'deadline',1)['unknown_helper_attempts'],1)
+
+ def test_adaptive_learns_successful_reply_after_local_wins(self):
+  import asyncio
+  from types import SimpleNamespace
+  from dart.queued import execute
+  torch.set_num_threads(1); model=SplitResNet(weights='random')
+  with HelperServer(('127.0.0.1',0),model,response_delay=.4) as server:
+   thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   args=SimpleNamespace(max_live=4,activation_limit_bytes=4000000,fixed_ms=1,rate=1,duration=.6,seed=0,arrivals='fixed',deadline_ms=1000,label=None,policy='adaptive',split='layer3',host='127.0.0.1',port=server.server_address[1],transport_timeout=2,margin_ms=0,health_interval=.1,health_timeout=1,arrival_offsets=[0],fault_intervals=[])
+   try: report=asyncio.run(execute(args,model,{'full':.1,'prefix':.05,'suffix':.05},[model.input()]))
+   finally: server.shutdown();thread.join()
+  self.assertEqual(report['records'][0]['winner'],'local')
+  self.assertEqual(report['adaptive_success_observations'],1)

@@ -130,6 +130,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         registry = Registry()
         store = ActivationStore(args.activation_limit_bytes)
         estimator = AdaptiveTimeout(mean=args.fixed_ms / 1000, deviation=0)
+        adaptive_observations = 0
         states = []
         pending = 0
         start = time.perf_counter()
@@ -141,10 +142,15 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         remote_live = 0
 
         async def remote_call(key, tensor, metadata):
-            nonlocal remote_live
+            nonlocal remote_live, adaptive_observations
             try:
-                return await asyncio.get_running_loop().run_in_executor(
+                result = await asyncio.get_running_loop().run_in_executor(
                     net_pool, remote_attempt, host, port, args.transport_timeout, metadata, tensor)
+                # A late successful reply is observed evidence even if local won.
+                if result.get("prediction") is not None and not result.get("error"):
+                    estimator.observe(result["ended"] - states[int(key)]["offload"])
+                    adaptive_observations += 1
+                return result
             finally:
                 remote_live -= 1
                 store.release(key)
@@ -232,8 +238,6 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         state["failed"] = True
                     elif not result.get("skipped"):
                         registry.complete(key, result["path"], result["ended"], result["prediction"])
-                        if result["path"] == "remote":
-                            estimator.observe(result["ended"] - state["offload"])
                 registry.expire(key, now)
                 if registry.requests[key].status == "pending" and state["owner"] and state["local"] is None:
                     queue_cost = local.estimate()
@@ -288,6 +292,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "configuration": vars(args), "identity": model.identity,
                 "environment": environment, "costs_seconds": costs,
                 "records": records, "summary": score(records),
+                "adaptive_success_observations": adaptive_observations,
                 "work": work_summary(records, args.policy, args.duration),
                 "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
