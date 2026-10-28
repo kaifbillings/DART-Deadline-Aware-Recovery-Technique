@@ -1,0 +1,5 @@
+{
+  "samples": 242,
+  "max_observed_sensor_celsius": 51.781,
+  "scope": "Five-second samples across the study; not proof of absence of transient throttling."
+}

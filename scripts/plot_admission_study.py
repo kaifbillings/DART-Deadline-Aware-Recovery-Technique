@@ -10,6 +10,7 @@ p=argparse.ArgumentParser();p.add_argument('--analysis',required=True);p.add_arg
 rows=json.loads((Path(a.analysis)/'aggregate.json').read_text())
 variants=sorted({r['variant'] for r in rows});y=np.arange(len(variants))
 def variant_label(v):
+ if v.startswith('immediate-pressure-'):return 'Immediate'
  if '-timeout-' in v:return v.split('-')[0].capitalize()+' '+v.rsplit('-',1)[1]+' ms'
  if '-reserve-' in v:return 'DART prefix reserve '+v.rsplit('-',1)[1]
  return {'local':'Local only','no_recovery':'No recovery','immediate-pressure-3':'Immediate'}.get(v,v)

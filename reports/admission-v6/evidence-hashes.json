@@ -1,0 +1,22 @@
+{
+  "cuda-lifetimes.json": {
+    "bytes": 1712,
+    "sha256": "3048af735f259171def5f6fdcb698508ee3022dc24ab0d9d4cdbc6d3e8cd214a"
+  },
+  "helper.json": {
+    "bytes": 825,
+    "sha256": "e33f2730382421a55ec73d69e4c652cf85915812bb39c727cecad0a147c929da"
+  },
+  "helper.log": {
+    "bytes": 723,
+    "sha256": "a1e2b258a0e826faed911a8247301fbd2e2b048894695c27fbf867e2266dce07"
+  },
+  "loaded-calibration-v6.json": {
+    "bytes": 6047347,
+    "sha256": "a47f82429ae3529f04c0cc9b31f476d0e550f04d5b93457eb35a36c4e003c024"
+  },
+  "screen.tar.gz": {
+    "bytes": 4813994,
+    "sha256": "6a148e6606bbe546e30702614fda2c7c46f59424f60987f6ac48f54b429a378a"
+  }
+}

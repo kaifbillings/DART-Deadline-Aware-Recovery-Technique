@@ -1,5 +1,5 @@
 {
-  "status": "calibrated_plan_frozen_before_validation",
+  "status": "screen_audited_service_gate_failed",
   "implementation_sha256": "52044add240246df99ed68c3d802e76176f9c083d5f2af6459fa08c4d371056b",
   "source_revision": "57f8a51",
   "profile_sha256": "11829ac945e1687ee63e4f612fc7ba8bff1ff3cdfa20124fd76c9be78db80a58",
@@ -12,5 +12,14 @@
   "helper_pid": 10609,
   "regression_tests": 78,
   "evaluation_images_used": 0,
-  "hardware_service_gate_passed": null
+  "hardware_service_gate_passed": false,
+  "completed_trials": 24,
+  "submissions": 18000,
+  "confirmation_started": false,
+  "held_out_promotion_allowed": false,
+  "helper_stopped": true,
+  "keep_awake_child_stopped": true,
+  "keep_awake_pid": 10610,
+  "raw_evidence_directory": "results/admission-v6-evidence",
+  "next_target": "Executable per-deadline completion reservations and coordinated draining; not implemented in v6."
 }

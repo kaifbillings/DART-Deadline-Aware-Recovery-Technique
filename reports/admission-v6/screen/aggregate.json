@@ -1,0 +1,185 @@
+[
+  {
+    "scenario": "healthy",
+    "variant": "adaptive-pressure-3-early-3-timeout-120",
+    "policy": "adaptive",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.7926666666666666,
+    "timely": 0.9866666666666666,
+    "source_ms": 24.858580437988472,
+    "rejected": 20,
+    "expired": 0,
+    "admission_full": 84,
+    "rejection_reasons": {
+      "admission_completion_budget": 20
+    }
+  },
+  {
+    "scenario": "healthy",
+    "variant": "deadline-pressure-3-early-3-reserve-2",
+    "policy": "deadline",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.7906666666666666,
+    "timely": 0.9793333333333334,
+    "source_ms": 24.37658487454852,
+    "rejected": 31,
+    "expired": 0,
+    "admission_full": 78,
+    "rejection_reasons": {
+      "admission_completion_budget": 31
+    }
+  },
+  {
+    "scenario": "healthy",
+    "variant": "fixed-pressure-3-early-3-timeout-240",
+    "policy": "fixed",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.794,
+    "timely": 0.9833333333333333,
+    "source_ms": 25.253071493289703,
+    "rejected": 25,
+    "expired": 0,
+    "admission_full": 117,
+    "rejection_reasons": {
+      "admission_completion_budget": 25
+    }
+  },
+  {
+    "scenario": "healthy",
+    "variant": "immediate-pressure-3-early-3",
+    "policy": "immediate",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.804,
+    "timely": 1.0,
+    "source_ms": 33.004170834731966,
+    "rejected": 0,
+    "expired": 0,
+    "admission_full": 90,
+    "rejection_reasons": {}
+  },
+  {
+    "scenario": "healthy",
+    "variant": "local",
+    "policy": "local",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.804,
+    "timely": 1.0,
+    "source_ms": 30.698067419264895,
+    "rejected": 0,
+    "expired": 0,
+    "admission_full": 0,
+    "rejection_reasons": {}
+  },
+  {
+    "scenario": "healthy",
+    "variant": "no_recovery",
+    "policy": "no_recovery",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.804,
+    "timely": 1.0,
+    "source_ms": 21.131517916835342,
+    "rejected": 0,
+    "expired": 0,
+    "admission_full": 0,
+    "rejection_reasons": {}
+  },
+  {
+    "scenario": "response_stall",
+    "variant": "adaptive-pressure-3-early-3-timeout-120",
+    "policy": "adaptive",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.5986666666666667,
+    "timely": 0.75,
+    "source_ms": 23.187103531260316,
+    "rejected": 287,
+    "expired": 88,
+    "admission_full": 263,
+    "rejection_reasons": {
+      "admission_completion_budget": 287
+    }
+  },
+  {
+    "scenario": "response_stall",
+    "variant": "deadline-pressure-3-early-3-reserve-2",
+    "policy": "deadline",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.716,
+    "timely": 0.8786666666666667,
+    "source_ms": 25.79069458138838,
+    "rejected": 182,
+    "expired": 0,
+    "admission_full": 352,
+    "rejection_reasons": {
+      "admission_completion_budget": 182
+    }
+  },
+  {
+    "scenario": "response_stall",
+    "variant": "fixed-pressure-3-early-3-timeout-240",
+    "policy": "fixed",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.7586666666666667,
+    "timely": 0.9393333333333334,
+    "source_ms": 26.985577841265087,
+    "rejected": 91,
+    "expired": 0,
+    "admission_full": 462,
+    "rejection_reasons": {
+      "admission_completion_budget": 91
+    }
+  },
+  {
+    "scenario": "response_stall",
+    "variant": "immediate-pressure-3-early-3",
+    "policy": "immediate",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.804,
+    "timely": 1.0,
+    "source_ms": 32.343329757224026,
+    "rejected": 0,
+    "expired": 0,
+    "admission_full": 520,
+    "rejection_reasons": {}
+  },
+  {
+    "scenario": "response_stall",
+    "variant": "local",
+    "policy": "local",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.804,
+    "timely": 1.0,
+    "source_ms": 30.71959306867211,
+    "rejected": 0,
+    "expired": 0,
+    "admission_full": 0,
+    "rejection_reasons": {}
+  },
+  {
+    "scenario": "response_stall",
+    "variant": "no_recovery",
+    "policy": "no_recovery",
+    "runs": 2,
+    "submitted": 1500,
+    "J": 0.46799999999999997,
+    "timely": 0.5800000000000001,
+    "source_ms": 19.610031263291603,
+    "rejected": 330,
+    "expired": 300,
+    "admission_full": 0,
+    "rejection_reasons": {
+      "pending_limit": 137,
+      "remote_limit": 193
+    }
+  }
+]

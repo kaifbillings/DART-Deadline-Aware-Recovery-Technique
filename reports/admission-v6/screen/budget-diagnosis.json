@@ -1,0 +1,80 @@
+{
+  "dart_rejections": 213,
+  "idle_queue_rejections": 69,
+  "forecast_fits_new_deadline": 213,
+  "examples": [
+    {
+      "report": "005-layer2-healthy-deadline-pressure-3-early-3-reserve-2-6700-attempt1.json",
+      "request_id": "6",
+      "queue_ms": 53.10698665576638,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.29377184365876,
+      "new_slack_ms": 499.2937718416215,
+      "protected_budget_shortfall_ms": 53.51236886053812
+    },
+    {
+      "report": "005-layer2-healthy-deadline-pressure-3-early-3-reserve-2-6700-attempt1.json",
+      "request_id": "78",
+      "queue_ms": 20.403274655254794,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.00086384353926,
+      "new_slack_ms": 499.000863841502,
+      "protected_budget_shortfall_ms": 21.101564860146027
+    },
+    {
+      "report": "007-layer2-response_stall-deadline-pressure-3-early-3-reserve-2-6700-attempt1.json",
+      "request_id": "6",
+      "queue_ms": 53.10698665576638,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 299.5084298454458,
+      "new_slack_ms": 499.5084298425354,
+      "protected_budget_shortfall_ms": 13.297710858751088
+    },
+    {
+      "report": "007-layer2-response_stall-deadline-pressure-3-early-3-reserve-2-6700-attempt1.json",
+      "request_id": "7",
+      "queue_ms": 19.615996650973106,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.5113428469631,
+      "new_slack_ms": 499.5113428449258,
+      "protected_budget_shortfall_ms": 19.803807852440514
+    },
+    {
+      "report": "014-layer2-healthy-deadline-pressure-3-early-3-reserve-2-6701-attempt1.json",
+      "request_id": "6",
+      "queue_ms": 53.10698665576638,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.33017299394123,
+      "new_slack_ms": 499.33017299190396,
+      "protected_budget_shortfall_ms": 53.475967710255645
+    },
+    {
+      "report": "014-layer2-healthy-deadline-pressure-3-early-3-reserve-2-6701-attempt1.json",
+      "request_id": "7",
+      "queue_ms": 40.45045765829855,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.7848949881154,
+      "new_slack_ms": 499.78489498607814,
+      "protected_budget_shortfall_ms": 40.364716718613636
+    },
+    {
+      "report": "020-layer2-response_stall-deadline-pressure-3-early-3-reserve-2-6701-attempt1.json",
+      "request_id": "6",
+      "queue_ms": 53.10698665576638,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.29205399006605,
+      "new_slack_ms": 499.2920539880288,
+      "protected_budget_shortfall_ms": 53.514086714130826
+    },
+    {
+      "report": "020-layer2-response_stall-deadline-pressure-3-early-3-reserve-2-6701-attempt1.json",
+      "request_id": "7",
+      "queue_ms": 32.356454656255664,
+      "debt_ms": 204.79388134990586,
+      "protected_slack_ms": 259.4762179942336,
+      "new_slack_ms": 499.4762179921963,
+      "protected_budget_shortfall_ms": 32.57939071045257
+    }
+  ],
+  "limitation": "Snapshot forecasts, not counterfactual proof: accepting rejected work changes later queue behavior."
+}

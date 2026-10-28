@@ -1,6 +1,6 @@
 # Next engineering target: admission before saturation
 
-Update: the [earlier admission prototype](EARLY_ADMISSION_IMPLEMENTATION.md) is now implemented with local regression coverage. The sequence below records its motivation and the remaining hardware validation requirements. No new hardware campaign has been run.
+Update: the [earlier admission prototype](EARLY_ADMISSION_IMPLEMENTATION.md) is implemented and locally tested. Its [v6 hardware validation](ADMISSION_V6_RESULTS.md) completed after fresh calibration and failed the no-loss gate. The sequence below records the original approach. The next correction must replace the aggregate earliest-deadline forecast with an executable schedule that checks each request's deadline and aligns local-mode transitions with draining admitted recovery work. Preserve all resource limits and service criteria; do not reinterpret rejected requests as successful protection.
 
 ## Decision from v5
 

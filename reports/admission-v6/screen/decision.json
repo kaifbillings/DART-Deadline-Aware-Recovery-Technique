@@ -1,0 +1,88 @@
+{
+  "stage": "screen",
+  "service_gate_passed": false,
+  "paired_service_cases": [
+    {
+      "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-6700",
+      "J_difference": -0.014666666666666717,
+      "timely_difference": -0.02533333333333332,
+      "passed": false
+    },
+    {
+      "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-6700",
+      "J_difference": -0.09466666666666668,
+      "timely_difference": -0.124,
+      "passed": false
+    },
+    {
+      "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-6701",
+      "J_difference": -0.01200000000000001,
+      "timely_difference": -0.016000000000000014,
+      "passed": false
+    },
+    {
+      "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-6701",
+      "J_difference": -0.08133333333333326,
+      "timely_difference": -0.1186666666666667,
+      "passed": false
+    }
+  ],
+  "prediction_disagreements": 0,
+  "helper_unavailable_events": 0,
+  "peaks": {
+    "pending": 8,
+    "remote": 8,
+    "retained_bytes": 12845056,
+    "committed_bytes": 12845056
+  },
+  "policy_peaks": {
+    "no_recovery": {
+      "pending": 8,
+      "remote": 8,
+      "retained_bytes": 12845056,
+      "committed_bytes": 12845056
+    },
+    "immediate": {
+      "pending": 4,
+      "remote": 5,
+      "retained_bytes": 8028160,
+      "committed_bytes": 8028160
+    },
+    "adaptive": {
+      "pending": 6,
+      "remote": 5,
+      "retained_bytes": 8028160,
+      "committed_bytes": 9633792
+    },
+    "local": {
+      "pending": 3,
+      "remote": 0,
+      "retained_bytes": 0,
+      "committed_bytes": 0
+    },
+    "fixed": {
+      "pending": 6,
+      "remote": 5,
+      "retained_bytes": 8028160,
+      "committed_bytes": 9633792
+    },
+    "deadline": {
+      "pending": 6,
+      "remote": 5,
+      "retained_bytes": 8028160,
+      "committed_bytes": 9633792
+    }
+  },
+  "evaluation_images_used": 0,
+  "audit": {
+    "complete_trials": 24,
+    "submitted": 18000,
+    "paired_inputs_and_arrivals_match": true,
+    "evaluation_images_used": 0,
+    "source_errors": 0,
+    "activation_cleanup_passed": true,
+    "plan_sha256": "dcc05aa4f1497f34f823243213850b73c559c78c8eae57c71fb1129022ffa1c1",
+    "profile_sha256": "11829ac945e1687ee63e4f612fc7ba8bff1ff3cdfa20124fd76c9be78db80a58",
+    "implementation_sha256": "52044add240246df99ed68c3d802e76176f9c083d5f2af6459fa08c4d371056b"
+  }
+}

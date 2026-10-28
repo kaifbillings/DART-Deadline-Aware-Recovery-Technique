@@ -124,5 +124,8 @@ V4 partial confirmation is retained as diagnostic evidence.
 
 The [earlier admission prototype](docs/EARLY_ADMISSION_IMPLEMENTATION.md) now
 reserves prefix resources and routes new work locally before saturation, with
-shared hysteresis and completion budgets. It is opt-in and locally tested;
-fresh calibration and hardware validation remain required before any no-loss claim.
+shared hysteresis and completion budgets. It is opt-in and locally tested.
+The [v6 hardware validation](docs/ADMISSION_V6_RESULTS.md) completed 24 trials
+after fresh calibration, but failed the no-loss gate because of admission-budget
+rejections. Confirmation and held-out evaluation were not started; the next
+correction must align completion reservations with an executable per-deadline schedule.

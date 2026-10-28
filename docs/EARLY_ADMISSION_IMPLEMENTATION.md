@@ -1,6 +1,6 @@
 # Earlier admission control: code and test checkpoint
 
-This implements the next admission strategy after v5's valid negative confirmation. It is an opt-in prototype, not a calibrated or service-preserving hardware result. No hardware run or held-out evaluation was performed for this change. V5 plans, profiles and results remain historical evidence.
+This implements the next admission strategy after v5's valid negative confirmation. It is an opt-in prototype. The subsequent [v6 hardware validation](ADMISSION_V6_RESULTS.md) recalibrated this source and completed 24 trials, but failed the no-loss gate. The code-and-test checkpoint below is not evidence of service preservation. No held-out evaluation was performed. V5 plans, profiles and results remain historical evidence.
 
 ## Behavior
 
