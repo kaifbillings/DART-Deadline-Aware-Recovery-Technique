@@ -1,0 +1,26 @@
+{
+  "loaded-v3-screen-r2": {
+    "samples": 232,
+    "maximum_sampled_celsius": {
+      "cpu-thermal": 49.375,
+      "soc2-thermal": 48.281,
+      "soc0-thermal": 48.937,
+      "gpu-thermal": 49.25,
+      "tj-thermal": 49.375,
+      "soc1-thermal": 47.593
+    },
+    "scope": "Five-second sampling, not proof of absence of transient throttling or an energy measurement"
+  },
+  "loaded-v3-confirmation": {
+    "samples": 959,
+    "maximum_sampled_celsius": {
+      "cpu-thermal": 51.687,
+      "soc2-thermal": 50.593,
+      "soc0-thermal": 51.406,
+      "gpu-thermal": 51.812,
+      "tj-thermal": 51.812,
+      "soc1-thermal": 50.156
+    },
+    "scope": "Five-second sampling, not proof of absence of transient throttling or an energy measurement"
+  }
+}

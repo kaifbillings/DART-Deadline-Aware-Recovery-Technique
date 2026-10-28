@@ -1,0 +1,11 @@
+{
+  "complete_trials": 100,
+  "submitted": 52500,
+  "paired_inputs_and_arrivals_match": true,
+  "evaluation_images_used": 0,
+  "source_errors": 0,
+  "activation_cleanup_passed": true,
+  "plan_sha256": "a53cf0d305b58d068e81517a7af480e2e620156f5e9ad5530b73f77bd10215a8",
+  "profile_sha256": "0dd4a8eaa35d8520a86bc05f1192988b4e9c0f302d40c75876b71287898af757",
+  "implementation_sha256": "9fa762d5248a19a3d6fa617be45b8e2d063d1394573ee7782bdb59ee3f0f31df"
+}

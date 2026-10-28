@@ -44,7 +44,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.36811674958698853,
-    "trigger_lateness_p95_ms": 1.0368210960223223
+    "trigger_lateness_p95_ms": 1.0368210960223223,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-no_recovery",
@@ -89,7 +91,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.5317771496720525,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-deadline-reserve-0",
@@ -136,7 +140,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.46383835056076345,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-fixed-240",
@@ -183,7 +189,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.5051711998021347,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-deadline-reserve-1",
@@ -230,7 +238,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.4909385997507343,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-fixed-120",
@@ -277,7 +287,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.43271180038573215,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-deadline-reserve-2",
@@ -324,7 +336,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.6704249999529566,
     "dispatch_delay_p95_ms": 0.5143629996382515,
-    "trigger_lateness_p95_ms": 0.9605141913198167
+    "trigger_lateness_p95_ms": 0.9605141913198167,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-local",
@@ -369,7 +383,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.3056642501633178,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-immediate",
@@ -414,7 +430,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 1.180125149676314,
     "dispatch_delay_p95_ms": 0.5459490001612721,
-    "trigger_lateness_p95_ms": 2.3814723498162493
+    "trigger_lateness_p95_ms": 2.3814723498162493,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-fixed-60",
@@ -461,7 +479,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.6455531993196927,
     "dispatch_delay_p95_ms": 0.4655723999348995,
-    "trigger_lateness_p95_ms": 1.1178450998613698
+    "trigger_lateness_p95_ms": 1.1178450998613698,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-adaptive-240",
@@ -508,7 +528,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.5112565995204931,
-    "trigger_lateness_p95_ms": 0.7836003803731728
+    "trigger_lateness_p95_ms": 0.7836003803731728,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-healthy-adaptive-60",
@@ -555,7 +577,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 3.0897437199382694,
     "dispatch_delay_p95_ms": 0.5605110000033164,
-    "trigger_lateness_p95_ms": 0.27196613846172113
+    "trigger_lateness_p95_ms": 0.27196613846172113,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-local",
@@ -600,7 +624,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.28991520011913946,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-immediate",
@@ -645,7 +671,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 1.2554852500215927,
     "dispatch_delay_p95_ms": 0.5275619499570893,
-    "trigger_lateness_p95_ms": 2.3900818002402957
+    "trigger_lateness_p95_ms": 2.3900818002402957,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-deadline-reserve-2",
@@ -692,7 +720,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.4607187502642773,
     "dispatch_delay_p95_ms": 0.4208995504541235,
-    "trigger_lateness_p95_ms": 1.146222391844276
+    "trigger_lateness_p95_ms": 1.146222391844276,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-fixed-240",
@@ -739,7 +769,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.4995469498680904,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 60,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-fixed-60",
@@ -786,7 +818,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.4393028495542239,
     "dispatch_delay_p95_ms": 0.41510214964546316,
-    "trigger_lateness_p95_ms": 1.1384490494492638
+    "trigger_lateness_p95_ms": 1.1384490494492638,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-adaptive-120",
@@ -833,7 +867,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": -5.184168480518565,
     "dispatch_delay_p95_ms": 0.5220198003371476,
-    "trigger_lateness_p95_ms": 1.0759135666376096
+    "trigger_lateness_p95_ms": 1.0759135666376096,
+    "prediction_comparisons_with_local": 65,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-no_recovery",
@@ -878,7 +914,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.44016399997417466,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 60,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-deadline-reserve-0",
@@ -925,7 +963,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": -0.8569359300327061,
     "dispatch_delay_p95_ms": 0.5261745497136872,
-    "trigger_lateness_p95_ms": 11.30396801054303
+    "trigger_lateness_p95_ms": 11.30396801054303,
+    "prediction_comparisons_with_local": 92,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-adaptive-60",
@@ -972,7 +1012,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": -0.08759178419859465,
     "dispatch_delay_p95_ms": 0.7087597004101549,
-    "trigger_lateness_p95_ms": 0.7870312330851446
+    "trigger_lateness_p95_ms": 0.7870312330851446,
+    "prediction_comparisons_with_local": 65,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-fixed-120",
@@ -1019,7 +1061,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.5259194999325695,
     "dispatch_delay_p95_ms": 0.4485441495944534,
-    "trigger_lateness_p95_ms": 1.1838319507660342
+    "trigger_lateness_p95_ms": 1.1838319507660342,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-deadline-reserve-1",
@@ -1066,7 +1110,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.4473154499464726,
     "dispatch_delay_p95_ms": 0.386571400304092,
-    "trigger_lateness_p95_ms": 1.139054061468414
+    "trigger_lateness_p95_ms": 1.139054061468414,
+    "prediction_comparisons_with_local": 100,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer3-response_stall-adaptive-240",
@@ -1113,7 +1159,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.4228465995765873,
     "dispatch_delay_p95_ms": 0.48941479963104934,
-    "trigger_lateness_p95_ms": 1.0637810182743124
+    "trigger_lateness_p95_ms": 1.0637810182743124,
+    "prediction_comparisons_with_local": 65,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-adaptive-60",
@@ -1160,7 +1208,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 2.721251365051101,
     "dispatch_delay_p95_ms": 0.40310900021722773,
-    "trigger_lateness_p95_ms": 3.4108027741240203
+    "trigger_lateness_p95_ms": 3.4108027741240203,
+    "prediction_comparisons_with_local": 250,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-local",
@@ -1205,7 +1255,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.27336239963915426,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 250,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-adaptive-120",
@@ -1252,7 +1304,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 18.46283442504543,
     "dispatch_delay_p95_ms": 0.4049622000820818,
-    "trigger_lateness_p95_ms": 2.3865047194703948
+    "trigger_lateness_p95_ms": 2.3865047194703948,
+    "prediction_comparisons_with_local": 250,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-fixed-60",
@@ -1301,7 +1355,9 @@
     },
     "queue_error_p95_ms": 0.7027640003798297,
     "dispatch_delay_p95_ms": 0.4715279997071775,
-    "trigger_lateness_p95_ms": 2.2847549989819527
+    "trigger_lateness_p95_ms": 2.2847549989819527,
+    "prediction_comparisons_with_local": 241,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-immediate",
@@ -1348,7 +1404,9 @@
     },
     "queue_error_p95_ms": 1.3952489996427175,
     "dispatch_delay_p95_ms": 0.4934487496939255,
-    "trigger_lateness_p95_ms": 3.4594290000313777
+    "trigger_lateness_p95_ms": 3.4594290000313777,
+    "prediction_comparisons_with_local": 236,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-no_recovery",
@@ -1395,7 +1453,9 @@
     },
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.41983459977927845,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 249,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-deadline-reserve-2",
@@ -1444,7 +1504,9 @@
     },
     "queue_error_p95_ms": 0.6915938302336215,
     "dispatch_delay_p95_ms": 0.5333443996732957,
-    "trigger_lateness_p95_ms": 17.152201679891732
+    "trigger_lateness_p95_ms": 17.152201679891732,
+    "prediction_comparisons_with_local": 248,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-fixed-240",
@@ -1494,7 +1556,9 @@
     },
     "queue_error_p95_ms": 0.3233403998819994,
     "dispatch_delay_p95_ms": 0.5390606001583363,
-    "trigger_lateness_p95_ms": 2.5222375002613244
+    "trigger_lateness_p95_ms": 2.5222375002613244,
+    "prediction_comparisons_with_local": 244,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-deadline-reserve-1",
@@ -1543,7 +1607,9 @@
     },
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.70287480011757,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 249,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-fixed-120",
@@ -1590,7 +1656,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": 0.8663797503231764,
     "dispatch_delay_p95_ms": 0.4917523997846726,
-    "trigger_lateness_p95_ms": 2.0836372001213017
+    "trigger_lateness_p95_ms": 2.0836372001213017,
+    "prediction_comparisons_with_local": 250,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-adaptive-240",
@@ -1640,7 +1708,9 @@
     },
     "queue_error_p95_ms": 0.4690243997174548,
     "dispatch_delay_p95_ms": 0.5150510005478282,
-    "trigger_lateness_p95_ms": 3.2665073214957365
+    "trigger_lateness_p95_ms": 3.2665073214957365,
+    "prediction_comparisons_with_local": 245,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-healthy-deadline-reserve-0",
@@ -1689,7 +1759,9 @@
     },
     "queue_error_p95_ms": 11.033302263997033,
     "dispatch_delay_p95_ms": 0.4179994006335616,
-    "trigger_lateness_p95_ms": 21.259965463832486
+    "trigger_lateness_p95_ms": 21.259965463832486,
+    "prediction_comparisons_with_local": 241,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-local",
@@ -1734,7 +1806,9 @@
     "rejection_reasons": {},
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.16866959967956055,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 250,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-adaptive-60",
@@ -1784,7 +1858,9 @@
     },
     "queue_error_p95_ms": 2.5190176924234082,
     "dispatch_delay_p95_ms": 0.4828510002425901,
-    "trigger_lateness_p95_ms": 1.6179413123609265
+    "trigger_lateness_p95_ms": 1.6179413123609265,
+    "prediction_comparisons_with_local": 157,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-deadline-reserve-2",
@@ -1834,7 +1910,9 @@
     },
     "queue_error_p95_ms": 7.400895326293709,
     "dispatch_delay_p95_ms": 0.4067425999892294,
-    "trigger_lateness_p95_ms": 17.82474618116794
+    "trigger_lateness_p95_ms": 17.82474618116794,
+    "prediction_comparisons_with_local": 199,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-no_recovery",
@@ -1882,7 +1960,9 @@
     },
     "queue_error_p95_ms": null,
     "dispatch_delay_p95_ms": 0.5386301501857806,
-    "trigger_lateness_p95_ms": null
+    "trigger_lateness_p95_ms": null,
+    "prediction_comparisons_with_local": 149,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-adaptive-120",
@@ -1932,7 +2012,9 @@
     },
     "queue_error_p95_ms": 7.138683995352493,
     "dispatch_delay_p95_ms": 0.3736928007128881,
-    "trigger_lateness_p95_ms": 3.3146507431411005
+    "trigger_lateness_p95_ms": 3.3146507431411005,
+    "prediction_comparisons_with_local": 154,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-fixed-120",
@@ -1981,7 +2063,9 @@
     },
     "queue_error_p95_ms": 0.9237221996954758,
     "dispatch_delay_p95_ms": 0.46169420020305535,
-    "trigger_lateness_p95_ms": 2.4185855998894112
+    "trigger_lateness_p95_ms": 2.4185855998894112,
+    "prediction_comparisons_with_local": 200,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-immediate",
@@ -2028,7 +2112,9 @@
     },
     "queue_error_p95_ms": 1.4174855999044667,
     "dispatch_delay_p95_ms": 0.5779825498393603,
-    "trigger_lateness_p95_ms": 4.116563950265116
+    "trigger_lateness_p95_ms": 4.116563950265116,
+    "prediction_comparisons_with_local": 200,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-deadline-reserve-1",
@@ -2078,7 +2164,9 @@
     },
     "queue_error_p95_ms": 6.367042230476727,
     "dispatch_delay_p95_ms": 0.4728680001790053,
-    "trigger_lateness_p95_ms": 21.86452928071958
+    "trigger_lateness_p95_ms": 21.86452928071958,
+    "prediction_comparisons_with_local": 197,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-fixed-240",
@@ -2128,7 +2216,9 @@
     },
     "queue_error_p95_ms": 0.3149266001855721,
     "dispatch_delay_p95_ms": 0.3654650001863047,
-    "trigger_lateness_p95_ms": 1.5534302498963368
+    "trigger_lateness_p95_ms": 1.5534302498963368,
+    "prediction_comparisons_with_local": 198,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-fixed-60",
@@ -2177,7 +2267,9 @@
     },
     "queue_error_p95_ms": 0.466248800330504,
     "dispatch_delay_p95_ms": 0.4016940003566558,
-    "trigger_lateness_p95_ms": 1.97814759940229
+    "trigger_lateness_p95_ms": 1.97814759940229,
+    "prediction_comparisons_with_local": 195,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-adaptive-240",
@@ -2227,7 +2319,9 @@
     },
     "queue_error_p95_ms": 17.179940335694475,
     "dispatch_delay_p95_ms": 0.4540695999367017,
-    "trigger_lateness_p95_ms": 1.4405561189960272
+    "trigger_lateness_p95_ms": 1.4405561189960272,
+    "prediction_comparisons_with_local": 157,
+    "prediction_disagreements_with_local": 0
   },
   {
     "name": "layer2-response_stall-deadline-reserve-0",
@@ -2277,6 +2371,8 @@
     },
     "queue_error_p95_ms": 5.044449502834118,
     "dispatch_delay_p95_ms": 0.3961637000429615,
-    "trigger_lateness_p95_ms": 22.090414760896238
+    "trigger_lateness_p95_ms": 22.090414760896238,
+    "prediction_comparisons_with_local": 193,
+    "prediction_disagreements_with_local": 0
   }
 ]

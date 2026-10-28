@@ -13,7 +13,7 @@ plan=json.loads(plan_path.read_text());index=json.loads((root/'index.json').read
 assert config['plan_sha256']==hash_file(plan_path)
 assert config['implementation_sha256']==plan['implementation_sha256']
 allowed={r['path'] for r in json.loads(Path('configs/frozen/imagenet-partitions-v1/tuning.json').read_text())['records']}
-paired=defaultdict(list);rows=[];details=[]
+paired=defaultdict(list);predictions=defaultdict(list);rows=[];details=[]
 for i,case in enumerate(plan['cases']):
  e=index['runs'][str(i)];assert e['status']=='complete',case['name']
  f=root/e['report'];assert hash_file(f)==e['sha256'];r=json.loads(f.read_text())
@@ -24,6 +24,7 @@ for i,case in enumerate(plan['cases']):
  assert len(ids)==len(set(ids))==r['summary']['submitted']==len(trial['arrivals_seconds'])
  assert set(ids)<=allowed
  paired[case['block']].append((ids,trial['arrivals_seconds'],trial['stall_intervals_seconds']))
+ predictions[case['block']].append((case['name'],case['policy'],{v['image_id']:v['prediction'] for v in r['records'] if v['status']=='completed'}))
  errors=[];queue_errors=[];dispatch=[];triggers=[]
  for rec in r['records']:
   if 'trigger_lateness_ms' in rec:triggers.append(rec['trigger_lateness_ms'])
@@ -38,11 +39,18 @@ for i,case in enumerate(plan['cases']):
  percentile=lambda x:float(np.percentile(x,95)) if x else None
  rows.append(dict(name=case['name'],split=case['split'],scenario=case['scenario'],variant=case['variant'],policy=case['policy'],seed=case['seed'],rate=case['rate'],deadline_ms=case['deadline_ms'],parameters=case['parameters'],**r['summary'],**r['work'],source_ms_per_nonrejected_submission=(r['work']['source_execution_ms']/(r['summary']['submitted']-r['summary']['rejected']) if r['summary']['submitted']>r['summary']['rejected'] else None),planned_stall_requests=sum(any(lo<=t<hi for lo,hi in trial['stall_intervals_seconds']) for t in trial['arrivals_seconds']),held_remote_attempts=sum(rec.get('injected_response_hold_ms',0)>0 and any(a['path']=='remote' for a in rec['attempts']) for rec in r['records']),prefix_attempts_executed=sum('ended' in rec.get('prefix_attempt',{}) for rec in r['records']),rejected_after_prefix=sum(rec['status']=='rejected' and 'ended' in rec.get('prefix_attempt',{}) for rec in r['records']),health_unavailable_events=sum(not v['available'] for v in r['health_events']),rejection_reasons=dict(Counter(v.get('rejection_reason','unknown') for v in r['records'] if v['status']=='rejected')),queue_error_p95_ms=percentile(queue_errors),dispatch_delay_p95_ms=percentile(dispatch),trigger_lateness_p95_ms=percentile(triggers)))
 assert all(all(x==values[0] for x in values) for values in paired.values())
+by_name={r['name']:r for r in rows}
+for group in predictions.values():
+ local=next(p for _,policy,p in group if policy=='local')
+ for name,policy,pred in group:
+  shared=pred.keys() & local.keys()
+  by_name[name]['prediction_comparisons_with_local']=len(shared)
+  by_name[name]['prediction_disagreements_with_local']=sum(pred[i]!=local[i] for i in shared)
 out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 audit={'complete_trials':len(rows),'submitted':sum(r['submitted'] for r in rows),'paired_inputs_and_arrivals_match':True,'evaluation_images_used':0,'source_errors':0,'activation_cleanup_passed':True,'plan_sha256':hash_file(plan_path),'profile_sha256':plan['profile_sha256'],'implementation_sha256':plan['implementation_sha256']}
 (out/'audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
 (out/'rows.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')
-keys=['name','split','scenario','variant','seed','rate','deadline_ms','submitted','completed','rejected','expired','J','deadline_completion_rate','source_execution_ms_per_submission','executed_local_continuations','source_ms_per_nonrejected_submission','prefix_attempts_executed','rejected_after_prefix','planned_stall_requests','held_remote_attempts','health_unavailable_events','queue_error_p95_ms','dispatch_delay_p95_ms','trigger_lateness_p95_ms']
+keys=['name','split','scenario','variant','seed','rate','deadline_ms','submitted','completed','rejected','expired','J','deadline_completion_rate','source_execution_ms_per_submission','executed_local_continuations','source_ms_per_nonrejected_submission','prefix_attempts_executed','rejected_after_prefix','planned_stall_requests','held_remote_attempts','health_unavailable_events','queue_error_p95_ms','dispatch_delay_p95_ms','trigger_lateness_p95_ms','prediction_disagreements_with_local']
 with (out/'summary.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(rows)
 if details:

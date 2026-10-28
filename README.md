@@ -104,5 +104,9 @@ Existing v1 freezes remain historical artifacts bound to their original source.
 
 The completed [58-trial tuning study](docs/FEASIBILITY_V2_RESULTS.md) found a
 source-work trade-off with lower completion, and fixed timeout outperformed
-current DART settings in the stall screen. Final evaluation remains paused
+the v2 DART settings in the stall screen. Final evaluation remains paused
 pending loaded timing and queue validation.
+
+The [v3 loaded-timing study](docs/LOADED_TIMING_V3_RESULTS.md) corrects queue
+execution timing and tests measured prefix-work reserves. See its report for
+148 completed tuning/confirmation trials and the remaining admission bottleneck.

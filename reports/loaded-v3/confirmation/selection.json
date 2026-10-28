@@ -1,0 +1,54 @@
+{
+  "layer2": {
+    "fixed": {
+      "variant": "fixed-120",
+      "mean_J": 0.7233333333333334,
+      "mean_source_ms": 31.361432199310855,
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    "adaptive": {
+      "variant": "adaptive-60",
+      "mean_J": 0.6441333333333334,
+      "mean_source_ms": 21.479783649995806,
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    "deadline": {
+      "variant": "deadline-reserve-2",
+      "mean_J": 0.7228,
+      "mean_source_ms": 22.858098393068936,
+      "parameters": {
+        "arrival_reserve_prefixes": 2
+      }
+    }
+  },
+  "layer3": {
+    "fixed": {
+      "variant": "fixed-120",
+      "mean_J": 0.8113333333333334,
+      "mean_source_ms": 35.50234650665333,
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    "adaptive": {
+      "variant": "adaptive-120",
+      "mean_J": 0.6559999999999999,
+      "mean_source_ms": 34.01877847166512,
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    "deadline": {
+      "variant": "deadline-reserve-1",
+      "mean_J": 0.8113333333333334,
+      "mean_source_ms": 35.67667813334568,
+      "parameters": {
+        "arrival_reserve_prefixes": 1
+      }
+    }
+  }
+}
