@@ -28,21 +28,29 @@ class FreezeTests(unittest.TestCase):
    image.write_bytes(b'modified')
    with self.assertRaises(ValueError): load_records(p,root,1)
  def test_helper_peer_allowlist(self):
-  helper=object.__new__(HelperServer); helper.allowed_peer='192.0.2.1'
-  self.assertTrue(helper.verify_request(None,('192.0.2.1',1234)))
-  self.assertFalse(helper.verify_request(None,('192.0.2.2',1234)))
+  import threading
+  from types import SimpleNamespace
+  import torch
+  from dart.connectivity import probe
+  model=SimpleNamespace(identity={},device=torch.device('cpu'))
+  with HelperServer(('127.0.0.1',0),model,allowed_peer='192.0.2.1') as server:
+   thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   try:
+    with self.assertRaises((OSError,EOFError)):
+     probe('127.0.0.1',server.server_address[1],1,{})
+   finally: server.shutdown();thread.join()
 
  def test_purpose_and_frozen_settings_cannot_be_overridden(self):
   from types import SimpleNamespace
   from dart.dataset import validate_partition
-  from dart.settings import apply_settings, KEYS
+  from dart.settings import apply_settings, KEYS, implementation_hash
   with tempfile.TemporaryDirectory() as d:
    root=Path(d); f=root/'input.json'; f.write_text(json.dumps({'partition':'evaluation','partition_schema':1,'count':0,'records':[]}))
    with self.assertRaises(ValueError): validate_partition(f,'tuning')
    with self.assertRaises(ValueError): validate_partition(f,'development')
    validate_partition(f,'evaluation')
    settings=root/'settings.json'; h=hashlib.sha256(f.read_bytes()).hexdigest()
-   settings.write_text(json.dumps({'schema':1,'parameters':dict.fromkeys(KEYS,1),'inputs':{k+'_sha256':h for k in ('plan','profile','manifest')}}))
+   settings.write_text(json.dumps({'schema':1,'implementation_sha256':implementation_hash(),'parameters':dict.fromkeys(KEYS,1),'inputs':{k+'_sha256':h for k in ('plan','profile','manifest')}}))
    args=SimpleNamespace(settings=str(settings),plan=str(f),profile=str(f),manifest=str(f))
    with self.assertRaises(ValueError): apply_settings(args,['--fixed-ms=12'])
    apply_settings(args,[])
@@ -56,3 +64,8 @@ class FreezeTests(unittest.TestCase):
   validate_plan(tune);validate_plan(final)
   signatures=lambda p:{tuple(t['arrivals_seconds']) for t in p['runs']}
   self.assertFalse(signatures(tune)&signatures(final))
+
+ def test_incomplete_calibration_cannot_be_frozen(self):
+  from dart.freeze_settings import derive
+  for data in ({'kind':'invalid_calibration'}, {'kind':'representative_calibration','full':{'count':999}}):
+   with self.assertRaises(ValueError): derive(data)
