@@ -85,8 +85,12 @@ See [pre-Orin implementation](docs/PRE_ORIN.md) for profiling, six recovery poli
 exactly-once completion, bounded activation retention, and preliminary open-loop
 execution. See [ImageNet setup](docs/DATASET.md) for the labeled validation corpus.
 
-Initial Orin CUDA and Orin-to-Mac split correctness checks have passed. Next gates
-are representative calibration, calibrated network faults, held-out partitions,
-and paired evaluation on the Orin. The reconnection monitor and
-resumable experiment runner are implemented; see [experiment runner](docs/EXPERIMENT_RUNNER.md).
-Do not interpret Windows/Mac functional checks as Orin performance evidence.
+Orin CUDA and Orin-to-Mac split correctness checks have passed. The held-out
+partitions and the direct Wi-Fi timing configuration are now frozen; see
+[frozen protocol](docs/FROZEN_PROTOCOL.md) and
+[measured calibration results](docs/CALIBRATION_20261028.md).
+The fastest measured split has higher p95 latency than local inference on this
+hardware/network, so these measurements do not establish an offloading speedup.
+The TCP-disconnection pilot is an integration check; held-out scientific runs
+and packet-level network characterization remain separate work.
+See [experiment runner](docs/EXPERIMENT_RUNNER.md) for restart/resume behavior.

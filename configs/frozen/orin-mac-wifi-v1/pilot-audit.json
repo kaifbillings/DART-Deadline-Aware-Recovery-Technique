@@ -1,0 +1,13 @@
+{
+  "complete_trials": 12,
+  "paired_blocks": 2,
+  "submitted": 468,
+  "image_membership": "tuning only",
+  "distinct_images_per_trial": true,
+  "paired_inputs_identical": true,
+  "activation_cleanup_all_passed": true,
+  "resume_index_sha256": "ca37f9d080d8ddd0eeab468c696657f3f82e2a8ab3e3a478d9d92995e30da117",
+  "pilot_archive_sha256": "ec9ee2c4a9e63b1de40d94f497479bde421a4ff39451f0e23ce4e51b94e5f1a4",
+  "scientific_evaluation": false,
+  "evaluation_images_used": 0
+}

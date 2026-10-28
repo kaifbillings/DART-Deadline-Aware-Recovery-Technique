@@ -1,5 +1,9 @@
 # Reconnection and repeatable development experiments
 
+For the measured Orin/Mac configuration, use the checksummed settings in
+`configs/frozen/orin-mac-wifi-v1/` and follow [the frozen protocol](FROZEN_PROTOCOL.md).
+The generic defaults and synthetic-profile examples below remain development tools.
+
 `dart.experiment` runs the paired plans produced by `dart.planning`. Each trial
 uses a fresh child process, one immutable timing profile, the exact planned
 arrival offsets, and the same loopback TCP proxy. A healthy trial uses the proxy

@@ -51,3 +51,15 @@ retained activation bytes ended at zero. This small development sample verifies
 label plumbing and metric computation, not full-dataset accuracy or recovery gain.
 Report: `results/imagenet-local-smoke.json` (also retrieved to the Windows repo).
 Manifest SHA256: `c574bbc138d0da3e47d2349240724f202488b1dbdb46270f38f52ab5b52764a4`.
+
+
+## Frozen partitions (2026-10-28)
+
+Use `configs/frozen/imagenet-partitions-v1/` for subsequent work: 5,000 images
+for development, 5,000 for calibration, 5,000 for tuning, and 35,000 held out for
+evaluation. Each class contributes 5/5/5/35 images. All 64 images found in prior
+DART exposure records are confined to development. The manifests and image
+contents have SHA-256 checksums. See [frozen protocol](FROZEN_PROTOCOL.md).
+The 32-image examples above describe historical functional tests, not the new
+scientific partitions. Frozen trials reject purpose mismatches and image changes
+and require a distinct image for every request within a trial.

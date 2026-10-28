@@ -197,3 +197,16 @@ The temporary MPS helper and active test tunnels were stopped after validation.
 A single stable run does not establish that power saving caused the earlier
 failures. Final research still needs a stable fixed transport configuration,
 representative calibration, held-out partitions, and independent repetitions.
+
+## Frozen calibration and tuning-only pilot (2026-10-28)
+
+The new 1,000-image representative calibration and 12-trial pilot are documented
+in [CALIBRATION_20261028.md](CALIBRATION_20261028.md). All 44 regression tests pass,
+including slow bookkeeping without false health transitions. The pilot used 468
+submissions from the disjoint tuning partition, released every activation, and
+resumed without rerunning completed trials. Raw evidence is in
+`results/calibration-20261028/`; the versioned profile, settings and plans are in
+`configs/frozen/orin-mac-wifi-v1/`. No held-out evaluation inference was run.
+The measured fastest split p95 (145 ms) exceeded local p95 (46 ms), and the
+network had long latency tails. Treat these as deployment limitations, not
+proof of a recovery-performance benefit.
