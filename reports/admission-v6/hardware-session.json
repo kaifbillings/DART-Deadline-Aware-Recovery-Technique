@@ -1,0 +1,16 @@
+{
+  "status": "calibrated_plan_frozen_before_validation",
+  "implementation_sha256": "52044add240246df99ed68c3d802e76176f9c083d5f2af6459fa08c4d371056b",
+  "source_revision": "57f8a51",
+  "profile_sha256": "11829ac945e1687ee63e4f612fc7ba8bff1ff3cdfa20124fd76c9be78db80a58",
+  "screen_plan_sha256": "dcc05aa4f1497f34f823243213850b73c559c78c8eae57c71fb1129022ffa1c1",
+  "calibration_sha256": "a47f82429ae3529f04c0cc9b31f476d0e550f04d5b93457eb35a36c4e003c024",
+  "jetson_address": "192.168.1.182",
+  "mac_address": "192.168.1.163",
+  "jetson_power_mode": "25W mode 1",
+  "wifi_power_save": "off",
+  "helper_pid": 10609,
+  "regression_tests": 78,
+  "evaluation_images_used": 0,
+  "hardware_service_gate_passed": null
+}

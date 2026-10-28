@@ -25,6 +25,9 @@ for i,case in enumerate(plan['cases']):
   assert r['remote_peak_requests']<=r['configuration']['max_live']
   assert r['pending_peak_requests']<=r['configuration']['max_live']
   assert r['activation_peak_bytes']<=r['configuration']['activation_limit_bytes']
+  if r['configuration'].get('early_admission_reserve_slots', 0):
+   assert r['activation_reserved_remaining_bytes']==0
+   assert r['activation_committed_peak_bytes']<=r['configuration']['activation_limit_bytes']
  ids=[v['image_id'] for v in r['records']]
  assert len(ids)==len(set(ids))==r['summary']['submitted']==len(trial['arrivals_seconds'])
  assert set(ids)<=allowed
