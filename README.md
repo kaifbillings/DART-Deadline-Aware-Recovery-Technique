@@ -113,9 +113,11 @@ execution timing and tests measured prefix-work reserves. See its report for
 
 The [admission fallback engineering checkpoint](docs/ADMISSION_FALLBACK.md) adds
 shared bounded local fallback and pending-pressure protection for recovering
-policies. Hardware validation remains next; held-out evaluation stays paused.
+policies. Corrected hardware validation is tracked in v5; held-out evaluation stays paused.
 
 The [v5 engineering checkpoint](docs/ADMISSION_V5_STATUS.md) fixes a real
 activation-reference retention issue and passes unit and real CUDA lifetime
-checks. Fresh calibration and balanced timer comparison are prepared; execution
-is waiting for the Mac. V4 partial confirmation is retained as diagnostic evidence.
+checks. The corrected 24-trial screen and 60-trial confirmation are audited.
+DART failed the no-loss gate; held-out evaluation remains paused. See the
+[v5 results](docs/ADMISSION_V5_RESULTS.md) and [next target](docs/ADMISSION_NEXT_STEPS.md).
+V4 partial confirmation is retained as diagnostic evidence.

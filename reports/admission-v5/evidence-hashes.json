@@ -1,4 +1,12 @@
 {
+  "confirmation.tar.gz": {
+    "bytes": 7549348,
+    "sha256": "2918a103a9631961675b2cbed3de0be19bd139d115268a21c68e60fe287dda36"
+  },
+  "helper.log": {
+    "bytes": 723,
+    "sha256": "4030466e7fabb8a32caa65cb040be5169409719df79868834c10868bae3e62fa"
+  },
   "screen.tar.gz": {
     "bytes": 2548128,
     "sha256": "2859683c6643703d262b90e2363ecb10592bf874f18dbfc822419ff3500ed93e"

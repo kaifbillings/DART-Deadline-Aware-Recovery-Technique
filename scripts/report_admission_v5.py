@@ -30,7 +30,7 @@ if a.stage=='confirmation':
 (root/a.stage/'aggregate.json').write_text(json.dumps(aggregate,indent=2)+'\n',encoding='utf-8')
 (root/a.stage/'comparisons-local-and-fixed.json').write_text(json.dumps(pairs,indent=2)+'\n',encoding='utf-8')
 evidence=Path('results/admission-v5-evidence');hashes={}
-for path in evidence.glob('*.tar.gz'):
+for path in sorted([*evidence.glob('*.tar.gz'), *evidence.glob('helper.log')]):
  hashes[path.name]=dict(bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 (root/'evidence-hashes.json').write_text(json.dumps(hashes,indent=2)+'\n',encoding='utf-8')
 telemetry={}
@@ -64,5 +64,26 @@ lines+=['','## Evidence and limits','',
  'Audits check hashes, paired inputs/arrival traces, tuning membership, source execution errors, retained-activation cleanup, and pending/remote/activation bounds. Detailed rows include prediction comparisons, all late/losing work, full fallback counts, continuation counts and pressure triggers. Object-lifetime tests complement bookkeeping checks. Raw archives have recorded hashes; telemetry consists of five-second read-only samples and cannot exclude every transient event.','',
  'Source execution is host-return duration, not energy or pure GPU busy time. Results apply to this FP32 PyTorch/MPS prototype and operating point, not an optimized TensorRT local deployment. Reply holds are not physical disconnection, packet loss, a GPU pause, or a complete DDIL model. Independent-session robustness and actual disconnection/reconnection validation remain separate work before the final held-out freeze.','',
  'See [prospective method](ADMISSION_V5.md), [audited evidence](../reports/admission-v5/), [plans](../configs/studies/admission-v5/), and [v4 invalidation](../reports/admission-v4/confirmation-invalidation.json).']
+if a.stage=='confirmation':
+ # The interpretation below belongs to this frozen v5 result, never a replacement run.
+ observed={(r['scenario'],r['policy']):r for r in aggregate}
+ assert service is False
+ assert observed['healthy','deadline']['rejected']==6
+ assert observed['response_stall','deadline']['rejected']==39
+ assert all(observed[s,'deadline']['expired']==0 and observed[s,'local']['timely']==1 for s in ('healthy','response_stall'))
+ decision=['## Decision','',
+  'The corrected implementation passed the evidence/resource audit, but DART failed the prespecified no-planned-service-loss criterion. Do not promote this configuration to final held-out evaluation. Preserve every confirmation outcome; this is a valid negative result, not an invalidated run.','',
+  'DART rejected 6/3,750 healthy requests and 39/3,750 stalled-response requests, with no expirations. Local-only and immediate recovery completed every request on time. DART matched paired local service in only three of ten condition/seed cases. Its correct-before-deadline rate was 79.627% healthy and 78.987% during stalls, versus 79.733% for local-only in both conditions.','',
+  'Healthy source execution was 25.784 ms/submission for DART versus 30.625 ms local-only (15.8% lower), but service was lower. During stalls, DART used 30.963 ms versus 30.799 ms local-only; this provides no demonstrated saving over local-only. Against the tuned fixed timer, DART improved stalled-response timely completion by 0.480 percentage points and used 1.096 ms less source execution per submission. Its healthy execution difference versus fixed was small and the paired interval crossed zero. These narrower baseline advantages do not satisfy the chosen primary criterion.','',
+  'The one-seed, 10-second screen did not establish robustness: the longer, fresh-seed confirmation exposed losses. Confirmation changed both seed and trial duration, so duration alone is not an established cause.','',
+  '![Confirmation comparison](figures/admission-v5/confirmation.png)','']
+ lines[4:4]=decision
+ diagnostic=json.loads((root/a.stage/'failure-diagnostics.json').read_text(encoding='utf-8'))
+ checks=diagnostic['checks']
+ lines+=['','## Failure diagnosis and next target','',
+  'All six healthy DART rejections were pending-limit rejections. During stalls, 15 were pending-limit, 20 were capacity-deadline-budget, and four were activation-limit rejections. A failed budget check is the configured forecast refusing work, not evidence that the counterfactual request necessarily would have missed its deadline.','',
+  f'The confirmation recorded {checks["prediction_disagreements"]} prediction disagreements on comparable completed requests and {checks["health_unavailable_events"]} helper-unavailable events. Observed peaks were {checks["max_pending"]} pending requests, {checks["max_remote"]} remote attempts, and {checks["max_activation_bytes"]:,} retained activation bytes, within the unchanged limits. Cleanup passed. Five-second telemetry reached 51.718 C at its hottest observed sensor; this does not rule out unsampled events.','',
+  'Next, investigate admission before saturation: reserve local completion capacity before issuing another split request; account for pending requests, real remote leases, retained activations and queued local work; route new work locally while recovery pressure drains; use hysteresis before resuming offload. Apply the same wrapper to fixed, adaptive and DART policies and keep the resource limits unchanged. This is a proposed correction, not a validated solution.','',
+  'First add targeted transition/lifetime tests and diagnostic traces, then recalibrate any changed implementation. Use a new prospective tuning/confirmation version and fresh seeds; retain v5 as evidence. Include long healthy runs, stall onset/recovery, and then actual disconnect/reconnect tests. Keep final held-out evaluation locked until the new candidate passes the unchanged service criterion. See [next engineering target](ADMISSION_NEXT_STEPS.md).']
 Path('docs/ADMISSION_V5_RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print(json.dumps({'service_gate_passed':service,'aggregate':aggregate},indent=2))

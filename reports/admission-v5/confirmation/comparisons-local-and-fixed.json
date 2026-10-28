@@ -1,0 +1,82 @@
+{
+  "healthy/deadline-minus-local": {
+    "J": {
+      "paired_runs": 5,
+      "mean_difference": -0.0010666666666666823,
+      "lower_95": -0.002666666666666684,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 5,
+      "mean_difference": -0.0016000000000000014,
+      "lower_95": -0.004266666666666685,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 5,
+      "mean_difference": -4.84046834052133,
+      "lower_95": -5.9066881308370895,
+      "upper_95": -3.831375030447576
+    }
+  },
+  "healthy/deadline-minus-fixed": {
+    "J": {
+      "paired_runs": 5,
+      "mean_difference": -0.0010666666666666823,
+      "lower_95": -0.002666666666666684,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 5,
+      "mean_difference": -0.0016000000000000014,
+      "lower_95": -0.004266666666666685,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 5,
+      "mean_difference": -0.2709246906742919,
+      "lower_95": -1.4496749717218336,
+      "upper_95": 1.328038772765043
+    }
+  },
+  "response_stall/deadline-minus-local": {
+    "J": {
+      "paired_runs": 5,
+      "mean_difference": -0.007466666666666666,
+      "lower_95": -0.008533333333333304,
+      "upper_95": -0.006666666666666665
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 5,
+      "mean_difference": -0.01040000000000001,
+      "lower_95": -0.01226666666666667,
+      "upper_95": -0.00826666666666669
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 5,
+      "mean_difference": 0.16484269571277038,
+      "lower_95": -0.2889567975633952,
+      "upper_95": 0.5969470940860134
+    }
+  },
+  "response_stall/deadline-minus-fixed": {
+    "J": {
+      "paired_runs": 5,
+      "mean_difference": 0.004533333333333345,
+      "lower_95": 0.001333333333333364,
+      "upper_95": 0.006933333333333347
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 5,
+      "mean_difference": 0.004799999999999982,
+      "lower_95": 0.002400000000000002,
+      "upper_95": 0.007206666666666554
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 5,
+      "mean_difference": -1.096369348576991,
+      "lower_95": -2.1845901954725093,
+      "upper_95": -0.15329655338427983
+    }
+  }
+}

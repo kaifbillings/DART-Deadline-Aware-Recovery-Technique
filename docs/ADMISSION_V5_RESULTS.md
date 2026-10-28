@@ -1,6 +1,18 @@
 # Corrected admission and recovery: v5 results
 
-Stage: **screen**. Audited v5 trials: 24; requests: 6,000. All images came from the tuning partition. The 35,000-image held-out evaluation remains untouched.
+Stage: **confirmation**. Audited v5 trials: 84; requests: 51,000. All images came from the tuning partition. The 35,000-image held-out evaluation remains untouched.
+
+## Decision
+
+The corrected implementation passed the evidence/resource audit, but DART failed the prespecified no-planned-service-loss criterion. Do not promote this configuration to final held-out evaluation. Preserve every confirmation outcome; this is a valid negative result, not an invalidated run.
+
+DART rejected 6/3,750 healthy requests and 39/3,750 stalled-response requests, with no expirations. Local-only and immediate recovery completed every request on time. DART matched paired local service in only three of ten condition/seed cases. Its correct-before-deadline rate was 79.627% healthy and 78.987% during stalls, versus 79.733% for local-only in both conditions.
+
+Healthy source execution was 25.784 ms/submission for DART versus 30.625 ms local-only (15.8% lower), but service was lower. During stalls, DART used 30.963 ms versus 30.799 ms local-only; this provides no demonstrated saving over local-only. Against the tuned fixed timer, DART improved stalled-response timely completion by 0.480 percentage points and used 1.096 ms less source execution per submission. Its healthy execution difference versus fixed was small and the paired interval crossed zero. These narrower baseline advantages do not satisfy the chosen primary criterion.
+
+The one-seed, 10-second screen did not establish robustness: the longer, fresh-seed confirmation exposed losses. Confirmation changed both seed and trial duration, so duration alone is not an established cause.
+
+![Confirmation comparison](figures/admission-v5/confirmation.png)
 
 ## Engineering result
 
@@ -22,30 +34,33 @@ Any confirmation uses fixed selected settings, six policies, two conditions, fiv
 
 | Condition | Variant | Runs | J (%) | Timely (%) | Source ms/request | Rejected | Expired |
 |---|---|---:|---:|---:|---:|---:|---:|
-| healthy | adaptive-pressure-3-timeout-120 | 1 | 78.000 | 100.000 | 27.402 | 0 | 0 |
-| healthy | adaptive-pressure-3-timeout-240 | 1 | 78.000 | 99.600 | 26.614 | 1 | 0 |
-| healthy | adaptive-pressure-3-timeout-60 | 1 | 78.000 | 100.000 | 26.922 | 0 | 0 |
-| healthy | deadline-pressure-3-reserve-0 | 1 | 78.000 | 100.000 | 27.851 | 0 | 0 |
-| healthy | deadline-pressure-3-reserve-1 | 1 | 78.000 | 100.000 | 27.997 | 0 | 0 |
-| healthy | deadline-pressure-3-reserve-2 | 1 | 78.000 | 100.000 | 25.964 | 0 | 0 |
-| healthy | fixed-pressure-3-timeout-120 | 1 | 78.000 | 100.000 | 33.908 | 0 | 0 |
-| healthy | fixed-pressure-3-timeout-240 | 1 | 78.000 | 100.000 | 25.591 | 0 | 0 |
-| healthy | fixed-pressure-3-timeout-60 | 1 | 78.000 | 100.000 | 34.598 | 0 | 0 |
-| healthy | immediate-pressure-3 | 1 | 78.000 | 100.000 | 33.113 | 0 | 0 |
-| healthy | local | 1 | 78.000 | 100.000 | 30.328 | 0 | 0 |
-| healthy | no_recovery | 1 | 78.000 | 100.000 | 20.692 | 0 | 0 |
-| response_stall | adaptive-pressure-3-timeout-120 | 1 | 76.400 | 98.000 | 28.163 | 0 | 5 |
-| response_stall | adaptive-pressure-3-timeout-240 | 1 | 73.200 | 93.600 | 29.483 | 1 | 15 |
-| response_stall | adaptive-pressure-3-timeout-60 | 1 | 74.800 | 96.000 | 29.489 | 0 | 10 |
-| response_stall | deadline-pressure-3-reserve-0 | 1 | 78.000 | 99.600 | 32.131 | 1 | 0 |
-| response_stall | deadline-pressure-3-reserve-1 | 1 | 78.000 | 100.000 | 32.914 | 0 | 0 |
-| response_stall | deadline-pressure-3-reserve-2 | 1 | 78.000 | 100.000 | 27.625 | 0 | 0 |
-| response_stall | fixed-pressure-3-timeout-120 | 1 | 78.000 | 100.000 | 31.493 | 0 | 0 |
-| response_stall | fixed-pressure-3-timeout-240 | 1 | 78.000 | 100.000 | 29.608 | 0 | 0 |
-| response_stall | fixed-pressure-3-timeout-60 | 1 | 78.000 | 100.000 | 33.627 | 0 | 0 |
-| response_stall | immediate-pressure-3 | 1 | 78.000 | 100.000 | 32.443 | 0 | 0 |
-| response_stall | local | 1 | 78.000 | 100.000 | 30.405 | 0 | 0 |
-| response_stall | no_recovery | 1 | 46.800 | 59.600 | 19.770 | 50 | 51 |
+| healthy | adaptive-pressure-3-timeout-120 | 5 | 79.520 | 99.680 | 27.015 | 12 | 0 |
+| healthy | deadline-pressure-3-reserve-2 | 5 | 79.627 | 99.840 | 25.784 | 6 | 0 |
+| healthy | fixed-pressure-3-timeout-240 | 5 | 79.733 | 100.000 | 26.055 | 0 | 0 |
+| healthy | immediate-pressure-3 | 5 | 79.733 | 100.000 | 33.094 | 0 | 0 |
+| healthy | local | 5 | 79.733 | 100.000 | 30.625 | 0 | 0 |
+| healthy | no_recovery | 5 | 79.707 | 99.947 | 21.038 | 2 | 0 |
+| response_stall | adaptive-pressure-3-timeout-120 | 5 | 69.600 | 87.520 | 33.020 | 109 | 359 |
+| response_stall | deadline-pressure-3-reserve-2 | 5 | 78.987 | 98.960 | 30.963 | 39 | 0 |
+| response_stall | fixed-pressure-3-timeout-240 | 5 | 78.533 | 98.480 | 32.060 | 53 | 4 |
+| response_stall | immediate-pressure-3 | 5 | 79.733 | 100.000 | 33.015 | 0 | 0 |
+| response_stall | local | 5 | 79.733 | 100.000 | 30.799 | 0 | 0 |
+| response_stall | no_recovery | 5 | 46.907 | 59.467 | 20.326 | 763 | 757 |
+
+## Service criterion
+
+DART matched or exceeded paired local J and timely completion in every confirmation condition/seed: **False**. This is the prespecified observed no-loss gate, not proof of statistical equivalence or a hard deadline guarantee.
+
+## Paired source execution differences
+
+Negative differences favor DART. Intervals are descriptive 95% bootstraps of five paired runs per condition, not resampled individual requests. Same-session runs and overlapping tuning-image subsets limit generalization.
+
+| Condition / reference | DART minus reference (ms/request) | 95% interval |
+|---|---:|---:|
+| healthy/deadline-minus-local | -4.840 | [-5.907, -3.831] |
+| healthy/deadline-minus-fixed | -0.271 | [-1.450, 1.328] |
+| response_stall/deadline-minus-local | 0.165 | [-0.289, 0.597] |
+| response_stall/deadline-minus-fixed | -1.096 | [-2.185, -0.153] |
 
 ## Evidence and limits
 
@@ -54,3 +69,13 @@ Audits check hashes, paired inputs/arrival traces, tuning membership, source exe
 Source execution is host-return duration, not energy or pure GPU busy time. Results apply to this FP32 PyTorch/MPS prototype and operating point, not an optimized TensorRT local deployment. Reply holds are not physical disconnection, packet loss, a GPU pause, or a complete DDIL model. Independent-session robustness and actual disconnection/reconnection validation remain separate work before the final held-out freeze.
 
 See [prospective method](ADMISSION_V5.md), [audited evidence](../reports/admission-v5/), [plans](../configs/studies/admission-v5/), and [v4 invalidation](../reports/admission-v4/confirmation-invalidation.json).
+
+## Failure diagnosis and next target
+
+All six healthy DART rejections were pending-limit rejections. During stalls, 15 were pending-limit, 20 were capacity-deadline-budget, and four were activation-limit rejections. A failed budget check is the configured forecast refusing work, not evidence that the counterfactual request necessarily would have missed its deadline.
+
+The confirmation recorded 0 prediction disagreements on comparable completed requests and 0 helper-unavailable events. Observed peaks were 8 pending requests, 8 remote attempts, and 16,056,320 retained activation bytes, within the unchanged limits. Cleanup passed. Five-second telemetry reached 51.718 C at its hottest observed sensor; this does not rule out unsampled events.
+
+Next, investigate admission before saturation: reserve local completion capacity before issuing another split request; account for pending requests, real remote leases, retained activations and queued local work; route new work locally while recovery pressure drains; use hysteresis before resuming offload. Apply the same wrapper to fixed, adaptive and DART policies and keep the resource limits unchanged. This is a proposed correction, not a validated solution.
+
+First add targeted transition/lifetime tests and diagnostic traces, then recalibrate any changed implementation. Use a new prospective tuning/confirmation version and fresh seeds; retain v5 as evidence. Include long healthy runs, stall onset/recovery, and then actual disconnect/reconnect tests. Keep final held-out evaluation locked until the new candidate passes the unchanged service criterion. See [next engineering target](ADMISSION_NEXT_STEPS.md).

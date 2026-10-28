@@ -1,0 +1,1266 @@
+{
+  "checks": {
+    "prediction_disagreements": 0,
+    "health_unavailable_events": 0,
+    "max_pending": 8,
+    "max_remote": 8,
+    "max_activation_bytes": 16056320
+  },
+  "groups": {
+    "healthy/fixed": {
+      "rejections": {},
+      "cases": [
+        {
+          "name": "layer2-healthy-fixed-pressure-3-timeout-240-6600",
+          "seed": 6600,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        },
+        {
+          "name": "layer2-healthy-fixed-pressure-3-timeout-240-6601",
+          "seed": 6601,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        },
+        {
+          "name": "layer2-healthy-fixed-pressure-3-timeout-240-6602",
+          "seed": 6602,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        },
+        {
+          "name": "layer2-healthy-fixed-pressure-3-timeout-240-6603",
+          "seed": 6603,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        },
+        {
+          "name": "layer2-healthy-fixed-pressure-3-timeout-240-6604",
+          "seed": 6604,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        }
+      ]
+    },
+    "healthy/deadline": {
+      "rejections": {
+        "pending_limit": 6
+      },
+      "cases": [
+        {
+          "name": "layer2-healthy-deadline-pressure-3-reserve-2-6600",
+          "seed": 6600,
+          "rejected": 5,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "678",
+              "arrival_offset_seconds": 27.137385725633067,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "694",
+              "arrival_offset_seconds": 27.777385725632485,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "711",
+              "arrival_offset_seconds": 28.457385725632776,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "720",
+              "arrival_offset_seconds": 28.817385725633358,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "748",
+              "arrival_offset_seconds": 29.937385725635977,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-healthy-deadline-pressure-3-reserve-2-6601",
+          "seed": 6601,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        },
+        {
+          "name": "layer2-healthy-deadline-pressure-3-reserve-2-6602",
+          "seed": 6602,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        },
+        {
+          "name": "layer2-healthy-deadline-pressure-3-reserve-2-6603",
+          "seed": 6603,
+          "rejected": 1,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "473",
+              "arrival_offset_seconds": 18.958611861486133,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-healthy-deadline-pressure-3-reserve-2-6604",
+          "seed": 6604,
+          "rejected": 0,
+          "expired": 0,
+          "details": []
+        }
+      ]
+    },
+    "response_stall/deadline": {
+      "rejections": {
+        "pending_limit": 15,
+        "capacity_deadline_budget": 20,
+        "activation_limit": 4
+      },
+      "cases": [
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-reserve-2-6600",
+          "seed": 6600,
+          "rejected": 8,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "229",
+              "arrival_offset_seconds": 9.17738572563394,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "244",
+              "arrival_offset_seconds": 9.777385725632485,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": {
+                "now": 24326.332963271,
+                "deadline": 24326.746462094634,
+                "queue": 0.3665119406303711,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "300",
+              "arrival_offset_seconds": 12.017385725634085,
+              "reason": "activation_limit",
+              "pending_at_arrival": 3,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24328.536704798,
+                "deadline": 24328.986462094635,
+                "queue": 0.155677386816933,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": true
+              }
+            },
+            {
+              "request_id": "313",
+              "arrival_offset_seconds": 12.537385725634522,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "346",
+              "arrival_offset_seconds": 13.85738572563423,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24330.450839792,
+                "deadline": 24330.826462094636,
+                "queue": 0.3403913410714813,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "401",
+              "arrival_offset_seconds": 16.05738572563496,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "417",
+              "arrival_offset_seconds": 16.697385725634376,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24333.329878634,
+                "deadline": 24333.666462094636,
+                "queue": 0.2908672411430598,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "420",
+              "arrival_offset_seconds": 16.817385725633358,
+              "reason": "activation_limit",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24333.400647964,
+                "deadline": 24333.786462094635,
+                "queue": 0.3129768916314788,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-reserve-2-6601",
+          "seed": 6601,
+          "rejected": 7,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "280",
+              "arrival_offset_seconds": 11.21041517820413,
+              "reason": "activation_limit",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24829.921449696,
+                "deadline": 24830.343717963206,
+                "queue": 0.3141965428135518,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": true
+              }
+            },
+            {
+              "request_id": "333",
+              "arrival_offset_seconds": 13.330415178203111,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "347",
+              "arrival_offset_seconds": 13.890415178204421,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24832.611226278,
+                "deadline": 24833.023717963206,
+                "queue": 0.36533516663061166,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "366",
+              "arrival_offset_seconds": 14.65041517820282,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "383",
+              "arrival_offset_seconds": 15.330415178203111,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24834.099468537,
+                "deadline": 24834.463717963205,
+                "queue": 0.31670188669831983,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "404",
+              "arrival_offset_seconds": 16.170415178203257,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 24834.900991452,
+                "deadline": 24835.303717963205,
+                "queue": 0.3653286706301878,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "438",
+              "arrival_offset_seconds": 17.53041517820384,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-reserve-2-6602",
+          "seed": 6602,
+          "rejected": 9,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "227",
+              "arrival_offset_seconds": 9.097547373414272,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 25636.359148749,
+                "deadline": 25636.769426794413,
+                "queue": 0.3653429736312683,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "260",
+              "arrival_offset_seconds": 10.417547373413981,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 25637.675344077,
+                "deadline": 25638.089426794413,
+                "queue": 0.3665119406303711,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "277",
+              "arrival_offset_seconds": 11.097547373414272,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": {
+                "now": 25638.366090968,
+                "deadline": 25638.769426794413,
+                "queue": 0.36504418663193067,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "294",
+              "arrival_offset_seconds": 11.777547373414563,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": {
+                "now": 25639.041288866,
+                "deadline": 25639.449426794414,
+                "queue": 0.3652529886292905,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "361",
+              "arrival_offset_seconds": 14.457547373414855,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "362",
+              "arrival_offset_seconds": 14.49754737341209,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "376",
+              "arrival_offset_seconds": 15.0575473734134,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 25642.325666786,
+                "deadline": 25642.729426794413,
+                "queue": 0.36657277181289827,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "377",
+              "arrival_offset_seconds": 15.097547373414272,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "413",
+              "arrival_offset_seconds": 16.537547373412963,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 25643.849006085,
+                "deadline": 25644.209426794412,
+                "queue": 0.31551611969862275,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-reserve-2-6603",
+          "seed": 6603,
+          "rejected": 10,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "209",
+              "arrival_offset_seconds": 8.398611861484824,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26294.854591062,
+                "deadline": 26295.269715255487,
+                "queue": 0.3665119406303711,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "228",
+              "arrival_offset_seconds": 9.158611861486861,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "243",
+              "arrival_offset_seconds": 9.758611861485406,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": {
+                "now": 26296.22119343,
+                "deadline": 26296.629715255487,
+                "queue": 0.3652661116301169,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "262",
+              "arrival_offset_seconds": 10.518611861487443,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26296.977776474,
+                "deadline": 26297.38971525549,
+                "queue": 0.36532382263052565,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "280",
+              "arrival_offset_seconds": 11.23861186148497,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "298",
+              "arrival_offset_seconds": 11.958611861486133,
+              "reason": "activation_limit",
+              "pending_at_arrival": 5,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26298.394326739,
+                "deadline": 26298.829715255488,
+                "queue": 0.2606865448130338,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": true
+              }
+            },
+            {
+              "request_id": "343",
+              "arrival_offset_seconds": 13.758611861485406,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26300.212263279,
+                "deadline": 26300.629715255487,
+                "queue": 0.3653180626295944,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "395",
+              "arrival_offset_seconds": 15.838611861487152,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26302.344693659,
+                "deadline": 26302.70971525549,
+                "queue": 0.31296702462896064,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "396",
+              "arrival_offset_seconds": 15.878611861484387,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "442",
+              "arrival_offset_seconds": 17.718611861484533,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26304.187318879,
+                "deadline": 26304.589715255486,
+                "queue": 0.3665119406303711,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-reserve-2-6604",
+          "seed": 6604,
+          "rejected": 5,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "295",
+              "arrival_offset_seconds": 11.8178290213109,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 6,
+              "remote_live_at_arrival": 6,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": {
+                "now": 26759.291779744,
+                "deadline": 26759.70160297031,
+                "queue": 0.3653264896291512,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "330",
+              "arrival_offset_seconds": 13.217829021308717,
+              "reason": "capacity_deadline_budget",
+              "pending_at_arrival": 7,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": {
+                "now": 26760.686528606,
+                "deadline": 26761.10160297031,
+                "queue": 0.36657277181289827,
+                "compute": 0.05237622899934649,
+                "overhead": 0.0003700426391515066,
+                "guard": 0.0014679026792291632,
+                "feasible": false
+              }
+            },
+            {
+              "request_id": "331",
+              "arrival_offset_seconds": 13.25782902130959,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "349",
+              "arrival_offset_seconds": 13.977829021310754,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "389",
+              "arrival_offset_seconds": 15.577829021309299,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            }
+          ]
+        }
+      ]
+    },
+    "response_stall/fixed": {
+      "rejections": {
+        "pending_limit": 53
+      },
+      "cases": [
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-timeout-240-6600",
+          "seed": 6600,
+          "rejected": 13,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "138",
+              "arrival_offset_seconds": 5.537385725634522,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "152",
+              "arrival_offset_seconds": 6.0973857256358315,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "161",
+              "arrival_offset_seconds": 6.457385725632776,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "267",
+              "arrival_offset_seconds": 10.697385725634376,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "285",
+              "arrival_offset_seconds": 11.41738572563554,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "321",
+              "arrival_offset_seconds": 12.85738572563423,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "340",
+              "arrival_offset_seconds": 13.61738572563263,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "377",
+              "arrival_offset_seconds": 15.097385725635831,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "396",
+              "arrival_offset_seconds": 15.85738572563423,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "414",
+              "arrival_offset_seconds": 16.577385725635395,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "432",
+              "arrival_offset_seconds": 17.29738572563292,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "450",
+              "arrival_offset_seconds": 18.017385725634085,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "658",
+              "arrival_offset_seconds": 26.337385725633794,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 5,
+              "activation_bytes_at_arrival": 8028160,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-timeout-240-6601",
+          "seed": 6601,
+          "rejected": 9,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "322",
+              "arrival_offset_seconds": 12.890415178204421,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "340",
+              "arrival_offset_seconds": 13.610415178205585,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "376",
+              "arrival_offset_seconds": 15.050415178204275,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 16056320,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "393",
+              "arrival_offset_seconds": 15.730415178204566,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "411",
+              "arrival_offset_seconds": 16.45041517820573,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "430",
+              "arrival_offset_seconds": 17.21041517820413,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "431",
+              "arrival_offset_seconds": 17.250415178205003,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "448",
+              "arrival_offset_seconds": 17.930415178205294,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "450",
+              "arrival_offset_seconds": 18.010415178203402,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 16056320,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-timeout-240-6602",
+          "seed": 6602,
+          "rejected": 12,
+          "expired": 4,
+          "details": [
+            {
+              "request_id": "213",
+              "arrival_offset_seconds": 8.537547373412963,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "248",
+              "arrival_offset_seconds": 9.937547373414418,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "320",
+              "arrival_offset_seconds": 12.817547373411799,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "355",
+              "arrival_offset_seconds": 14.217547373413254,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "373",
+              "arrival_offset_seconds": 14.937547373414418,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "391",
+              "arrival_offset_seconds": 15.657547373411944,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "425",
+              "arrival_offset_seconds": 17.017547373412526,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "427",
+              "arrival_offset_seconds": 17.097547373414272,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "440",
+              "arrival_offset_seconds": 17.61754737341471,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "441",
+              "arrival_offset_seconds": 17.657547373411944,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "442",
+              "arrival_offset_seconds": 17.697547373412817,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 7,
+              "activation_bytes_at_arrival": 11239424,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "446",
+              "arrival_offset_seconds": 17.85754737341267,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-timeout-240-6603",
+          "seed": 6603,
+          "rejected": 13,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "230",
+              "arrival_offset_seconds": 9.23861186148497,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "247",
+              "arrival_offset_seconds": 9.91861186148526,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "302",
+              "arrival_offset_seconds": 12.118611861485988,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "319",
+              "arrival_offset_seconds": 12.798611861486279,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "356",
+              "arrival_offset_seconds": 14.278611861485842,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 16056320,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "373",
+              "arrival_offset_seconds": 14.958611861486133,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "390",
+              "arrival_offset_seconds": 15.638611861486424,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 12845056,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "392",
+              "arrival_offset_seconds": 15.718611861484533,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "410",
+              "arrival_offset_seconds": 16.438611861485697,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "411",
+              "arrival_offset_seconds": 16.47861186148657,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "428",
+              "arrival_offset_seconds": 17.15861186148686,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "446",
+              "arrival_offset_seconds": 17.878611861484387,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "637",
+              "arrival_offset_seconds": 25.518611861487443,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 5,
+              "activation_bytes_at_arrival": 9633792,
+              "capacity_budget_seconds": null
+            }
+          ]
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-timeout-240-6604",
+          "seed": 6604,
+          "rejected": 6,
+          "expired": 0,
+          "details": [
+            {
+              "request_id": "246",
+              "arrival_offset_seconds": 9.857829021308135,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "353",
+              "arrival_offset_seconds": 14.137829021310608,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "371",
+              "arrival_offset_seconds": 14.857829021308135,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "389",
+              "arrival_offset_seconds": 15.577829021309299,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "425",
+              "arrival_offset_seconds": 17.01782902130799,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            },
+            {
+              "request_id": "443",
+              "arrival_offset_seconds": 17.737829021309153,
+              "reason": "pending_limit",
+              "pending_at_arrival": 8,
+              "remote_live_at_arrival": 8,
+              "activation_bytes_at_arrival": 14450688,
+              "capacity_budget_seconds": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "interpretation": "Observed rejection reasons; causal fixes and counterfactual acceptance are not established by these logs."
+}
