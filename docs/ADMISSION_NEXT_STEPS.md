@@ -1,6 +1,6 @@
 # Next engineering target: admission before saturation
 
-Update: the [earlier admission prototype](EARLY_ADMISSION_IMPLEMENTATION.md) is implemented and locally tested. Its [v6 hardware validation](ADMISSION_V6_RESULTS.md) completed after fresh calibration and failed the no-loss gate. The sequence below records the original approach. The next correction must replace the aggregate earliest-deadline forecast with an executable schedule that checks each request's deadline and aligns local-mode transitions with draining admitted recovery work. Preserve all resource limits and service criteria; do not reinterpret rejected requests as successful protection.
+Update: the [earlier admission prototype](EARLY_ADMISSION_IMPLEMENTATION.md) reached [v6 hardware validation](ADMISSION_V6_RESULTS.md), which failed the no-loss gate. The [per-request correction](PER_REQUEST_SCHEDULING.md) now implements individual deadline forecasts, matching dispatch order, and local-mode recovery draining. It is at a code-and-local-test checkpoint; its hardware validation has not started. The sequence below records the original approach. Preserve all resource limits and service criteria; do not reinterpret rejected requests as successful protection.
 
 ## Decision from v5
 
@@ -33,6 +33,6 @@ If split inference cannot meet the objective at this operating point, keep local
 
 ## Session handoff
 
-V5 measurement finished at approximately 12:44 p.m. Eastern on October 28, 2026, inside the user's four-hour window ending 1:16 p.m. The Mac helper and its experiment keep-awake child were stopped afterward. The next admission strategy subsequently reached a code-and-local-test checkpoint; hardware validation is still pending. Confirm device availability before another long hardware campaign outside that window.
+V5 measurement finished at approximately 12:44 p.m. Eastern on October 28, 2026, inside the user's four-hour window ending 1:16 p.m. The Mac helper and its experiment keep-awake child were stopped afterward. The next admission strategy subsequently completed the failed v6 screen. The per-request correction is now at a code-and-local-test checkpoint; its hardware validation is pending. Confirm device availability before another long hardware campaign outside that window.
 
 Reproduction and evidence: [v5 results](ADMISSION_V5_RESULTS.md), [diagnostic records](../reports/admission-v5/confirmation/failure-diagnostics.json), and [original prospective method](ADMISSION_V5.md).

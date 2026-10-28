@@ -1,4 +1,4 @@
-"""Open-loop source prototype with a serialized FIFO execution queue.
+"""Open-loop source prototype with one serialized local execution worker.
 
 Use for functional stress tests until hardware/data/fault calibration is frozen.
 Deadlines include scheduled-arrival lag. Each request opens its own helper socket.
@@ -16,6 +16,7 @@ from .connectivity import HelperHealth
 from .faults import DisconnectProxy
 
 from .admission import EarlyAdmission, capacity_fallback_enabled, can_finish_local
+from .scheduling import Operation, forecast
 from .analysis import score
 from .work_metrics import summarize as work_summary
 from .lifecycle import Registry, ActivationStore
@@ -37,6 +38,9 @@ class Job:
     started: float | None = None
     submitted: float | None = None
     dispatched: float | None = None
+    request_id: str | None = None
+    stage: str | None = None
+    deadline: float | None = None
 
 
 class LocalQueue:
@@ -45,9 +49,11 @@ class LocalQueue:
         self.waiting = []
         self.active = None
         self.executor = ThreadPoolExecutor(max_workers=1)
+        self.select_next = None
 
-    def submit(self, fn, cost, finalize=None):
-        job = Job(asyncio.get_running_loop().create_future(), fn, cost, finalize, submitted=time.perf_counter())
+    def submit(self, fn, cost, finalize=None, *, request_id=None, stage=None, deadline=None):
+        job = Job(asyncio.get_running_loop().create_future(), fn, cost, finalize,
+                  submitted=time.perf_counter(), request_id=request_id, stage=stage, deadline=deadline)
         self.waiting.append(job)
         self.queue.put_nowait(job)
         return job
@@ -72,6 +78,10 @@ class LocalQueue:
             if job is None:
                 self.queue.task_done()
                 return
+            if self.select_next is not None:
+                # Queue entries are one notification per submitted job. A scheduler
+                # may choose a different waiting job; task_done still balances one.
+                job = await self.select_next()
             self.waiting.remove(job)
             try:
                 if job.cancelled:
@@ -118,6 +128,9 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
                 or getattr(args, "capacity_fallback", "reject") != "local"))):
         raise ValueError("Pressure reserve must be an integer below max-live and requires local capacity fallback")
     early_slots = getattr(args, "early_admission_reserve_slots", 0)
+    scheduling = getattr(args, 'admission_scheduling', 'aggregate')
+    if scheduling not in ('aggregate', 'per_request') or (scheduling == 'per_request' and not early_slots):
+        raise ValueError('Per-request scheduling requires early admission')
     if type(early_slots) is not int or early_slots < 0:
         raise ValueError('Invalid early admission thresholds')
     if early_slots:
@@ -152,6 +165,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
     early = (EarlyAdmission(args.max_live, args.early_admission_reserve_slots,
                            getattr(args, 'admission_resume_pending', 1))
              if capacity_fallback and getattr(args, 'early_admission_reserve_slots', 0) else None)
+    scheduled = early is not None and getattr(args, 'admission_scheduling', 'aggregate') == 'per_request'
     local = LocalQueue()
     worker = asyncio.create_task(local.worker())
     net_pool = ThreadPoolExecutor(max_workers=args.max_live)
@@ -161,6 +175,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         estimator = AdaptiveTimeout(mean=args.fixed_ms / 1000, deviation=0)
         adaptive_observations = 0
         states = []
+        live_states = {}
         pending = 0
         pending_peak = 0
         start = time.perf_counter()
@@ -171,6 +186,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
         remote_tasks = []
         remote_live = 0
         remote_peak = 0
+        dispatch_history = []
 
         async def remote_call(key, tensor, metadata):
             nonlocal remote_live, adaptive_observations
@@ -192,6 +208,103 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 overhead=getattr(args, "overhead_ms", 0) / 1000,
                 guard=getattr(args, "guard_ms", 2) / 1000)
             return dict(budget, feasible=can_finish_local(**budget))
+
+        def schedule_snapshot(extra=(), first=None):
+            now = time.perf_counter()
+            operations = []
+            for state in live_states.values():
+                if state['terminal']:
+                    continue
+                for path in ('prefix', 'local'):
+                    job = state[path]
+                    if job and not job.future.done() and not job.cancelled and job is not local.active:
+                        operations.append(Operation(state['key'], job.stage, job.cost, state['record']['deadline']))
+                # Reserve a continuation even while its prefix is queued/running.
+                # The EDF order puts that prefix before its same-deadline suffix.
+                if state['local'] is None and (state['prefix'] is not None or state['owner']):
+                    operations.append(Operation(state['key'], 'suffix', costs['suffix'], state['record']['deadline']))
+            active = None
+            overrun = False
+            if local.active is not None:
+                job = local.active
+                elapsed = 0 if job.started is None else max(0, now-job.started)
+                overrun = elapsed > job.cost
+                state = states[int(job.request_id)]
+                deadline = None if state['terminal'] else job.deadline
+                active = Operation(job.request_id, job.stage, max(0, job.cost-elapsed), deadline)
+            result = forecast(now, operations + list(extra), active=active, first=first,
+                              overhead=getattr(args, 'overhead_ms', 0)/1000,
+                              guard=getattr(args, 'guard_ms', 2)/1000)
+            result['active_budget_overrun'] = overrun
+            return result
+
+        def policy_when(state):
+            return trigger_at(args.policy, offload=state['offload'], deadline=state['record']['deadline'],
+                queue=local.estimate(), suffix=costs['suffix'], margin=args.margin_ms/1000,
+                arrival_reserve=getattr(args, 'arrival_reserve_prefixes', 0)*costs['prefix'],
+                fixed=args.fixed_ms/1000, adaptive=estimator.timeout,
+                overhead=getattr(args, 'overhead_ms', 0)/1000,
+                guard=getattr(args, 'guard_ms', 2)/1000, transport_failed=state['failed'])
+
+        def materialize_recovery(state, reason):
+            if (not state['owner'] or state['local'] is not None or state['terminal']
+                    or registry.requests[state['key']].status != 'pending'
+                    or (state['remote'] is not None and state['remote'].done() and 'remote' not in state['consumed'])):
+                return False
+            key, record = state['key'], state['record']
+            now, when = time.perf_counter(), policy_when(state)
+            planned = when if reason == 'policy_timer' else now
+            record.update(recovery_trigger_reason=reason, policy_trigger=when,
+                          pending_at_recovery=pending, planned_trigger=planned,
+                          actual_trigger=now, trigger_lateness_ms=max(0, now-planned)*1000)
+            record['queue_samples'].append(dict(time=now, estimate=local.estimate(),
+                arrival_reserve_seconds=getattr(args, 'arrival_reserve_prefixes', 0)*costs['prefix']))
+            state['local_kind'] = 'suffix_recovery'
+            tensor = store.acquire(key)
+            state['local'] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
+                costs['suffix'], lambda key=key: store.release(key),
+                request_id=key, stage='suffix', deadline=record['deadline'])
+            return True
+
+        async def select_scheduled_job():
+            while True:
+                cancelled = next((job for job in local.waiting if job.cancelled), None)
+                if cancelled is not None:
+                    return cancelled
+                plan = schedule_snapshot()
+                if not plan['steps']:
+                    raise RuntimeError('Waiting job missing from completion schedule')
+                first = plan['steps'][0]
+                key = (first['request_id'], first['stage'])
+                job = next((j for j in local.waiting if (j.request_id, j.stage) == key), None)
+                reason = 'earliest_deadline'
+                if job is None:
+                    state = states[int(first['request_id'])]
+                    # A prefix result may be awaiting consumption by the main loop.
+                    if state['owner'] and state['local'] is None:
+                        if early.local_mode or time.perf_counter() >= policy_when(state):
+                            if materialize_recovery(state, 'scheduled_drain' if early.local_mode else 'policy_timer'):
+                                continue
+                        candidates = sorted((j for j in local.waiting if not j.cancelled),
+                            key=lambda j: (j.deadline, j.request_id, j.stage))
+                        if candidates:
+                            candidate = candidates[0]
+                            proposed = schedule_snapshot(first=(candidate.request_id, candidate.stage))
+                            if proposed['feasible']:
+                                job, plan, reason = candidate, proposed, 'fits_before_reserved_recovery'
+                            elif materialize_recovery(state, 'deadline_reservation'):
+                                continue
+                    if job is None:
+                        await asyncio.sleep(.001)
+                        continue
+                step = next(s for s in plan['steps'] if (s['request_id'], s['stage']) == (job.request_id, job.stage))
+                dispatch_history.append(dict(step, decision_time=plan['now'],
+                    forecast_feasible=plan['feasible'], reason=reason,
+                    active_budget_overrun=plan['active_budget_overrun']))
+                return job
+
+        if scheduled:
+            local.select_next = select_scheduled_job
 
         async def generate():
             nonlocal pending, pending_peak
@@ -216,6 +329,12 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                                   guard=getattr(args, 'guard_ms', 2) / 1000)
                     split_ok = can_finish_local(**budget, compute=costs['prefix'] + costs['suffix'])
                     full_ok = can_finish_local(**budget, compute=costs['full'])
+                    split_schedule = full_schedule = None
+                    if scheduled:
+                        split_schedule = schedule_snapshot((Operation(key, 'prefix', costs['prefix'], deadline),
+                                                            Operation(key, 'suffix', costs['suffix'], deadline)))
+                        full_schedule = schedule_snapshot((Operation(key, 'full', costs['full'], deadline),))
+                        split_ok, full_ok = split_schedule['feasible'], full_schedule['feasible']
                     remote_committed = remote_live + len(store.reservations)
                     fits = store.used + store.reserved + costs['activation_bytes'] <= store.limit
                     admission = early.decide(pending=pending, remote_committed=remote_committed,
@@ -229,13 +348,17 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         recovery_debt_request_ids=[s['key'] for s in debt_states],
                         budget_seconds=budget, split_feasible=split_ok, full_feasible=full_ok,
                         split_compute_seconds=costs['prefix'] + costs['suffix'], full_compute_seconds=costs['full'])
+                    if scheduled:
+                        # Keep the old aggregate calculation as diagnostic data only.
+                        admission.update(scheduling='per_request', aggregate_budget_diagnostic_only=True,
+                                         split_schedule=split_schedule, full_schedule=full_schedule)
                     full_capacity = admission['route'] == 'local'
                     if admission['route'] == 'reject':
                         rejection = 'admission_completion_budget'
                     elif admission['route'] == 'split':
                         if not store.reserve(key, costs['activation_bytes']):
                             raise RuntimeError('Atomic admission reservation failed')
-                capacity_budget = local_budget(deadline, costs["full"]) if rejection is None and full_capacity else None
+                capacity_budget = local_budget(deadline, costs["full"]) if rejection is None and full_capacity and not scheduled else None
                 if capacity_budget is not None and not capacity_budget["feasible"]:
                     rejection = "capacity_deadline_budget"
                 admitted = rejection is None
@@ -260,6 +383,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     record["rejection_reason"] = rejection
                     continue
                 pending += 1
+                live_states[key] = state
                 pending_peak = max(pending_peak, pending)
                 x = inputs[i % len(inputs)]
                 if args.policy == "local" or full_capacity:
@@ -267,10 +391,12 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                                            'full_capacity' if full_capacity else 'full_primary')
                     if full_capacity:
                         record["offload_skipped"] = 'early_admission' if early else "remote_capacity_at_arrival"
-                    state["local"] = local.submit(lambda x=x: model.full(x).cpu(), costs["full"])
+                    state["local"] = local.submit(lambda x=x: model.full(x).cpu(), costs["full"],
+                        request_id=key, stage='full', deadline=deadline)
                 else:
                     # Host activation retained: its reload is included in measured suffix cost.
-                    state["prefix"] = local.submit(lambda x=x: model.prefix(x, args.split).cpu(), costs["prefix"])
+                    state["prefix"] = local.submit(lambda x=x: model.prefix(x, args.split).cpu(), costs["prefix"],
+                        request_id=key, stage='prefix', deadline=deadline)
 
         generator = asyncio.create_task(generate())
         while not generator.done() or pending or time.perf_counter() < start + args.duration:
@@ -292,11 +418,11 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         record["prefix_start"], record["prefix_end"] = result["started"], result["ended"]
                         remote_full = record["helper_available_at_arrival"] and remote_live >= args.max_live
                         rejection = None
-                        if remote_full and capacity_fallback:
+                        if remote_full and capacity_fallback and not scheduled:
                             record["capacity_budget_seconds"] = local_budget(record["deadline"], costs["suffix"])
                         if remote_full and not capacity_fallback:
                             rejection = "remote_limit"
-                        elif remote_full and not record["capacity_budget_seconds"]["feasible"]:
+                        elif remote_full and not scheduled and not record["capacity_budget_seconds"]["feasible"]:
                             rejection = "capacity_deadline_budget"
                         elif not store.retain(key, activation):
                             rejection = 'activation_reservation_mismatch' if early else "activation_limit"
@@ -316,7 +442,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                                 state["local_kind"] = "suffix_capacity"
                                 tensor = store.acquire(key)
                                 state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
-                                    costs["suffix"], lambda key=key: store.release(key))
+                                    costs["suffix"], lambda key=key: store.release(key),
+                                    request_id=key, stage='suffix', deadline=record['deadline'])
                                 tensor = None
                             elif record["helper_available_at_arrival"] and (not early or health.available):
                                 record["activation_payload_bytes"] = activation.numel() * activation.element_size()
@@ -364,7 +491,10 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         and pending >= args.max_live - reserve_slots
                         and not any(s["local"] and not s["local"].future.done() for s in states)
                         and local_budget(record["deadline"], costs["suffix"])["feasible"])
-                    if now >= when or pressure_due:
+                    drain_due = scheduled and early.local_mode
+                    if drain_due:
+                        materialize_recovery(state, 'scheduled_drain')
+                    elif now >= when or pressure_due:
                         pressure_only = now < when
                         record["recovery_trigger_reason"] = "pending_pressure" if pressure_only else "policy_timer"
                         record["policy_trigger"] = when
@@ -378,16 +508,31 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         state["local_kind"] = "suffix_recovery"
                         tensor = store.acquire(key)
                         state["local"] = local.submit(lambda tensor=tensor: model.suffix(tensor, args.split).cpu(),
-                                                      costs["suffix"], lambda key=key: store.release(key))
+                                                      costs["suffix"], lambda key=key: store.release(key),
+                                                      request_id=key, stage='suffix', deadline=record['deadline'])
                         tensor = None
                 if registry.requests[key].status != "pending":
                     state["terminal"] = True
+                    live_states.pop(key, None)
                     pending -= 1
                     local.cancel_queued(state["prefix"])
                     local.cancel_queued(state["local"])
                     if state["owner"]:
                         store.release(key)
                         state['owner'] = False
+            if scheduled:
+                # Enforce reservations even with no new arrivals/ready jobs. A long
+                # adaptive/fixed timer must not strand an idle worker past the
+                # latest forecast start of the earliest outstanding obligation.
+                plan = schedule_snapshot()
+                slacks = [s['slack'] for s in plan['steps'] if s['slack'] is not None]
+                lead = .001 + plan['overhead'] + plan['guard']
+                if slacks and min(slacks) <= lead:
+                    first = next((s for s in plan['steps'] if not s['active']), None)
+                    if first and first['stage'] == 'suffix':
+                        state = states[int(first['request_id'])]
+                        if materialize_recovery(state, 'deadline_reservation'):
+                            state['record']['reservation_trigger_schedule'] = plan
             await asyncio.sleep(.001)
         await generator
         await local.queue.join()
@@ -430,6 +575,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "activation_reserved_remaining_bytes": store.reserved,
                 "remote_peak_requests": remote_peak, "remote_remaining_requests": remote_live,
                 "pending_peak_requests": pending_peak,
+                "dispatch_schedule": dispatch_history,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
     finally:
         if "generator" in locals() and not generator.done():
@@ -468,6 +614,8 @@ def main():
                    help="Expedite at most one local recovery under pending pressure; requires local capacity fallback")
     p.add_argument('--early-admission-reserve-slots', type=int, default=0,
                    help='Opt-in pre-prefix admission headroom; requires local capacity fallback')
+    p.add_argument('--admission-scheduling', choices=['aggregate', 'per_request'], default='aggregate',
+                   help='Per-request forecast and dispatch ordering; requires early admission')
     p.add_argument('--admission-resume-pending', type=int, default=1,
                    help='Resume offload only when pending and committed remote slots drain to this level')
     p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")

@@ -1,0 +1,25 @@
+{
+  "status": "implemented_local_tests_passed_hardware_validation_pending",
+  "implementation_sha256": "354ae355fa4f90540ec0f7cc7c7ce5034a8cbeeb42b241018a4bc526233fc84c",
+  "tests_passed": 102,
+  "new_tests": 24,
+  "test_command": "python -m unittest discover -s tests -v",
+  "test_log_sha256": "6b3a25cbfb43cbd57f04e5a33b424c2ce3f0fb4a17b048d58da83ba230e1ab4e",
+  "test_log_path": "results/per-request-tests-final.log",
+  "hardware_run_started": false,
+  "devices_synchronized": false,
+  "evaluation_images_used": 0,
+  "enabled_by_default": false,
+  "enable_parameter": "admission_scheduling=per_request",
+  "service_criterion": "No observed reduction in both paired correct-before-deadline rate and timely completion versus local-only in every confirmation condition/seed",
+  "service_criterion_changed": false,
+  "hardware_service_gate_passed": null,
+  "resource_limits": {
+    "pending": 8,
+    "remote_attempts": 8,
+    "retained_and_reserved_activation_bytes": 16777216,
+    "local_workers": 1
+  },
+  "historical_v5_v6_artifacts_modified": false,
+  "initial_test_failure": "One added cancellation test depended on wall-clock ordering. Replaced its simulated race with explicit events; no controller criterion or resource limit changed."
+}

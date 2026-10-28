@@ -128,4 +128,7 @@ shared hysteresis and completion budgets. It is opt-in and locally tested.
 The [v6 hardware validation](docs/ADMISSION_V6_RESULTS.md) completed 24 trials
 after fresh calibration, but failed the no-loss gate because of admission-budget
 rejections. Confirmation and held-out evaluation were not started; the next
-correction must align completion reservations with an executable per-deadline schedule.
+correction is now implemented as an opt-in [per-request scheduler](docs/PER_REQUEST_SCHEDULING.md).
+It checks individual deadlines, dispatches reserved work in that order, and drains
+recovery when entering local mode. All 102 local tests pass; fresh hardware
+validation and the unchanged no-loss gate remain required.
