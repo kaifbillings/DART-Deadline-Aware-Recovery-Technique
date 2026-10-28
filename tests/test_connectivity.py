@@ -82,8 +82,17 @@ class ConnectivityTests(unittest.TestCase):
                 health_interval=.05, health_timeout=.1,
                 arrival_offsets=[0, .45, .75, 1.3], fault_intervals=[[.15, 1.0]])
             try:
-                report = asyncio.run(execute(args, model, {"full": .1, "prefix": .05, "suffix": .05},
-                                            [model.input(seed=0)]))
+                import time
+                from dart import queued
+                original_manifest = queued.manifest
+
+                def slow_bookkeeping(device):
+                    time.sleep(.3)
+                    return original_manifest(device)
+
+                with patch("dart.queued.manifest", side_effect=slow_bookkeeping):
+                    report = asyncio.run(execute(args, model, {"full": .1, "prefix": .05, "suffix": .05},
+                                                [model.input(seed=0)]))
             finally:
                 helper.shutdown()
                 thread.join()

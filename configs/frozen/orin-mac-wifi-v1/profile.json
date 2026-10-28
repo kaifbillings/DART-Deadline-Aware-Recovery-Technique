@@ -1,0 +1,195 @@
+{
+  "kind": "representative_calibration",
+  "cost_contract": "host_return_v1",
+  "identity": {
+    "model": "resnet50",
+    "weights": "ResNet50_Weights.IMAGENET1K_V2",
+    "state_sha256": "68aa0468cf50a9e2b3d28d44e7e0109f4b4af01ca6670d203ef04ad256ad40ee",
+    "precision": "float32"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "hostname": "kaibillings",
+    "machine": "aarch64",
+    "torch": "2.12.1+cu132",
+    "torchvision": "0.27.1+cu132",
+    "device": "cuda",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "mps_available": false,
+    "mps_fallback_env": "unset",
+    "cuda_device": "Orin",
+    "threads": 1,
+    "precision": "float32",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026\n# KERNEL_VARIANT: oot\nTARGET_USERSPACE_LIB_DIR=nvidia\nTARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia\n",
+    "git_revision": "cbdbca36ad253e965ab399db867f589f3fc0f579",
+    "git_dirty": false
+  },
+  "input_manifest_sha256": "dbd18199e6c4e4d253201994980bfc31f051e93181dbc9b2c88b6ef56579c64c",
+  "full": {
+    "count": 1000,
+    "mean_ms": 36.72709681201104,
+    "p50_ms": 34.538943500137975,
+    "p95_ms": 46.0185283005103,
+    "p99_ms": 49.56966470033876,
+    "max_ms": 51.802031000079296
+  },
+  "splits": {
+    "layer1": {
+      "prefix": {
+        "count": 1000,
+        "mean_ms": 9.750343802988937,
+        "p50_ms": 8.995360999961122,
+        "p95_ms": 14.501918599580677,
+        "p99_ms": 15.315072850589786,
+        "max_ms": 28.415163999852666
+      },
+      "host_suffix": {
+        "count": 1000,
+        "mean_ms": 38.51625790200251,
+        "p50_ms": 38.41852200002904,
+        "p95_ms": 44.38308454991784,
+        "p99_ms": 45.85748166055055,
+        "max_ms": 47.78378300034092
+      },
+      "remote_roundtrip": {
+        "count": 1000,
+        "mean_ms": 263.5276158890074,
+        "p50_ms": 186.880675500106,
+        "p95_ms": 322.600875349508,
+        "p99_ms": 1380.927954009745,
+        "max_ms": 14444.484329999796
+      },
+      "helper_execution": {
+        "count": 1000,
+        "mean_ms": 36.938027700000006,
+        "p50_ms": 37.043625,
+        "p95_ms": 40.64547295,
+        "p99_ms": 41.88724866,
+        "max_ms": 50.451333
+      },
+      "split_end_to_end": {
+        "count": 1000,
+        "mean_ms": 275.18530237600953,
+        "p50_ms": 198.60728000003292,
+        "p95_ms": 333.0973589497714,
+        "p99_ms": 1392.0487258799276,
+        "max_ms": 14455.966280000212
+      },
+      "activation_bytes": 3211264
+    },
+    "layer2": {
+      "prefix": {
+        "count": 1000,
+        "mean_ms": 17.572417559986206,
+        "p50_ms": 16.15378949963997,
+        "p95_ms": 25.604992400167248,
+        "p99_ms": 26.684605939753965,
+        "max_ms": 27.446166999652633
+      },
+      "host_suffix": {
+        "count": 1000,
+        "mean_ms": 32.35561161600708,
+        "p50_ms": 32.9338855003698,
+        "p95_ms": 34.279901400259405,
+        "p99_ms": 34.697540890065284,
+        "max_ms": 40.009489999647485
+      },
+      "remote_roundtrip": {
+        "count": 1000,
+        "mean_ms": 163.8788811850263,
+        "p50_ms": 123.33560600018245,
+        "p95_ms": 202.73330765066913,
+        "p99_ms": 988.4809346299604,
+        "max_ms": 11112.519933999465
+      },
+      "helper_execution": {
+        "count": 1000,
+        "mean_ms": 29.692746801000002,
+        "p50_ms": 29.7532295,
+        "p95_ms": 31.82229825,
+        "p99_ms": 34.56544499999999,
+        "max_ms": 44.298375
+      },
+      "split_end_to_end": {
+        "count": 1000,
+        "mean_ms": 183.26451735399493,
+        "p50_ms": 142.72172350047185,
+        "p95_ms": 224.77489525053895,
+        "p99_ms": 1007.0442026103316,
+        "max_ms": 11141.044952999437
+      },
+      "activation_bytes": 1605632
+    },
+    "layer3": {
+      "prefix": {
+        "count": 1000,
+        "mean_ms": 27.391180534999876,
+        "p50_ms": 27.22950449970085,
+        "p95_ms": 28.438629100401158,
+        "p99_ms": 32.63791409069199,
+        "max_ms": 33.92601699943043
+      },
+      "host_suffix": {
+        "count": 1000,
+        "mean_ms": 11.876606203002666,
+        "p50_ms": 10.699019499952556,
+        "p95_ms": 17.003428899579376,
+        "p99_ms": 17.176102920348058,
+        "max_ms": 17.36458599953039
+      },
+      "remote_roundtrip": {
+        "count": 1000,
+        "mean_ms": 98.78390926500926,
+        "p50_ms": 78.74524350017964,
+        "p95_ms": 116.12201674975017,
+        "p99_ms": 539.5867962904863,
+        "max_ms": 4495.615351000197
+      },
+      "helper_execution": {
+        "count": 1000,
+        "mean_ms": 14.555021791,
+        "p50_ms": 14.4736255,
+        "p95_ms": 15.4140003,
+        "p99_ms": 17.323807499999994,
+        "max_ms": 31.262959
+      },
+      "split_end_to_end": {
+        "count": 1000,
+        "mean_ms": 127.72817468500216,
+        "p50_ms": 107.7610789998289,
+        "p95_ms": 144.9929703496307,
+        "p99_ms": 568.750303480128,
+        "max_ms": 4524.258789000669
+      },
+      "activation_bytes": 802816
+    }
+  },
+  "calibration_sha256": "7e16f9063df1eda209c923dcda9b0cd3eda63a9ab1ce57c3d74dfa4546051a82",
+  "elapsed_seconds": 789.5819132699999,
+  "health_probe": {
+    "count": 1000,
+    "mean_ms": 16.3869466039896,
+    "p50_ms": 13.834037000378885,
+    "p95_ms": 16.92218670004877,
+    "p99_ms": 50.40019405965722,
+    "max_ms": 1094.5379450004111
+  },
+  "event_loop_lag": {
+    "count": 622171,
+    "mean_ms": 0.16417615649293163,
+    "p50_ms": 0.10692199975892436,
+    "p95_ms": 0.4775134998453723,
+    "p99_ms": 1.0694023000723973,
+    "max_ms": 9.426867000001948
+  },
+  "local_dispatch": {
+    "count": 7000,
+    "mean_ms": 0.2889602338562846,
+    "p50_ms": 0.2557500001785229,
+    "p95_ms": 0.47029204974933214,
+    "p99_ms": 0.557097900637018,
+    "max_ms": 0.9517010003037285
+  }
+}

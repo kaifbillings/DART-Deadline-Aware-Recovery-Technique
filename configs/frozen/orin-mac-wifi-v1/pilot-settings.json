@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "implementation_sha256": "f280144867320f66b1960fe437fcd4f85a9aab20623dfde8eedd978854470a37",
+  "parameters": {
+    "purpose": "tuning",
+    "model": "resnet50",
+    "weights": "pretrained",
+    "device": "cuda",
+    "split": "layer3",
+    "max_images": 588,
+    "fixed_ms": 116.13,
+    "margin_ms": 0.18,
+    "overhead_ms": 0.56,
+    "guard_ms": 1.07,
+    "max_live": 8,
+    "activation_limit_bytes": 16777216,
+    "transport_timeout": 8.99124,
+    "health_interval": 0.25201,
+    "health_timeout": 2.18908,
+    "trial_timeout": 180
+  },
+  "inputs": {
+    "plan_sha256": "421d225943facb0fcdb413bcbfaecdadcffb46c89a4420bfaac6da3c73c9c90b",
+    "profile_sha256": "b53d945af91b5c4d603536e1d56dcd1dce43d2a82e222b0d6a11bc0c02675f34",
+    "manifest_sha256": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03"
+  },
+  "calibration_sha256": "7e16f9063df1eda209c923dcda9b0cd3eda63a9ab1ce57c3d74dfa4546051a82",
+  "selection_rule": "Lowest healthy split end-to-end p95; fixed timeout remote p95; local suffix p99 excess, dispatch p99, event-loop p99 separately budgeted.",
+  "adaptive_constants": {
+    "alpha": 0.2,
+    "multiplier": 4,
+    "initial_mean": "fixed_ms",
+    "initial_deviation": 0
+  },
+  "network_scope": "Natural direct Wi-Fi; source TCP disconnect proxy. No controlled bandwidth, delay, packet loss or netem.",
+  "baseline_tuning": "Calibration-derived preregistration; no J-based parameter search. Adaptive constants remain pre-existing defaults.",
+  "conditions": "Same devices, software, 25 W Orin mode, Wi-Fi power save off, no competing jobs; recheck after network or power changes.",
+  "healthy_split_beats_local_p95": false
+}

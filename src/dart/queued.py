@@ -119,6 +119,8 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
 
 
 async def _execute(args, model, costs, inputs, labels, image_ids, offsets, health, proxy, host, port):
+    # Git/environment collection must not block the event loop servicing the proxy.
+    environment = await asyncio.to_thread(manifest, model.device)
     local = LocalQueue()
     worker = asyncio.create_task(local.worker())
     net_pool = ThreadPoolExecutor(max_workers=args.max_live)
@@ -275,7 +277,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                 "fault_mode": "tcp_disconnect_proxy" if proxy else "none",
                 "fault_events": proxy.events if proxy else [],
                 "configuration": vars(args), "identity": model.identity,
-                "environment": manifest(model.device), "costs_seconds": costs,
+                "environment": environment, "costs_seconds": costs,
                 "records": records, "summary": score(records),
                 "activation_peak_bytes": store.peak, "activation_remaining_bytes": store.used,
                 "limitation": "Health probes verify process reachability, not GPU capacity; proxy is not netem; missing-response compute unknown; drain awaits actual compute."}
