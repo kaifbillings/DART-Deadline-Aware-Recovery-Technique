@@ -1,0 +1,23 @@
+[
+  {
+    "margin_ms": 0.18,
+    "late_continuations": 6,
+    "prefix_p95_ms": 39.47204520006835,
+    "suffix_p95_ms": 14.676933300165723,
+    "queue_underestimate_p95_ms": 8.273527500227825
+  },
+  {
+    "margin_ms": 15.0,
+    "late_continuations": 6,
+    "prefix_p95_ms": 40.558035950107296,
+    "suffix_p95_ms": 12.639987950024077,
+    "queue_underestimate_p95_ms": 13.040968549603349
+  },
+  {
+    "margin_ms": 5.0,
+    "late_continuations": 9,
+    "prefix_p95_ms": 40.203321199874146,
+    "suffix_p95_ms": 15.843431849793884,
+    "queue_underestimate_p95_ms": 12.295390299391329
+  }
+]

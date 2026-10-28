@@ -31,7 +31,7 @@ for name,plan_name in [('feasibility-v2-screen-r2','feasibility'),('feasibility-
 out=Path('results/feasibility-v2-analysis');out.mkdir(exist_ok=True)
 (out/'audit.json').write_text(json.dumps(audits,indent=2))
 (out/'rows.json').write_text(json.dumps(all_rows,indent=2))
-keys=['study','variant','rate','deadline_ms','scenario','submitted','J','deadline_completion_rate','rejected','source_execution_ms_per_submission','executed_local_continuations','nonwinning_continuation_ms','continuations_with_observed_timely_remote_result','unknown_helper_attempts','health_unavailable_events']
+keys=['study','name','seed','variant','rate','deadline_ms','scenario','submitted','J','deadline_completion_rate','rejected','source_execution_ms_per_submission','executed_local_continuations','nonwinning_continuation_ms','continuations_with_observed_timely_remote_result','unknown_helper_attempts','health_unavailable_events']
 with (out/'summary.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(all_rows)
 print(json.dumps(audits,indent=2))

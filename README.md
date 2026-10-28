@@ -101,3 +101,8 @@ The held-out evaluation is paused while the tuning-only feasibility and response
 stall study tests whether collaboration offers a useful trade-off. See
 [the v2 protocol](docs/FEASIBILITY_V2.md) and [execution status](docs/FEASIBILITY_V2_STATUS.md).
 Existing v1 freezes remain historical artifacts bound to their original source.
+
+The completed [58-trial tuning study](docs/FEASIBILITY_V2_RESULTS.md) found a
+source-work trade-off with lower completion, and fixed timeout outperformed
+current DART settings in the stall screen. Final evaluation remains paused
+pending loaded timing and queue validation.

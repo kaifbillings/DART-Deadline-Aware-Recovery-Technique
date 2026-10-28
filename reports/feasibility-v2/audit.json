@@ -1,0 +1,32 @@
+[
+  {
+    "study": "feasibility",
+    "complete_trials": 24,
+    "submitted": 6000,
+    "invalid_or_missing": [],
+    "paired_inputs_match": true,
+    "distinct_images_per_trial": true,
+    "activation_cleanup_passed": true,
+    "evaluation_images_used": 0
+  },
+  {
+    "study": "timeout-stalls",
+    "complete_trials": 24,
+    "submitted": 1440,
+    "invalid_or_missing": [],
+    "paired_inputs_match": true,
+    "distinct_images_per_trial": true,
+    "activation_cleanup_passed": true,
+    "evaluation_images_used": 0
+  },
+  {
+    "study": "confirmation",
+    "complete_trials": 10,
+    "submitted": 7500,
+    "invalid_or_missing": [],
+    "paired_inputs_match": true,
+    "distinct_images_per_trial": true,
+    "activation_cleanup_passed": true,
+    "evaluation_images_used": 0
+  }
+]

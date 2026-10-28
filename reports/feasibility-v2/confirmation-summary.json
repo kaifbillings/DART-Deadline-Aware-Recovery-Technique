@@ -1,0 +1,51 @@
+{
+  "scope": "Five paired 30-second tuning runs, not held-out evaluation. Differences are split minus local. Bootstrap intervals are descriptive with only five runs. Same-session temporal dependence is not ruled out.",
+  "paired_intervals": {
+    "J": {
+      "paired_runs": 5,
+      "mean_difference": -0.009599999999999987,
+      "lower_95": -0.02373333333333334,
+      "upper_95": -0.0002666666666666595
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 5,
+      "mean_difference": -0.01253333333333333,
+      "lower_95": -0.03200000000000001,
+      "upper_95": -0.0002666666666666595
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 5,
+      "mean_difference": -9.722949390393477,
+      "lower_95": -9.945921366653542,
+      "upper_95": -9.511643371728619
+    },
+    "source_work_reduction_percent": {
+      "paired_runs": 5,
+      "mean_difference": 31.57987114406189,
+      "lower_95": 30.863699546987267,
+      "upper_95": 32.26434560655237
+    }
+  },
+  "aggregates": {
+    "local": {
+      "submitted": 3750,
+      "completed": 3750,
+      "rejected": 0,
+      "expired": 0,
+      "J": 0.8024,
+      "timely_fraction": 1.0,
+      "source_execution_ms_per_submission": 30.788663217326757,
+      "source_execution_ms_per_admitted_request": 30.788663217326757
+    },
+    "split": {
+      "submitted": 3750,
+      "completed": 3703,
+      "rejected": 28,
+      "expired": 19,
+      "J": 0.7928,
+      "timely_fraction": 0.9874666666666667,
+      "source_execution_ms_per_submission": 21.06571382693328,
+      "source_execution_ms_per_admitted_request": 21.224187762224556
+    }
+  }
+}
