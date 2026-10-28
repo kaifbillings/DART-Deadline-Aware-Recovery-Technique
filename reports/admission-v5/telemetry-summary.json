@@ -1,0 +1,6 @@
+{
+  "admission-v5-screen-telemetry": {
+    "samples": 120,
+    "max_observed_sensor_celsius": 49.593
+  }
+}

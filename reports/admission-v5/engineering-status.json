@@ -1,5 +1,5 @@
 {
-  "status": "engineering_and_calibration_complete_waiting_for_mac",
+  "status": "corrected_screen_audited_confirmation_prepared",
   "implementation_sha256": "cf1333b8e7bb6e21821cc8525ad379bf227889b0977241df7b36390c5807fc9a",
   "profile_sha256": "a5f919e96b1fde568ac7110683107aa36edd255a680cd3207ce0a4bd462718e2",
   "screen_plan_sha256": "f5f95314fd04c39cba60cf44783659f543e2021fbac532707872720a66b7ac9e",
@@ -8,6 +8,6 @@
   "regression_tests": 63,
   "regression_log_sha256": "de9182413e870bd61824eb6ba010fc26622a544475c316fdcdd64321aede8dc5",
   "evaluation_images_used": 0,
-  "performance_trials_started": 0,
-  "blocker": "Mac unreachable by SSH and inference RPC at last known 192.168.1.163; user asked to wake it and report current address."
+  "performance_trials_started": 24,
+  "blocker": null
 }

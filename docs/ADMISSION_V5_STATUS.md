@@ -1,5 +1,7 @@
 # Admission v5 engineering checkpoint
 
+Update: Mac connectivity was restored. All 24 corrected screen trials completed and were audited. DART prefix reserve 2 and fixed timeout 240 ms passed the service-first screen; adaptive 120 ms is retained as the best available nonqualifying baseline. The frozen 60-trial confirmation uses fresh seeds and common pressure reserve three. The earlier waiting-for-Mac notes below describe the prior interruption.
+
 Implemented shared full-local/cached-suffix capacity fallback and early pending-pressure response, with unchanged request and retained-activation limits. Fixed completed-job closures, consumed result tensors and loop references retaining activation objects after their leases ended.
 
 Validation: a clean full run passed all 63 tests. Real ResNet-50 CUDA checks on the Jetson confirmed prediction agreement and collection of layer-2 and layer-3 host activation objects while completed jobs remained referenced. Peak retained bytes in those single-activation checks were 1,605,632 and 802,816, respectively; both drained to zero. These are lifetime/correctness checks, not throughput or service-loss evidence.
