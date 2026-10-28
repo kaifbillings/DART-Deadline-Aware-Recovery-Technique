@@ -1,0 +1,939 @@
+{
+  "purpose": "tuning",
+  "cases": [
+    {
+      "name": "layer3-healthy-adaptive-120",
+      "block": "layer3-healthy",
+      "variant": "adaptive-120",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer3-healthy-no_recovery",
+      "block": "layer3-healthy",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "layer3-healthy-deadline-reserve-0",
+      "block": "layer3-healthy",
+      "variant": "deadline-reserve-0",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 0
+      }
+    },
+    {
+      "name": "layer3-healthy-fixed-240",
+      "block": "layer3-healthy",
+      "variant": "fixed-240",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer3-healthy-deadline-reserve-1",
+      "block": "layer3-healthy",
+      "variant": "deadline-reserve-1",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 1
+      }
+    },
+    {
+      "name": "layer3-healthy-fixed-120",
+      "block": "layer3-healthy",
+      "variant": "fixed-120",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer3-healthy-deadline-reserve-2",
+      "block": "layer3-healthy",
+      "variant": "deadline-reserve-2",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 2
+      }
+    },
+    {
+      "name": "layer3-healthy-local",
+      "block": "layer3-healthy",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "layer3-healthy-immediate",
+      "block": "layer3-healthy",
+      "variant": "immediate",
+      "policy": "immediate",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "layer3-healthy-fixed-60",
+      "block": "layer3-healthy",
+      "variant": "fixed-60",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer3-healthy-adaptive-240",
+      "block": "layer3-healthy",
+      "variant": "adaptive-240",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer3-healthy-adaptive-60",
+      "block": "layer3-healthy",
+      "variant": "adaptive-60",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer3-response_stall-local",
+      "block": "layer3-response_stall",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "layer3-response_stall-immediate",
+      "block": "layer3-response_stall",
+      "variant": "immediate",
+      "policy": "immediate",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "layer3-response_stall-deadline-reserve-2",
+      "block": "layer3-response_stall",
+      "variant": "deadline-reserve-2",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 2
+      }
+    },
+    {
+      "name": "layer3-response_stall-fixed-240",
+      "block": "layer3-response_stall",
+      "variant": "fixed-240",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer3-response_stall-fixed-60",
+      "block": "layer3-response_stall",
+      "variant": "fixed-60",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer3-response_stall-adaptive-120",
+      "block": "layer3-response_stall",
+      "variant": "adaptive-120",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer3-response_stall-no_recovery",
+      "block": "layer3-response_stall",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "layer3-response_stall-deadline-reserve-0",
+      "block": "layer3-response_stall",
+      "variant": "deadline-reserve-0",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 0
+      }
+    },
+    {
+      "name": "layer3-response_stall-adaptive-60",
+      "block": "layer3-response_stall",
+      "variant": "adaptive-60",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer3-response_stall-fixed-120",
+      "block": "layer3-response_stall",
+      "variant": "fixed-120",
+      "policy": "fixed",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer3-response_stall-deadline-reserve-1",
+      "block": "layer3-response_stall",
+      "variant": "deadline-reserve-1",
+      "policy": "deadline",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 1
+      }
+    },
+    {
+      "name": "layer3-response_stall-adaptive-240",
+      "block": "layer3-response_stall",
+      "variant": "adaptive-240",
+      "policy": "adaptive",
+      "split": "layer3",
+      "seed": 6100,
+      "rate": 10,
+      "deadline_ms": 250,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer2-healthy-adaptive-60",
+      "block": "layer2-healthy",
+      "variant": "adaptive-60",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer2-healthy-local",
+      "block": "layer2-healthy",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "layer2-healthy-adaptive-120",
+      "block": "layer2-healthy",
+      "variant": "adaptive-120",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer2-healthy-fixed-60",
+      "block": "layer2-healthy",
+      "variant": "fixed-60",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer2-healthy-immediate",
+      "block": "layer2-healthy",
+      "variant": "immediate",
+      "policy": "immediate",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "layer2-healthy-no_recovery",
+      "block": "layer2-healthy",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {}
+    },
+    {
+      "name": "layer2-healthy-deadline-reserve-2",
+      "block": "layer2-healthy",
+      "variant": "deadline-reserve-2",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 2
+      }
+    },
+    {
+      "name": "layer2-healthy-fixed-240",
+      "block": "layer2-healthy",
+      "variant": "fixed-240",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer2-healthy-deadline-reserve-1",
+      "block": "layer2-healthy",
+      "variant": "deadline-reserve-1",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 1
+      }
+    },
+    {
+      "name": "layer2-healthy-fixed-120",
+      "block": "layer2-healthy",
+      "variant": "fixed-120",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer2-healthy-adaptive-240",
+      "block": "layer2-healthy",
+      "variant": "adaptive-240",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer2-healthy-deadline-reserve-0",
+      "block": "layer2-healthy",
+      "variant": "deadline-reserve-0",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 0,
+      "stall_intervals_seconds": [],
+      "scenario": "healthy",
+      "parameters": {
+        "arrival_reserve_prefixes": 0
+      }
+    },
+    {
+      "name": "layer2-response_stall-local",
+      "block": "layer2-response_stall",
+      "variant": "local",
+      "policy": "local",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "layer2-response_stall-adaptive-60",
+      "block": "layer2-response_stall",
+      "variant": "adaptive-60",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer2-response_stall-deadline-reserve-2",
+      "block": "layer2-response_stall",
+      "variant": "deadline-reserve-2",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 2
+      }
+    },
+    {
+      "name": "layer2-response_stall-no_recovery",
+      "block": "layer2-response_stall",
+      "variant": "no_recovery",
+      "policy": "no_recovery",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "layer2-response_stall-adaptive-120",
+      "block": "layer2-response_stall",
+      "variant": "adaptive-120",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer2-response_stall-fixed-120",
+      "block": "layer2-response_stall",
+      "variant": "fixed-120",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 120
+      }
+    },
+    {
+      "name": "layer2-response_stall-immediate",
+      "block": "layer2-response_stall",
+      "variant": "immediate",
+      "policy": "immediate",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {}
+    },
+    {
+      "name": "layer2-response_stall-deadline-reserve-1",
+      "block": "layer2-response_stall",
+      "variant": "deadline-reserve-1",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 1
+      }
+    },
+    {
+      "name": "layer2-response_stall-fixed-240",
+      "block": "layer2-response_stall",
+      "variant": "fixed-240",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer2-response_stall-fixed-60",
+      "block": "layer2-response_stall",
+      "variant": "fixed-60",
+      "policy": "fixed",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 60
+      }
+    },
+    {
+      "name": "layer2-response_stall-adaptive-240",
+      "block": "layer2-response_stall",
+      "variant": "adaptive-240",
+      "policy": "adaptive",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "fixed_ms": 240
+      }
+    },
+    {
+      "name": "layer2-response_stall-deadline-reserve-0",
+      "block": "layer2-response_stall",
+      "variant": "deadline-reserve-0",
+      "policy": "deadline",
+      "split": "layer2",
+      "seed": 6100,
+      "rate": 25,
+      "deadline_ms": 500,
+      "duration": 10,
+      "response_hold_ms": 500,
+      "stall_intervals_seconds": [
+        [
+          2,
+          6
+        ]
+      ],
+      "scenario": "response_stall",
+      "parameters": {
+        "arrival_reserve_prefixes": 0
+      }
+    }
+  ],
+  "profile_sha256": "0dd4a8eaa35d8520a86bc05f1192988b4e9c0f302d40c75876b71287898af757",
+  "manifest_sha256": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03",
+  "implementation_sha256": "9fa762d5248a19a3d6fa617be45b8e2d063d1394573ee7782bdb59ee3f0f31df",
+  "base_parameters": {
+    "purpose": "tuning",
+    "model": "resnet50",
+    "weights": "pretrained",
+    "device": "cuda",
+    "split": "layer3",
+    "max_images": 800,
+    "fixed_ms": 116.13,
+    "margin_ms": 0,
+    "overhead_ms": 0.36476232023233024,
+    "guard_ms": 0.460996519723272,
+    "max_live": 8,
+    "activation_limit_bytes": 16777216,
+    "transport_timeout": 8.99124,
+    "health_interval": 0.25201,
+    "health_timeout": 2.18908,
+    "trial_timeout": 180
+  },
+  "selection": "Balanced healthy/stall mean J primary, mean source execution ms per submission secondary; three candidates per policy per region; all results retained"
+}
