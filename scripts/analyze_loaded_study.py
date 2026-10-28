@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from dart.analysis import paired_interval
 
-p=argparse.ArgumentParser();p.add_argument('--evidence',required=True);p.add_argument('--study',required=True);p.add_argument('--plan',required=True);p.add_argument('--output',required=True);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--evidence',required=True);p.add_argument('--study',required=True);p.add_argument('--plan',required=True);p.add_argument('--output',required=True);p.add_argument('--service-first',action='store_true');args=p.parse_args()
 base=Path(args.evidence);root=base/'results'/args.study
 plan_path=base/args.plan
 hash_file=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -20,6 +20,11 @@ for i,case in enumerate(plan['cases']):
  inp=f.with_name(f.stem+'-input.json');assert hash_file(inp)==r['trial_sha256'];trial=json.loads(inp.read_text())
  assert r['profile_sha256']==plan['profile_sha256'] and r['input_manifest_sha256']==plan['manifest_sha256']
  assert r['configuration']['purpose']=='tuning' and r['activation_remaining_bytes']==0
+ if args.service_first:
+  assert r['remote_remaining_requests']==0
+  assert r['remote_peak_requests']<=r['configuration']['max_live']
+  assert r['pending_peak_requests']<=r['configuration']['max_live']
+  assert r['activation_peak_bytes']<=r['configuration']['activation_limit_bytes']
  ids=[v['image_id'] for v in r['records']]
  assert len(ids)==len(set(ids))==r['summary']['submitted']==len(trial['arrivals_seconds'])
  assert set(ids)<=allowed
@@ -64,7 +69,15 @@ for split in sorted({r['split'] for r in rows}):
   for variant in sorted({r['variant'] for r in rows if r['split']==split and r['policy']==policy}):
    group=[r for r in rows if r['split']==split and r['variant']==variant]
    candidates.append({'variant':variant,'mean_J':float(np.mean([r['J'] for r in group])),'mean_source_ms':float(np.mean([r['source_execution_ms_per_submission'] for r in group])),'parameters':group[0]['parameters']})
-  selection[split][policy]=min(candidates,key=lambda c:(-c['mean_J'],c['mean_source_ms'],c['variant']))
+  if args.service_first:
+   local_ref={(r['scenario'],r['seed']):r for r in rows if r['split']==split and r['policy']=='local'}
+   for candidate in candidates:
+    group=[r for r in rows if r['split']==split and r['variant']==candidate['variant']]
+    candidate['service_gate_passed']=all(r['J']>=local_ref[r['scenario'],r['seed']]['J'] and r['deadline_completion_rate']>=local_ref[r['scenario'],r['seed']]['deadline_completion_rate'] for r in group)
+   eligible=[c for c in candidates if c['service_gate_passed']]
+   selection[split][policy]={'candidates':candidates,'eligible_selection':min(eligible,key=lambda c:(c['mean_source_ms'],c['variant'])) if eligible else None, 'interpretation':'Observed paired gate only; not statistical equivalence'}
+  else:
+   selection[split][policy]=min(candidates,key=lambda c:(-c['mean_J'],c['mean_source_ms'],c['variant']))
  for scenario in ('healthy','response_stall'):
   group=[r for r in rows if r['split']==split and r['scenario']==scenario]
   ref={r['seed']:r for r in group if r['policy']=='fixed'}
