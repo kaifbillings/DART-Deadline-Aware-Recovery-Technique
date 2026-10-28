@@ -29,7 +29,8 @@ Rank candidates by balanced healthy/stall mean J first and mean source execution
 work second, separately for each operating region. Preserve every outcome.
 Confirm selected fixed/adaptive/DART candidates plus local and no recovery with
 fresh seeds 6200-6204, 30 seconds per case, with healthy and hold conditions.
-Use paired run-level comparisons and report rejected/expired requests. Candidate
+Confirmation holds apply to arrivals in [6,18) seconds, preserving the screen's
+40% affected window. Use paired run-level comparisons and report rejected/expired requests. Candidate
 selection and all confirmation remain tuning-only. If the screen exposes a
 correctness or measurement defect, stop and version a repair; do not silently
 retune mid-study or promote an unfavorable result to held-out evaluation.
