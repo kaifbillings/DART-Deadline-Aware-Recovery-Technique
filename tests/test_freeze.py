@@ -52,7 +52,7 @@ class FreezeTests(unittest.TestCase):
    settings=root/'settings.json'; h=hashlib.sha256(f.read_bytes()).hexdigest()
    settings.write_text(json.dumps({'schema':1,'implementation_sha256':implementation_hash(),'parameters':dict.fromkeys(KEYS,1),'inputs':{k+'_sha256':h for k in ('plan','profile','manifest')}}))
    args=SimpleNamespace(settings=str(settings),plan=str(f),profile=str(f),manifest=str(f))
-   for override in ('--fixed-ms=12', '--capacity-fallback=local', '--arrival-reserve-prefixes=2', '--early-admission-reserve-slots=3', '--admission-resume-pending=1', '--admission-scheduling=per_request'):
+   for override in ('--fixed-ms=12', '--capacity-fallback=local', '--arrival-reserve-prefixes=2', '--early-admission-reserve-slots=3', '--admission-resume-pending=1', '--admission-scheduling=per_request', '--recovery-dispatch=reserved'):
     with self.assertRaises(ValueError): apply_settings(args,[override])
    apply_settings(args,[])
    f.write_text('changed')

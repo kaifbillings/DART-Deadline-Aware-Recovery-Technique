@@ -146,6 +146,7 @@ def main():
     parser.add_argument("--early-admission-reserve-slots", type=int, default=0)
     parser.add_argument("--admission-resume-pending", type=int, default=1)
     parser.add_argument("--admission-scheduling", choices=["aggregate", "per_request"], default="aggregate")
+    parser.add_argument("--recovery-dispatch", choices=["eager", "reserved"], default="eager")
     parser.add_argument("--max-live", type=int, default=8)
     parser.add_argument("--activation-limit-bytes", type=int, default=16 * 1024 * 1024)
     parser.add_argument("--transport-timeout", type=float, default=2)
@@ -201,7 +202,7 @@ def main():
         command = [sys.executable, "-m", "dart.queued", "--trial", str(trial_path),
                    "--profile", str(Path(args.profile).resolve()), "--output", str(report_path)]
         for key in ("purpose", "model", "weights", "device", "host", "port", "split", "max_images", "fixed_ms",
-                    "margin_ms", "overhead_ms", "guard_ms", "capacity_fallback", "arrival_reserve_prefixes", "pressure_reserve_slots", "early_admission_reserve_slots", "admission_resume_pending", "admission_scheduling", "max_live", "activation_limit_bytes",
+                    "margin_ms", "overhead_ms", "guard_ms", "capacity_fallback", "arrival_reserve_prefixes", "pressure_reserve_slots", "early_admission_reserve_slots", "admission_resume_pending", "admission_scheduling", "recovery_dispatch", "max_live", "activation_limit_bytes",
                     "transport_timeout", "health_interval", "health_timeout", "manifest", "dataset_root"):
             value = getattr(args, key)
             if value is not None:

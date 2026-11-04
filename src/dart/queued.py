@@ -131,6 +131,9 @@ async def execute(args, model, costs, inputs, labels=None, image_ids=None):
     scheduling = getattr(args, 'admission_scheduling', 'aggregate')
     if scheduling not in ('aggregate', 'per_request') or (scheduling == 'per_request' and not early_slots):
         raise ValueError('Per-request scheduling requires early admission')
+    recovery_dispatch = getattr(args, 'recovery_dispatch', 'eager')
+    if recovery_dispatch not in ('eager', 'reserved') or (recovery_dispatch == 'reserved' and scheduling != 'per_request'):
+        raise ValueError('Reserved recovery dispatch requires per-request scheduling')
     if type(early_slots) is not int or early_slots < 0:
         raise ValueError('Invalid early admission thresholds')
     if early_slots:
@@ -166,6 +169,7 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                            getattr(args, 'admission_resume_pending', 1))
              if capacity_fallback and getattr(args, 'early_admission_reserve_slots', 0) else None)
     scheduled = early is not None and getattr(args, 'admission_scheduling', 'aggregate') == 'per_request'
+    reserved_recovery = scheduled and getattr(args, 'recovery_dispatch', 'eager') == 'reserved'
     local = LocalQueue()
     worker = asyncio.create_task(local.worker())
     net_pool = ThreadPoolExecutor(max_workers=args.max_live)
@@ -282,8 +286,8 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                     state = states[int(first['request_id'])]
                     # A prefix result may be awaiting consumption by the main loop.
                     if state['owner'] and state['local'] is None:
-                        if early.local_mode or time.perf_counter() >= policy_when(state):
-                            if materialize_recovery(state, 'scheduled_drain' if early.local_mode else 'policy_timer'):
+                        if (early.local_mode and not reserved_recovery) or time.perf_counter() >= policy_when(state):
+                            if materialize_recovery(state, 'scheduled_drain' if early.local_mode and not reserved_recovery else 'policy_timer'):
                                 continue
                         candidates = sorted((j for j in local.waiting if not j.cancelled),
                             key=lambda j: (j.deadline, j.request_id, j.stage))
@@ -487,11 +491,11 @@ async def _execute(args, model, costs, inputs, labels, image_ids, offsets, healt
                         guard=getattr(args, "guard_ms", 2) / 1000,
                         transport_failed=state["failed"])
                     reserve_slots = getattr(args, "pressure_reserve_slots", 0)
-                    pressure_due = (capacity_fallback and reserve_slots > 0
+                    pressure_due = (not reserved_recovery and capacity_fallback and reserve_slots > 0
                         and pending >= args.max_live - reserve_slots
                         and not any(s["local"] and not s["local"].future.done() for s in states)
                         and local_budget(record["deadline"], costs["suffix"])["feasible"])
-                    drain_due = scheduled and early.local_mode
+                    drain_due = scheduled and early.local_mode and not reserved_recovery
                     if drain_due:
                         materialize_recovery(state, 'scheduled_drain')
                     elif now >= when or pressure_due:
@@ -616,6 +620,8 @@ def main():
                    help='Opt-in pre-prefix admission headroom; requires local capacity fallback')
     p.add_argument('--admission-scheduling', choices=['aggregate', 'per_request'], default='aggregate',
                    help='Per-request forecast and dispatch ordering; requires early admission')
+    p.add_argument('--recovery-dispatch', choices=['eager', 'reserved'], default='eager',
+                   help='Reserved mode suppresses pressure/mode-only recovery; preserves timers and deadline reservations')
     p.add_argument('--admission-resume-pending', type=int, default=1,
                    help='Resume offload only when pending and committed remote slots drain to this level')
     p.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")

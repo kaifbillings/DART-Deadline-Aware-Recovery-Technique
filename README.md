@@ -143,3 +143,8 @@ The [v7 paired screen](docs/ADMISSION_V7_RESULTS.md) has now completed 24
 in every pair, but used 6.61% more source execution. Common pressure/drain
 safeguards dominated recovery; no DART policy-timer trigger occurred. Held-out
 evaluation remains paused while the execution-cost mechanism is investigated.
+
+The [reserved recovery correction](docs/RESERVED_RECOVERY_IMPLEMENTATION.md)
+now allows older remote work to finish during local mode when per-request
+deadlines still fit. It preserves timers and deadline enforcement, passes 112
+local tests, and remains opt-in pending fresh hardware validation.

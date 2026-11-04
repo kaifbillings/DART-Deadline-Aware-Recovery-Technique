@@ -1,0 +1,24 @@
+{
+  "status": "implemented_local_tests_passed_hardware_pending",
+  "implementation_sha256": "0a1a3f42d8ae05992401ff458b33dcfa7c1645410a45dd42ab411cc871b52123",
+  "tests_passed": 112,
+  "new_tests": 10,
+  "test_command": "python -m unittest discover -s tests -v",
+  "test_log_path": "results/reserved-recovery-tests.log",
+  "test_log_sha256": "9ad1bd60beeabdb3944b4f1dc90f4ecc888160a3d20df86cef703c5bcbe94deb",
+  "enabled_by_default": false,
+  "enable_parameter": "recovery_dispatch=reserved",
+  "requires": "admission_scheduling=per_request with early admission and local fallback",
+  "hardware_run_started": false,
+  "devices_synchronized": false,
+  "held_out_images_used": 0,
+  "service_requirement_changed": false,
+  "service_gate_passed": null,
+  "resource_limits": {
+    "pending": 8,
+    "remote_attempts": 8,
+    "activation_bytes": 16777216,
+    "local_workers": 1
+  },
+  "scope": "Suppress eager pressure and local-mode drain triggers; retain policy timers, transport-failure recovery and per-request reservations."
+}

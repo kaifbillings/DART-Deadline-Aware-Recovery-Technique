@@ -7,7 +7,7 @@ from .runtime import file_hash
 
 
 KEYS = {'purpose', 'model', 'weights', 'device', 'split', 'max_images', 'fixed_ms',
-        'margin_ms', 'overhead_ms', 'guard_ms', 'capacity_fallback', 'arrival_reserve_prefixes', 'pressure_reserve_slots', 'early_admission_reserve_slots', 'admission_resume_pending', 'admission_scheduling', 'max_live', 'activation_limit_bytes',
+        'margin_ms', 'overhead_ms', 'guard_ms', 'capacity_fallback', 'arrival_reserve_prefixes', 'pressure_reserve_slots', 'early_admission_reserve_slots', 'admission_resume_pending', 'admission_scheduling', 'recovery_dispatch', 'max_live', 'activation_limit_bytes',
         'transport_timeout', 'health_interval', 'health_timeout', 'trial_timeout'}
 
 
