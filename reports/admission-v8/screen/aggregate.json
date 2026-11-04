@@ -1,0 +1,202 @@
+[
+  {
+    "variant": "adaptive/eager",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 34.190113362400254,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "adaptive/eager",
+    "scenario": "response_stall",
+    "J": 0.7983333333333333,
+    "timely": 0.995,
+    "source_ms": 34.11288897199362,
+    "submitted": 3000,
+    "rejected": 15,
+    "expired": 0
+  },
+  {
+    "variant": "adaptive/reserved",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 31.396591938285077,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "adaptive/reserved",
+    "scenario": "response_stall",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 32.31829913776407,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "deadline/eager",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 33.98091886142113,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "deadline/eager",
+    "scenario": "response_stall",
+    "J": 0.8013333333333333,
+    "timely": 0.9996666666666667,
+    "source_ms": 33.69099102811015,
+    "submitted": 3000,
+    "rejected": 1,
+    "expired": 0
+  },
+  {
+    "variant": "deadline/reserved",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 31.56701009098712,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "deadline/reserved",
+    "scenario": "response_stall",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 32.22321802962203,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "fixed/eager",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 34.29654948798998,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "fixed/eager",
+    "scenario": "response_stall",
+    "J": 0.799,
+    "timely": 0.9963333333333333,
+    "source_ms": 34.21907349037065,
+    "submitted": 3000,
+    "rejected": 11,
+    "expired": 0
+  },
+  {
+    "variant": "fixed/reserved",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 32.26821550608535,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "fixed/reserved",
+    "scenario": "response_stall",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 32.07792010718064,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "immediate/eager",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 34.92405017358154,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "immediate/eager",
+    "scenario": "response_stall",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 34.44063026031169,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "immediate/reserved",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 34.56135155062657,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "immediate/reserved",
+    "scenario": "response_stall",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 34.26481932236735,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "local",
+    "scenario": "healthy",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 31.654855602066768,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "local",
+    "scenario": "response_stall",
+    "J": 0.8016666666666666,
+    "timely": 1.0,
+    "source_ms": 31.67090012567254,
+    "submitted": 3000,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "variant": "no_recovery",
+    "scenario": "healthy",
+    "J": 0.4856666666666667,
+    "timely": 0.6103333333333334,
+    "source_ms": 18.33073587990657,
+    "submitted": 3000,
+    "rejected": 878,
+    "expired": 291
+  },
+  {
+    "variant": "no_recovery",
+    "scenario": "response_stall",
+    "J": 0.2756666666666666,
+    "timely": 0.33999999999999997,
+    "source_ms": 19.776120828241496,
+    "submitted": 3000,
+    "rejected": 1204,
+    "expired": 776
+  }
+]

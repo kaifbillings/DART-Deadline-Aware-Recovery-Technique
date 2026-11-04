@@ -1,0 +1,7 @@
+{
+  "results/admission-v8-evidence/admission-v8-screen-evidence.tar.gz": "cb17ff154b801c9ef8dfb183e5835b9c55e84fee8afc5c5e689c3db7f36c9f72",
+  "results/admission-v8-evidence/helper-ready.json": "68bf8cd156d62dac8f97c2a7761ec73968306f950a7017533a088aec6af533cc",
+  "results/reserved-v8-calibration-evidence/reserved-v8-calibration-evidence.tar.gz": "84fec5efb4e0ea3f755f73ff3d38baebaa17111ff289568a7ff4d618c205f16a",
+  "configs/studies/admission-v8/screen.json": "82881769a66414a09689aa72b9b58e8500ae9e19e222babe7e46d00637c6b884",
+  "configs/frozen/orin-reserved-v8/profile-controller.json": "4c37865c5a24001ca0bda65747589d5f764f3f2b4f6849b7dee2f8f04787f732"
+}

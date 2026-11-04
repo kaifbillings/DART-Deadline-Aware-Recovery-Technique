@@ -1,0 +1,13 @@
+{
+  "sample_count": 734,
+  "sample_period_seconds": 5,
+  "maximum_celsius": {
+    "cpu-thermal": 53.156,
+    "soc2-thermal": 51.906,
+    "soc0-thermal": 52.531,
+    "gpu-thermal": 52.968,
+    "tj-thermal": 53.156,
+    "soc1-thermal": 51.625
+  },
+  "scope": "Read-only samples; cannot exclude shorter unsampled transients."
+}

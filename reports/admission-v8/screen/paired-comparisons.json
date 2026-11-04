@@ -1,0 +1,149 @@
+{
+  "scope": "Descriptive reserved-minus-eager differences in four matched condition/seed pairs per policy; no equivalence inference",
+  "comparisons": [
+    {
+      "policy": "fixed",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -1.6187246644209807,
+      "continuation_difference": -322
+    },
+    {
+      "policy": "fixed",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.0006666666666665932,
+      "timely_difference": 0.0013333333333332975,
+      "source_ms_difference": -1.9537216789710072,
+      "continuation_difference": -154
+    },
+    {
+      "policy": "fixed",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.4379432993882766,
+      "continuation_difference": -287
+    },
+    {
+      "policy": "fixed",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.004666666666666597,
+      "timely_difference": 0.006000000000000005,
+      "source_ms_difference": -2.32858508740901,
+      "continuation_difference": -152
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -3.0628676795943974,
+      "continuation_difference": -437
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.006666666666666599,
+      "timely_difference": 0.010000000000000009,
+      "source_ms_difference": -2.4791993878413123,
+      "continuation_difference": -194
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.5241751686359457,
+      "continuation_difference": -428
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -1.1099802806177905,
+      "continuation_difference": -231
+    },
+    {
+      "policy": "immediate",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -0.537231409621505,
+      "continuation_difference": -8
+    },
+    {
+      "policy": "immediate",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -0.4334417214947024,
+      "continuation_difference": 24
+    },
+    {
+      "policy": "immediate",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -0.18816583628844086,
+      "continuation_difference": -30
+    },
+    {
+      "policy": "immediate",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": 0.08181984560602729,
+      "continuation_difference": 7
+    },
+    {
+      "policy": "deadline",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.563200798176691,
+      "continuation_difference": -380
+    },
+    {
+      "policy": "deadline",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.0006666666666665932,
+      "timely_difference": 0.0006666666666667043,
+      "source_ms_difference": -1.6322340017359238,
+      "continuation_difference": -182
+    },
+    {
+      "policy": "deadline",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.2646167426913344,
+      "continuation_difference": -371
+    },
+    {
+      "policy": "deadline",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -1.303311995240314,
+      "continuation_difference": -192
+    }
+  ]
+}

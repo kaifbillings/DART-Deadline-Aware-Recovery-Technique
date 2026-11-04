@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from dart.analysis import score
 from dart.runtime import file_hash, write_json
+from dart.work_metrics import summarize as work_summary
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--evidence', required=True)
@@ -12,10 +13,10 @@ p.add_argument('--output', required=True)
 a = p.parse_args()
 base, out = Path(a.evidence), Path(a.output)
 plan_path = base/'configs/studies/admission-v8/screen.json'
-plan = json.loads(plan_path.read_text())
+plan = json.loads(plan_path.read_text(encoding='utf-8'))
 root = base/'results/admission-v8-screen'
-index = json.loads((root/'index.json').read_text())
-rows = json.loads((out/'rows.json').read_text())
+index = json.loads((root/'index.json').read_text(encoding='utf-8'))
+rows = json.loads((out/'rows.json').read_text(encoding='utf-8'))
 assert len(rows) == len(plan['cases']) == len(index['runs']) == 40
 assert sum(r['submitted'] for r in rows) == 60000
 lookup = {r['name']: r for r in rows}
@@ -26,11 +27,19 @@ for i, case in enumerate(plan['cases']):
     assert entry['status'] == 'complete'
     path = root/entry['report']
     assert file_hash(path) == entry['sha256']
-    report = json.loads(path.read_text())
+    report = json.loads(path.read_text(encoding='utf-8'))
     expected = dict(plan['base_parameters'], **case['parameters'], policy=case['policy'], split=case['split'], purpose='tuning')
     expected.pop('trial_timeout')
+    expected.update({key: case[key] for key in ('duration', 'deadline_ms', 'seed', 'response_hold_ms')})
     assert all(report['configuration'][key] == value for key, value in expected.items())
     assert report['summary'] == score(report['records']) and report['summary']['failed'] == 0
+    assert report['work'] == work_summary(report['records'], case['policy'], expected['duration'])
+    trial = json.loads(path.with_name(path.stem+'-input.json').read_text(encoding='utf-8'))
+    offsets = trial['arrivals_seconds']
+    assert len(offsets) == case['rate'] * case['duration']
+    assert 0 <= offsets[0] < 1/case['rate'] and offsets[-1] < case['duration']
+    assert all(abs(b-a-1/case['rate']) < 1e-10 for a,b in zip(offsets, offsets[1:]))
+    assert trial['stall_intervals_seconds'] == case['stall_intervals_seconds']
     for key in ('activation_remaining_bytes', 'activation_reserved_remaining_bytes', 'remote_remaining_requests'):
         assert report[key] == 0
     for key, cap in [('pending_peak_requests', 8), ('remote_peak_requests', 8), ('activation_committed_peak_bytes', 16777216)]:
@@ -97,7 +106,15 @@ decision = dict(complete_trials=40, submissions=60000, treatment_service_gates=g
     plan_sha256=file_hash(plan_path), profile_sha256=plan['profile_sha256'], implementation_sha256=plan['implementation_sha256'],
     confirmation_started=False, held_out_images_used=0)
 write_json(out/'decision.json', decision)
+write_json(out/'paired-comparisons.json', dict(
+    scope='Descriptive reserved-minus-eager differences in four matched condition/seed pairs per policy; no equivalence inference',
+    comparisons=paired))
 write_json(out/'aggregate.json', aggregate)
 write_json(out/'failure-diagnostics.json', diagnostics)
 write_json(out/'rows.json', rows)
+write_json(out/'selection.json', dict(
+    scope='V8 reserved-versus-eager tuning screen; no automatic confirmation selection',
+    service_eligible_treatments=[k for k,v in gates.items() if v['passed']],
+    confirmation_started=False,
+    interpretation='Observed every-pair service gate only; execution savings versus local-only and independent confirmation remain separate requirements.'))
 print(json.dumps({k:v['passed'] for k,v in gates.items()}, indent=2))

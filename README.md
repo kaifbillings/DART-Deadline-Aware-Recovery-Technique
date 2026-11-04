@@ -147,4 +147,12 @@ evaluation remains paused while the execution-cost mechanism is investigated.
 The [reserved recovery correction](docs/RESERVED_RECOVERY_IMPLEMENTATION.md)
 now allows older remote work to finish during local mode when per-request
 deadlines still fit. It preserves timers and deadline enforcement, passes 112
-local tests, and remains opt-in pending fresh hardware validation.
+local tests, and remains opt-in.
+
+The [v8 reserved-versus-eager comparison](docs/ADMISSION_V8_RESULTS.md)
+completed 40 trials and 60,000 tuning submissions after shared recalibration.
+Reserved DART preserved service in every pair, reduced source execution 5.74%
+versus eager, and cut local continuations from 1,683 to 558. It still used
+0.73% more source execution than local-only, so the overall efficiency objective
+remains unproven. Resource limits were unchanged and the held-out partition
+remains untouched. Local-only remains the supported efficient operating mode.

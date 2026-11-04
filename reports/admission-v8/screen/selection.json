@@ -1,0 +1,13 @@
+{
+  "scope": "V8 reserved-versus-eager tuning screen; no automatic confirmation selection",
+  "service_eligible_treatments": [
+    "adaptive/reserved",
+    "deadline/reserved",
+    "fixed/reserved",
+    "immediate/eager",
+    "immediate/reserved",
+    "local"
+  ],
+  "confirmation_started": false,
+  "interpretation": "Observed every-pair service gate only; execution savings versus local-only and independent confirmation remain separate requirements."
+}

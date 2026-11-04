@@ -1,0 +1,50 @@
+{
+  "status": "screen_audited_reserved_service_passed_eager_overhead_reduced_no_saving_vs_local",
+  "source_revision": "a314b51",
+  "helper_start_revision": "ce333ae",
+  "implementation_sha256": "0a1a3f42d8ae05992401ff458b33dcfa7c1645410a45dd42ab411cc871b52123",
+  "plan_sha256": "82881769a66414a09689aa72b9b58e8500ae9e19e222babe7e46d00637c6b884",
+  "profile_sha256": "4c37865c5a24001ca0bda65747589d5f764f3f2b4f6849b7dee2f8f04787f732",
+  "jetson_address": "192.168.1.182",
+  "mac_address": "192.168.1.163",
+  "jetson_power": "25W mode 1",
+  "wifi_power_save": "off",
+  "completed_trials": 40,
+  "submissions": 60000,
+  "service_gate_by_treatment": {
+    "adaptive/eager": false,
+    "adaptive/reserved": true,
+    "deadline/eager": false,
+    "deadline/reserved": true,
+    "fixed/eager": false,
+    "fixed/reserved": true,
+    "immediate/eager": true,
+    "immediate/reserved": true,
+    "local": true,
+    "no_recovery": false
+  },
+  "reserved_dart_source_reduction_vs_eager_percent": 5.736031058172653,
+  "reserved_dart_source_increase_vs_local_percent": 0.7334652189020519,
+  "resource_limits": {
+    "max_pending": 8,
+    "max_actual_remote_attempts": 8,
+    "combined_activation_bytes": 16777216,
+    "local_workers": 1
+  },
+  "observed_peaks": {
+    "pending_peak_requests": 8,
+    "remote_peak_requests": 8,
+    "activation_committed_peak_bytes": 12845056
+  },
+  "helper_pid": 13054,
+  "keep_awake_pid": 13055,
+  "helper_stopped": true,
+  "keep_awake_stopped": true,
+  "monitor_pid": 198124,
+  "monitor_stopped": true,
+  "confirmation_started": false,
+  "evaluation_images_used": 0,
+  "held_out_promotion_allowed": false,
+  "raw_evidence_directory": "results/admission-v8-evidence",
+  "recommendation": "Keep local-only as the supported efficient mode. Reserved recovery reduces eager overhead and is a candidate for further independent validation, but this screen does not demonstrate source savings over local-only or a DART-specific timer advantage."
+}

@@ -1,0 +1,542 @@
+{
+  "complete_trials": 40,
+  "submissions": 60000,
+  "treatment_service_gates": {
+    "adaptive/eager": {
+      "passed": false,
+      "pairs": [
+        {
+          "name": "layer2-healthy-adaptive-pressure-3-early-3-timeout-120-per-request-eager-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.6232732549833635,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-adaptive-pressure-3-early-3-timeout-120-per-request-eager-7400",
+          "J_difference": -0.006666666666666599,
+          "timely_difference": -0.010000000000000009,
+          "source_ms_difference": 2.873720307485197,
+          "passed": false
+        },
+        {
+          "name": "layer2-healthy-adaptive-pressure-3-early-3-timeout-120-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.447242265683599,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-adaptive-pressure-3-early-3-timeout-120-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.0102573851569687,
+          "passed": true
+        }
+      ]
+    },
+    "adaptive/reserved": {
+      "passed": true,
+      "pairs": [
+        {
+          "name": "layer2-healthy-adaptive-pressure-3-early-3-timeout-120-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": -0.43959442461103393,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-adaptive-pressure-3-early-3-timeout-120-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.3945209196438846,
+          "passed": true
+        },
+        {
+          "name": "layer2-healthy-adaptive-pressure-3-early-3-timeout-120-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": -0.0769329029523469,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-adaptive-pressure-3-early-3-timeout-120-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.9002771045391782,
+          "passed": true
+        }
+      ]
+    },
+    "deadline/eager": {
+      "passed": false,
+      "pairs": [
+        {
+          "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-per-request-eager-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.435039740919212,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-per-request-eager-7400",
+          "J_difference": -0.0006666666666665932,
+          "timely_difference": -0.0006666666666667043,
+          "source_ms_difference": 2.1130163477597925,
+          "passed": false
+        },
+        {
+          "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.2170867777895182,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 1.9271654571154286,
+          "passed": true
+        }
+      ]
+    },
+    "deadline/reserved": {
+      "passed": true,
+      "pairs": [
+        {
+          "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": -0.12816105725747917,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.4807823460238687,
+          "passed": true
+        },
+        {
+          "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": -0.04752996490181616,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.6238534618751146,
+          "passed": true
+        }
+      ]
+    },
+    "fixed/eager": {
+      "passed": false,
+      "pairs": [
+        {
+          "name": "layer2-healthy-fixed-pressure-3-early-3-timeout-240-per-request-eager-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.5907231459277718,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-early-3-timeout-240-per-request-eager-7400",
+          "J_difference": -0.0006666666666665932,
+          "timely_difference": -0.0013333333333332975,
+          "source_ms_difference": 2.2985580315677616,
+          "passed": false
+        },
+        {
+          "name": "layer2-healthy-fixed-pressure-3-early-3-timeout-240-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.6926646259186455,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-early-3-timeout-240-per-request-eager-7401",
+          "J_difference": -0.004666666666666597,
+          "timely_difference": -0.006000000000000005,
+          "source_ms_difference": 2.7977886978284587,
+          "passed": false
+        }
+      ]
+    },
+    "fixed/reserved": {
+      "passed": true,
+      "pairs": [
+        {
+          "name": "layer2-healthy-fixed-pressure-3-early-3-timeout-240-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.971998481506791,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-early-3-timeout-240-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.3448363525967544,
+          "passed": true
+        },
+        {
+          "name": "layer2-healthy-fixed-pressure-3-early-3-timeout-240-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.25472132653036894,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-fixed-pressure-3-early-3-timeout-240-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.4692036104194486,
+          "passed": true
+        }
+      ]
+    },
+    "immediate/eager": {
+      "passed": true,
+      "pairs": [
+        {
+          "name": "layer2-healthy-immediate-pressure-3-early-3-per-request-eager-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 3.466233286890205,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-immediate-pressure-3-early-3-per-request-eager-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.903033044257125,
+          "passed": true
+        },
+        {
+          "name": "layer2-healthy-immediate-pressure-3-early-3-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 3.0721558561393394,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-immediate-pressure-3-early-3-per-request-eager-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.6364272250211798,
+          "passed": true
+        }
+      ]
+    },
+    "immediate/reserved": {
+      "passed": true,
+      "pairs": [
+        {
+          "name": "layer2-healthy-immediate-pressure-3-early-3-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.9290018772687,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-immediate-pressure-3-early-3-per-request-reserved-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.4695913227624224,
+          "passed": true
+        },
+        {
+          "name": "layer2-healthy-immediate-pressure-3-early-3-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.8839900198508985,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-immediate-pressure-3-early-3-per-request-reserved-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 2.718247070627207,
+          "passed": true
+        }
+      ]
+    },
+    "local": {
+      "passed": true,
+      "pairs": [
+        {
+          "name": "layer2-healthy-local-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.0,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-local-7400",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.0,
+          "passed": true
+        },
+        {
+          "name": "layer2-healthy-local-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.0,
+          "passed": true
+        },
+        {
+          "name": "layer2-response_stall-local-7401",
+          "J_difference": 0.0,
+          "timely_difference": 0.0,
+          "source_ms_difference": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    "no_recovery": {
+      "passed": false,
+      "pairs": [
+        {
+          "name": "layer2-healthy-no_recovery-7400",
+          "J_difference": -0.29133333333333333,
+          "timely_difference": -0.3606666666666667,
+          "source_ms_difference": -13.185610039402185,
+          "passed": false
+        },
+        {
+          "name": "layer2-response_stall-no_recovery-7400",
+          "J_difference": -0.5226666666666666,
+          "timely_difference": -0.6473333333333333,
+          "source_ms_difference": -11.88177213354114,
+          "passed": false
+        },
+        {
+          "name": "layer2-healthy-no_recovery-7401",
+          "J_difference": -0.3406666666666666,
+          "timely_difference": -0.41866666666666663,
+          "source_ms_difference": -13.462629404918214,
+          "passed": false
+        },
+        {
+          "name": "layer2-response_stall-no_recovery-7401",
+          "J_difference": -0.5293333333333333,
+          "timely_difference": -0.6726666666666667,
+          "source_ms_difference": -11.907786461320939,
+          "passed": false
+        }
+      ]
+    }
+  },
+  "reserved_minus_eager": [
+    {
+      "policy": "fixed",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -1.6187246644209807,
+      "continuation_difference": -322
+    },
+    {
+      "policy": "fixed",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.0006666666666665932,
+      "timely_difference": 0.0013333333333332975,
+      "source_ms_difference": -1.9537216789710072,
+      "continuation_difference": -154
+    },
+    {
+      "policy": "fixed",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.4379432993882766,
+      "continuation_difference": -287
+    },
+    {
+      "policy": "fixed",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.004666666666666597,
+      "timely_difference": 0.006000000000000005,
+      "source_ms_difference": -2.32858508740901,
+      "continuation_difference": -152
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -3.0628676795943974,
+      "continuation_difference": -437
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.006666666666666599,
+      "timely_difference": 0.010000000000000009,
+      "source_ms_difference": -2.4791993878413123,
+      "continuation_difference": -194
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.5241751686359457,
+      "continuation_difference": -428
+    },
+    {
+      "policy": "adaptive",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -1.1099802806177905,
+      "continuation_difference": -231
+    },
+    {
+      "policy": "immediate",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -0.537231409621505,
+      "continuation_difference": -8
+    },
+    {
+      "policy": "immediate",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -0.4334417214947024,
+      "continuation_difference": 24
+    },
+    {
+      "policy": "immediate",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -0.18816583628844086,
+      "continuation_difference": -30
+    },
+    {
+      "policy": "immediate",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": 0.08181984560602729,
+      "continuation_difference": 7
+    },
+    {
+      "policy": "deadline",
+      "scenario": "healthy",
+      "seed": 7400,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.563200798176691,
+      "continuation_difference": -380
+    },
+    {
+      "policy": "deadline",
+      "scenario": "response_stall",
+      "seed": 7400,
+      "J_difference": 0.0006666666666665932,
+      "timely_difference": 0.0006666666666667043,
+      "source_ms_difference": -1.6322340017359238,
+      "continuation_difference": -182
+    },
+    {
+      "policy": "deadline",
+      "scenario": "healthy",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -2.2646167426913344,
+      "continuation_difference": -371
+    },
+    {
+      "policy": "deadline",
+      "scenario": "response_stall",
+      "seed": 7401,
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": -1.303311995240314,
+      "continuation_difference": -192
+    }
+  ],
+  "peaks": {
+    "pending_peak_requests": 8,
+    "remote_peak_requests": 8,
+    "activation_committed_peak_bytes": 12845056
+  },
+  "recovery_trigger_counts": {
+    "adaptive/eager": {
+      "policy_timer": 5,
+      "scheduled_drain": 1225,
+      "no_local_recovery": 4205,
+      "pending_pressure": 565
+    },
+    "fixed/reserved": {
+      "no_local_recovery": 5074,
+      "policy_timer": 926
+    },
+    "adaptive/reserved": {
+      "policy_timer": 16,
+      "no_local_recovery": 5652,
+      "deadline_reservation": 332
+    },
+    "immediate/eager": {
+      "policy_timer": 2504,
+      "scheduled_drain": 170,
+      "no_local_recovery": 3326
+    },
+    "immediate/reserved": {
+      "policy_timer": 2667,
+      "no_local_recovery": 3333
+    },
+    "fixed/eager": {
+      "pending_pressure": 538,
+      "scheduled_drain": 1220,
+      "no_local_recovery": 4242
+    },
+    "local": {
+      "no_local_recovery": 6000
+    },
+    "deadline/eager": {
+      "pending_pressure": 558,
+      "scheduled_drain": 1289,
+      "no_local_recovery": 4153
+    },
+    "deadline/reserved": {
+      "no_local_recovery": 5302,
+      "policy_timer": 637,
+      "deadline_reservation": 61
+    },
+    "no_recovery": {
+      "no_local_recovery": 6000
+    }
+  },
+  "prediction_disagreements": 0,
+  "helper_unavailable_events": 0,
+  "remote_errors": {},
+  "plan_sha256": "82881769a66414a09689aa72b9b58e8500ae9e19e222babe7e46d00637c6b884",
+  "profile_sha256": "4c37865c5a24001ca0bda65747589d5f764f3f2b4f6849b7dee2f8f04787f732",
+  "implementation_sha256": "0a1a3f42d8ae05992401ff458b33dcfa7c1645410a45dd42ab411cc871b52123",
+  "confirmation_started": false,
+  "held_out_images_used": 0
+}
