@@ -13,7 +13,8 @@ def variant_label(v):
  if v.startswith('immediate-pressure-'):return 'Immediate'
  if '-timeout-' in v:return v.split('-')[0].capitalize()+' '+v.rsplit('-',1)[1]+' ms'
  if '-reserve-' in v:return 'DART prefix reserve '+v.rsplit('-',1)[1]
- return {'local':'Local only','no_recovery':'No recovery','immediate-pressure-3':'Immediate'}.get(v,v)
+ return {'local':'Local only','no_recovery':'No recovery','immediate-pressure-3':'Immediate',
+         'immediate':'Immediate','fixed':'Fixed','adaptive':'Adaptive','deadline':'DART'}.get(v,v)
 fig,axes=plt.subplots(1,2,figsize=(12,max(5,len(variants)*.55)),layout='constrained')
 for j,(scenario,label,color) in enumerate((('healthy','Healthy','#2563eb'),('response_stall','500 ms reply stalls','#ea580c'))):
  group={r['variant']:r for r in rows if r['scenario']==scenario}

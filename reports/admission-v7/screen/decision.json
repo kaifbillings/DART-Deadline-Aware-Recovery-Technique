@@ -1,0 +1,78 @@
+{
+  "service_gate_passed": true,
+  "paired_service_cases": [
+    {
+      "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-per-request-7200",
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": 2.3264880168911404,
+      "passed": true
+    },
+    {
+      "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-per-request-7200",
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": 1.8356376431377939,
+      "passed": true
+    },
+    {
+      "name": "layer2-healthy-deadline-pressure-3-early-3-reserve-2-per-request-7201",
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": 2.214686416506691,
+      "passed": true
+    },
+    {
+      "name": "layer2-response_stall-deadline-pressure-3-early-3-reserve-2-per-request-7201",
+      "J_difference": 0.0,
+      "timely_difference": 0.0,
+      "source_ms_difference": 2.0097629976711104,
+      "passed": true
+    }
+  ],
+  "profile_sha256": "b1c9c96ef6b40326454091e3db55dbae067cad7c7bb43cce8ffb7d2574271f89",
+  "plan_sha256": "160fe2f7d50bf61ffd171145c72d3362edad9ff36714d737c63ae1b045f4ae02",
+  "implementation_sha256": "354ae355fa4f90540ec0f7cc7c7ce5034a8cbeeb42b241018a4bc526233fc84c",
+  "complete_trials": 24,
+  "submissions": 36000,
+  "prediction_disagreements": 0,
+  "helper_unavailable_events": 0,
+  "remote_errors": {},
+  "peaks": {
+    "pending_peak_requests": 8,
+    "remote_peak_requests": 8,
+    "activation_committed_peak_bytes": 12845056
+  },
+  "recovery_trigger_counts": {
+    "adaptive": {
+      "pending_pressure": 554,
+      "policy_timer": 5,
+      "scheduled_drain": 1232,
+      "no_local_recovery": 4209
+    },
+    "immediate": {
+      "policy_timer": 2482,
+      "no_local_recovery": 3353,
+      "scheduled_drain": 165
+    },
+    "deadline": {
+      "pending_pressure": 562,
+      "scheduled_drain": 1302,
+      "no_local_recovery": 4136
+    },
+    "fixed": {
+      "pending_pressure": 548,
+      "scheduled_drain": 1256,
+      "no_local_recovery": 4196
+    },
+    "local": {
+      "no_local_recovery": 6000
+    },
+    "no_recovery": {
+      "no_local_recovery": 6000
+    }
+  },
+  "confirmation_started": false,
+  "held_out_images_used": 0,
+  "limitation": "Two-seed tuning screen; not a guarantee, independent-session confirmation, or held-out evaluation."
+}

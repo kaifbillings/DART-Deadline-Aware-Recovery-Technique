@@ -1,0 +1,134 @@
+[
+  {
+    "scenario": "healthy",
+    "policy": "adaptive",
+    "variant": "adaptive",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 34.37691647268851,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "healthy",
+    "policy": "deadline",
+    "variant": "deadline",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 34.096534597837795,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "healthy",
+    "policy": "fixed",
+    "variant": "fixed",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 34.10968398756329,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "healthy",
+    "policy": "immediate",
+    "variant": "immediate",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 34.5807979125093,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "healthy",
+    "policy": "local",
+    "variant": "local",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 31.82594738113888,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "healthy",
+    "policy": "no_recovery",
+    "variant": "no_recovery",
+    "submitted": 3000,
+    "J": 0.49,
+    "timely": 0.611,
+    "source_ms": 18.169071047998536,
+    "rejected": 871,
+    "expired": 296
+  },
+  {
+    "scenario": "response_stall",
+    "policy": "adaptive",
+    "variant": "adaptive",
+    "submitted": 3000,
+    "J": 0.8023333333333333,
+    "timely": 0.999,
+    "source_ms": 33.864520326610844,
+    "rejected": 3,
+    "expired": 0
+  },
+  {
+    "scenario": "response_stall",
+    "policy": "deadline",
+    "variant": "deadline",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 33.57206795017313,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "response_stall",
+    "policy": "fixed",
+    "variant": "fixed",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 33.899691364495084,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "response_stall",
+    "policy": "immediate",
+    "variant": "immediate",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 34.9599623256363,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "response_stall",
+    "policy": "local",
+    "variant": "local",
+    "submitted": 3000,
+    "J": 0.8033333333333333,
+    "timely": 1.0,
+    "source_ms": 31.649367629768676,
+    "rejected": 0,
+    "expired": 0
+  },
+  {
+    "scenario": "response_stall",
+    "policy": "no_recovery",
+    "variant": "no_recovery",
+    "submitted": 3000,
+    "J": 0.2556666666666667,
+    "timely": 0.32399999999999995,
+    "source_ms": 19.911558961117407,
+    "rejected": 1222,
+    "expired": 806
+  }
+]

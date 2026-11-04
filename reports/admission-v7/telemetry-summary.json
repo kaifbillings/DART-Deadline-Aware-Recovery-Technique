@@ -1,0 +1,12 @@
+{
+  "sample_count": 435,
+  "maximum_celsius": {
+    "cpu-thermal": 52.25,
+    "soc2-thermal": 50.843,
+    "soc0-thermal": 51.593,
+    "gpu-thermal": 52.125,
+    "tj-thermal": 52.187,
+    "soc1-thermal": 50.375
+  },
+  "scope": "Five-second read-only samples across this study invocation"
+}

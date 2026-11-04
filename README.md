@@ -137,3 +137,9 @@ The [November 4 hardware calibration](docs/HARDWARE_CALIBRATION_20261104.md)
 now verifies cross-device predictions and bounded controller operation with a
 measured scheduling-overhead allowance. Short synthetic checks passed for DART;
 the longer paired service gate and held-out evaluation remain pending.
+
+The [v7 paired screen](docs/ADMISSION_V7_RESULTS.md) has now completed 24
+60-second trials and 36,000 tuning submissions. DART matched local-only service
+in every pair, but used 6.61% more source execution. Common pressure/drain
+safeguards dominated recovery; no DART policy-timer trigger occurred. Held-out
+evaluation remains paused while the execution-cost mechanism is investigated.

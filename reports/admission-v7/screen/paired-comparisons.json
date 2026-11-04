@@ -1,0 +1,162 @@
+{
+  "layer2/healthy/deadline-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -0.013149389725487737,
+      "lower_95": -0.2080814767978154,
+      "upper_95": 0.18178269734683994
+    }
+  },
+  "layer2/healthy/adaptive-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": 0.267232485125227,
+      "lower_95": 0.22100780663701158,
+      "upper_95": 0.31345716361344245
+    }
+  },
+  "layer2/healthy/local-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -2.2837366064244033,
+      "lower_95": -2.534569493688956,
+      "upper_95": -2.032903719159851
+    }
+  },
+  "layer2/healthy/no_recovery-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": -0.31333333333333335,
+      "lower_95": -0.3433333333333333,
+      "upper_95": -0.2833333333333333
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": -0.389,
+      "lower_95": -0.42533333333333334,
+      "upper_95": -0.3526666666666667
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -15.940612939564746,
+      "lower_95": -16.247190211783167,
+      "upper_95": -15.634035667346325
+    }
+  },
+  "layer2/response_stall/deadline-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -0.3276234143219554,
+      "lower_95": -0.4383413571728525,
+      "upper_95": -0.21690547147105832
+    }
+  },
+  "layer2/response_stall/adaptive-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": -0.0010000000000000009,
+      "lower_95": -0.0020000000000000018,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": -0.0010000000000000009,
+      "lower_95": -0.0020000000000000018,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -0.035171037884236256,
+      "lower_95": -0.24484739240142517,
+      "upper_95": 0.17450531663295266
+    }
+  },
+  "layer2/response_stall/local-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.0
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -2.2503237347264076,
+      "lower_95": -2.2739790003106464,
+      "upper_95": -2.2266684691421688
+    }
+  },
+  "layer2/response_stall/no_recovery-minus-fixed": {
+    "J": {
+      "paired_runs": 2,
+      "mean_difference": -0.5476666666666667,
+      "lower_95": -0.5593333333333333,
+      "upper_95": -0.536
+    },
+    "deadline_completion_rate": {
+      "paired_runs": 2,
+      "mean_difference": -0.676,
+      "lower_95": -0.6833333333333333,
+      "upper_95": -0.6686666666666667
+    },
+    "source_execution_ms_per_submission": {
+      "paired_runs": 2,
+      "mean_difference": -13.988132403377676,
+      "lower_95": -14.215432487564005,
+      "upper_95": -13.760832319191348
+    }
+  }
+}
