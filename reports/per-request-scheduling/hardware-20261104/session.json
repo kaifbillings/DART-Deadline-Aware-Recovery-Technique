@@ -1,0 +1,46 @@
+{
+  "status": "hardware_calibration_and_functional_validation_complete",
+  "date": "2026-11-04",
+  "source_revision": "b172e9b",
+  "implementation_sha256": "354ae355fa4f90540ec0f7cc7c7ce5034a8cbeeb42b241018a4bc526233fc84c",
+  "jetson": "192.168.1.182",
+  "mac": "192.168.1.163",
+  "jetson_power": "25W mode 1",
+  "wifi_power_save": "off",
+  "calibration_images": 200,
+  "loaded_phases": 16,
+  "cross_device_logit_checks": 3,
+  "network_comparisons": 400,
+  "network_prediction_disagreements": 0,
+  "synthetic_controller_runs": 24,
+  "synthetic_submissions": 1200,
+  "held_out_images_used": 0,
+  "service_gate_passed": null,
+  "long_paired_screen_started": false,
+  "controller_overhead_ms": 6.923523480800174,
+  "guard_ms": 1.4427462647436162,
+  "resource_limits": {
+    "pending": 8,
+    "remote_attempts": 8,
+    "activation_bytes": 16777216,
+    "local_workers": 1
+  },
+  "helper_pid": 12785,
+  "helper_stopped": true,
+  "keep_awake_pid": 12786,
+  "keep_awake_stopped": true,
+  "hashes": {
+    "results/per-request-20261104-evidence/per-request-20261104-evidence.tar.gz": "aa49c5c53b1d620e38e2cc8dfae724878aba75a124c08ea480d381a4db989ccf",
+    "results/per-request-20261104-recheck-evidence/per-request-20261104-recheck.tar.gz": "22848ac7f0f13dad913994da761d716ccd8951f0470a0802b9d71a16d0e7e411",
+    "configs/frozen/orin-per-request-20261104/profile.json": "de579d3b1af8d37fe6e2f8fcab918cd2ab762569756dc60d2b5c2d08a5ebcb33",
+    "configs/frozen/orin-per-request-20261104/profile-controller.json": "b1c9c96ef6b40326454091e3db55dbae067cad7c7bb43cce8ffb7d2574271f89",
+    "scripts/validate_per_request_hardware.py": "8df207fa00a60ff6e1adba8915187de78c554a8a59d3c70440e524e61380ad60",
+    "scripts/calibrate_scheduler_overhead.py": "2bca91117badf0e1e0b6dc81821c3e102b12680edd57d4f419cee95d3ad4a9bb"
+  },
+  "limitations": [
+    "Synthetic 2-second checks are functional, not a service gate or accuracy evaluation.",
+    "Empirical p99 allowances are not hard bounds; longer independent trials remain necessary.",
+    "Final schedule-decision duration does not instrument every event-loop cost.",
+    "Resource cap excludes transient model workspace and allocator caching."
+  ]
+}

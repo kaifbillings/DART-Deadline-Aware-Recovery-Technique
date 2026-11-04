@@ -132,3 +132,8 @@ correction is now implemented as an opt-in [per-request scheduler](docs/PER_REQU
 It checks individual deadlines, dispatches reserved work in that order, and drains
 recovery when entering local mode. All 102 local tests pass; fresh hardware
 validation and the unchanged no-loss gate remain required.
+
+The [November 4 hardware calibration](docs/HARDWARE_CALIBRATION_20261104.md)
+now verifies cross-device predictions and bounded controller operation with a
+measured scheduling-overhead allowance. Short synthetic checks passed for DART;
+the longer paired service gate and held-out evaluation remain pending.
