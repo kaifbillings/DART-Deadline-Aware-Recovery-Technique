@@ -3,3 +3,4 @@ configs/studies/admission-v4/confirmation.json -text
 configs/studies/admission-v4/timer-*.json -text
 configs/studies/admission-v5/** -text
 configs/studies/admission-v6/** -text
+configs/studies/admission-v7/** -text
