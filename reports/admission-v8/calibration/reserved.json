@@ -1,0 +1,291 @@
+{
+  "kind": "synthetic_functional_not_service_gate",
+  "rows": [
+    {
+      "name": "local-healthy",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 30.220554494007956,
+        "p95_ms": 43.53809964813986
+      },
+      "pending_peak": 2,
+      "remote_peak": 0,
+      "activation_peak": 0,
+      "admission_duration": null
+    },
+    {
+      "name": "no_recovery-healthy",
+      "summary": {
+        "submitted": 50,
+        "completed": 38,
+        "rejected": 11,
+        "expired": 1,
+        "failed": 0,
+        "deadline_completion_rate": 0.76,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 373.8903370031039,
+        "p95_ms": 489.7469086005003
+      },
+      "pending_peak": 8,
+      "remote_peak": 8,
+      "activation_peak": 12845056,
+      "admission_duration": null
+    },
+    {
+      "name": "immediate-healthy",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 33.177874494867865,
+        "p95_ms": 62.62164614308855
+      },
+      "pending_peak": 3,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.1402754188166,
+        "p50_ms": 0.13539499923354015,
+        "p95_ms": 0.1815804476791527,
+        "p99_ms": 0.1858436812472064,
+        "max_ms": 0.18739599909167737
+      }
+    },
+    {
+      "name": "fixed-healthy",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 142.4810085009085,
+        "p95_ms": 280.8934604589012
+      },
+      "pending_peak": 7,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.2315027403528802,
+        "p50_ms": 0.17365199892083183,
+        "p95_ms": 0.2647569453984033,
+        "p99_ms": 1.4204374847758983,
+        "max_ms": 2.5173750036628917
+      }
+    },
+    {
+      "name": "adaptive-healthy",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 99.92426550161326,
+        "p95_ms": 359.59688181028463
+      },
+      "pending_peak": 6,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.2031372397323139,
+        "p50_ms": 0.19635700300568715,
+        "p95_ms": 0.2800422014843207,
+        "p99_ms": 0.4356894822558382,
+        "max_ms": 0.5837909993715584
+      }
+    },
+    {
+      "name": "deadline-healthy",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 160.4734144930262,
+        "p95_ms": 303.16329049528576
+      },
+      "pending_peak": 6,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.20538118114927784,
+        "p50_ms": 0.21760500385425985,
+        "p95_ms": 0.2729301959334407,
+        "p99_ms": 0.36506663265754435,
+        "max_ms": 0.4506029945332557
+      }
+    },
+    {
+      "name": "local-stall",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 30.404170000110753,
+        "p95_ms": 33.15954834179138
+      },
+      "pending_peak": 2,
+      "remote_peak": 0,
+      "activation_peak": 0,
+      "admission_duration": null
+    },
+    {
+      "name": "no_recovery-stall",
+      "summary": {
+        "submitted": 50,
+        "completed": 25,
+        "rejected": 17,
+        "expired": 8,
+        "failed": 0,
+        "deadline_completion_rate": 0.5,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 323.8897010014625,
+        "p95_ms": 430.01618359703565
+      },
+      "pending_peak": 8,
+      "remote_peak": 8,
+      "activation_peak": 12845056,
+      "admission_duration": null
+    },
+    {
+      "name": "immediate-stall",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 31.139833496126812,
+        "p95_ms": 69.06384875474029
+      },
+      "pending_peak": 3,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.13588575995527208,
+        "p50_ms": 0.13549150025937706,
+        "p95_ms": 0.15640560814063065,
+        "p99_ms": 0.1750750401697587,
+        "max_ms": 0.18365199503023177
+      }
+    },
+    {
+      "name": "fixed-stall",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 85.71678699809127,
+        "p95_ms": 300.3134631086141
+      },
+      "pending_peak": 7,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.1853947396739386,
+        "p50_ms": 0.17878900689538568,
+        "p95_ms": 0.2762950040050782,
+        "p99_ms": 0.32821983651956543,
+        "max_ms": 0.3307599981781095
+      }
+    },
+    {
+      "name": "adaptive-stall",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 48.90935200819513,
+        "p95_ms": 363.69309645742754
+      },
+      "pending_peak": 7,
+      "remote_peak": 5,
+      "activation_peak": 9633792,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.1890947192441672,
+        "p50_ms": 0.1606759979040362,
+        "p95_ms": 0.27977339777862653,
+        "p99_ms": 0.5832623287278682,
+        "max_ms": 0.8670620009070262
+      }
+    },
+    {
+      "name": "deadline-stall",
+      "summary": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": null,
+        "accuracy_among_completed": null,
+        "p50_ms": 122.0296555038658,
+        "p95_ms": 301.08198610032554
+      },
+      "pending_peak": 7,
+      "remote_peak": 5,
+      "activation_peak": 8028160,
+      "admission_duration": {
+        "count": 50,
+        "mean_ms": 0.19124959886539727,
+        "p50_ms": 0.18723700486589223,
+        "p95_ms": 0.2658038043591659,
+        "p99_ms": 0.3634714406507552,
+        "max_ms": 0.4421869962243363
+      }
+    }
+  ],
+  "implementation_sha256": "0a1a3f42d8ae05992401ff458b33dcfa7c1645410a45dd42ab411cc871b52123",
+  "held_out_images_used": 0
+}

@@ -1,0 +1,120 @@
+{
+  "run_id": "f8f30ef5-b2b9-49c3-a486-4eeedf06de46",
+  "kind": "correctness_only_not_performance_benchmark",
+  "environment": {
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "hostname": "kaibillings",
+    "machine": "aarch64",
+    "torch": "2.12.1+cu132",
+    "torchvision": "0.27.1+cu132",
+    "device": "cuda",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "mps_available": false,
+    "mps_fallback_env": "unset",
+    "cuda_device": "Orin",
+    "threads": 1,
+    "precision": "float32",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026\n# KERNEL_VARIANT: oot\nTARGET_USERSPACE_LIB_DIR=nvidia\nTARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia\n",
+    "git_revision": "ce333ae9cef39a603ca46012cdcb347bba890545",
+    "git_dirty": true
+  },
+  "identity": {
+    "model": "resnet50",
+    "weights": "ResNet50_Weights.IMAGENET1K_V2",
+    "state_sha256": "68aa0468cf50a9e2b3d28d44e7e0109f4b4af01ca6670d203ef04ad256ad40ee",
+    "precision": "float32"
+  },
+  "input_kind": "synthetic",
+  "image_sha256": null,
+  "preprocessing": "seeded standard normal NCHW",
+  "atol": 0.0001,
+  "rtol": 0.001,
+  "records": [
+    {
+      "request_id": "0-layer2",
+      "split": "layer2",
+      "seed": 0,
+      "arrival_ns": 99102048124656,
+      "prefix_end_ns": 99102074409354,
+      "activation_bytes": 1605632,
+      "send_end_ns": 99102212652566,
+      "helper_execution_ns": 116261083,
+      "completion_ns": 99102400907061,
+      "elapsed_ms": 352.782405,
+      "logits_close": true,
+      "top1_agrees": true,
+      "reference_top1": [
+        21
+      ],
+      "actual_top1": [
+        21
+      ],
+      "max_abs_error": 1.1920928955078125e-06
+    },
+    {
+      "request_id": "1-layer2",
+      "split": "layer2",
+      "seed": 1,
+      "arrival_ns": 99102766083124,
+      "prefix_end_ns": 99102779725581,
+      "activation_bytes": 1605632,
+      "send_end_ns": 99102785294810,
+      "helper_execution_ns": 30795667,
+      "completion_ns": 99102874246503,
+      "elapsed_ms": 108.163379,
+      "logits_close": true,
+      "top1_agrees": true,
+      "reference_top1": [
+        21
+      ],
+      "actual_top1": [
+        21
+      ],
+      "max_abs_error": 1.430511474609375e-06
+    },
+    {
+      "request_id": "2-layer2",
+      "split": "layer2",
+      "seed": 2,
+      "arrival_ns": 99102927693168,
+      "prefix_end_ns": 99102942015515,
+      "activation_bytes": 1605632,
+      "send_end_ns": 99102951786290,
+      "helper_execution_ns": 27222333,
+      "completion_ns": 99103037089570,
+      "elapsed_ms": 109.396402,
+      "logits_close": true,
+      "top1_agrees": true,
+      "reference_top1": [
+        21
+      ],
+      "actual_top1": [
+        21
+      ],
+      "max_abs_error": 1.0728836059570312e-06
+    }
+  ],
+  "clock": "source perf_counter_ns; helper reports durations only",
+  "helper_environment": {
+    "python": "3.12.15 (main, Oct 14 2026, 00:55:37) [Clang 23.1.3 ]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "hostname": "MacBook-Pro-3.local",
+    "machine": "arm64",
+    "torch": "2.9.1",
+    "torchvision": "0.24.1",
+    "device": "mps",
+    "cuda_runtime": null,
+    "cuda_available": false,
+    "mps_available": true,
+    "mps_fallback_env": "unset",
+    "cuda_device": null,
+    "threads": 1,
+    "precision": "float32",
+    "l4t": null,
+    "git_revision": "ce333ae9cef39a603ca46012cdcb347bba890545",
+    "git_dirty": false
+  },
+  "passed": true
+}
