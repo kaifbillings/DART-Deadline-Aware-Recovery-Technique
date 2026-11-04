@@ -14,7 +14,7 @@ from dart.settings import implementation_hash
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--profile', required=True)
-p.add_argument('--validation', required=True)
+p.add_argument('--validation', required=True, nargs='+')
 p.add_argument('--output', required=True)
 a = p.parse_args()
 if Path(a.output).exists():
@@ -22,7 +22,7 @@ if Path(a.output).exists():
 profile = json.loads(Path(a.profile).read_text())
 assert profile['implementation_sha256'] == implementation_hash()
 contexts = []
-for path in sorted(Path(a.validation).glob('*.json')):
+for path in sorted(p for directory in a.validation for p in Path(directory).glob('*.json')):
     report = json.loads(path.read_text())
     if 'records' not in report or not report.get('dispatch_schedule'):
         continue
@@ -40,9 +40,9 @@ for path in sorted(Path(a.validation).glob('*.json')):
                 dispatches[record['request_id'], stage] = attempt['dispatched']
     scheduling = [1000*(dispatches[s['request_id'], s['stage']]-s['decision_time'])
                   for s in report['dispatch_schedule']]
-    contexts.append(dict(name=path.stem, evidence_sha256=file_hash(path),
+    contexts.append(dict(name=path.parent.name+'/'+path.stem, recovery_dispatch=report['configuration'].get('recovery_dispatch', 'eager'), evidence_sha256=file_hash(path),
         admission=stats(admissions), scheduling=stats(scheduling)))
-assert len(contexts) == 8, 'Expected four recovering policies in two conditions'
+assert len(contexts) == 8*len(a.validation), 'Expected four recovering policies in two conditions per validation directory'
 profile['controller_overhead_ms'] = (profile['local_dispatch']['p99_ms']
     + max(c['admission']['p99_ms'] for c in contexts)
     + max(c['scheduling']['p99_ms'] for c in contexts))

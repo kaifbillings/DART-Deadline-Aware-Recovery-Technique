@@ -25,6 +25,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--host', required=True)
 p.add_argument('--profile', required=True)
 p.add_argument('--output', required=True)
+p.add_argument('--recovery-dispatch', choices=['eager', 'reserved'], default='eager')
 p.add_argument('--controller-only', action='store_true', help='Reuse prior network validation; run only controller diagnostics')
 a = p.parse_args()
 out = Path(a.output)
@@ -68,7 +69,7 @@ for split in (() if a.controller_only else ('layer2', 'layer3')):
     print(f'Network {split}: {len(samples)} predictions agree', flush=True)
 
 base = json.loads(Path('configs/studies/admission-v6/screen.json').read_text())['base_parameters']
-base.update(admission_scheduling='per_request', purpose='development', host=a.host, port=50051,
+base.update(admission_scheduling='per_request', recovery_dispatch=a.recovery_dispatch, purpose='development', host=a.host, port=50051,
     overhead_ms=profile.get('controller_overhead_ms', profile['local_dispatch']['p99_ms']), guard_ms=1+profile['event_loop_lag']['p99_ms'],
     rate=25, duration=2, deadline_ms=500, seed=7100, arrivals='fixed', image=None, label=None)
 costs = load_costs(a.profile, model, 'layer2')
