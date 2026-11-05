@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "configs/studies/final-v1/protocol.json": "079cf8a093999da8614d260c0a52c155de888eae955c35a76414efa28b794983",
+    "scripts/run_final_v1.py": "806dad186a66908d0f45d8291a71bc130c9feb60b9775c5aae33e9662281046d",
+    "scripts/summarize_final_v1.py": "3cc1fe7bb08b627872ab921d461c352d29e348d1d80253c440dc628ef8635ec2",
+    "docs/FINAL_EVALUATION_V1.md": "16e36f1d99a002339b320ac4739883bbe0055cfe8b773ffea9d28cacea04a375"
+  },
+  "archive_sha256": "120ef69b5ecea70fe22931df91f6b40edcd5567442288f4cce7355f56b6bea5e",
+  "hardware_trials": 12,
+  "submissions": 7200,
+  "peaks": [
+    7,
+    5,
+    9633792
+  ],
+  "requested_holds_on_remote_attempts": {
+    "9471-reply_stall-adaptive-reserved": 34,
+    "9471-reply_stall-dart-eager": 35,
+    "9471-reply_stall-dart-reserved": 35
+  },
+  "release_guard_rejected": true,
+  "phase_negative_controls_passed": true,
+  "held_out_images_used": 0
+}
