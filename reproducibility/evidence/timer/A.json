@@ -1,0 +1,3332 @@
+[
+  {
+    "seed": 9711,
+    "condition": "stall-short",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.428096583113074,
+      "p95_ms": 33.989079990715254
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 31.428096583113074,
+        "p95_ms": 33.989079990715254
+      }
+    },
+    "source_ms": 30.660279748165824,
+    "work": {
+      "source_execution_ms": 18396.167848899495,
+      "source_execution_ms_per_submission": 30.660279748165824,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18396.167848899495,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.36601638712454576,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-short",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 119.05856456723996,
+      "p95_ms": 311.81717991130427
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 119.05856456723996,
+        "p95_ms": 311.81717991130427
+      }
+    },
+    "source_ms": 28.400591850901645,
+    "work": {
+      "source_execution_ms": 17040.355110540986,
+      "source_execution_ms_per_submission": 28.400591850901645,
+      "prefix_execution_ms": 6053.053795156302,
+      "local_execution_ms": 10987.301315384684,
+      "executed_local_continuations": 48,
+      "admission_full_executions": 305,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 6,
+      "nonwinning_continuation_ms": 16.79707202129066,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 7361.584795999998,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 473661440,
+      "local_queue_wait_p95_ms": 38.08547494845697,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 248,
+    "service_pass": true,
+    "source_delta_vs_local": -2.259687897264179,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-short",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 599,
+      "rejected": 1,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 0.9983333333333333,
+      "J": 0.8016666666666666,
+      "accuracy_among_completed": 0.8030050083472454,
+      "p50_ms": 134.6685320895631,
+      "p95_ms": 298.15753168368246
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 599,
+        "rejected": 1,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 0.9983333333333333,
+        "J": 0.8016666666666666,
+        "accuracy_among_completed": 0.8030050083472454,
+        "p50_ms": 134.6685320895631,
+        "p95_ms": 298.15753168368246
+      }
+    },
+    "source_ms": 29.99816728964409,
+    "work": {
+      "source_execution_ms": 17998.900373786455,
+      "source_execution_ms_per_submission": 29.99816728964409,
+      "prefix_execution_ms": 6491.529555816669,
+      "local_execution_ms": 11507.370817969786,
+      "executed_local_continuations": 45,
+      "admission_full_executions": 304,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 2,
+      "nonwinning_continuation_ms": 38.464987999759614,
+      "cancelled_local_jobs": 2,
+      "observed_helper_compute_ms": 7268.565330000001,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 473661440,
+      "local_queue_wait_p95_ms": 75.9107580481214,
+      "timely_completions_per_arrival_second": 24.958333333333332,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 252,
+    "service_pass": false,
+    "source_delta_vs_local": -0.6621124585217331,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-short",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 104.71794058685191,
+      "p95_ms": 348.8791089694132
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 104.71794058685191,
+        "p95_ms": 348.8791089694132
+      }
+    },
+    "source_ms": 29.996306447913714,
+    "work": {
+      "source_execution_ms": 17997.78386874823,
+      "source_execution_ms_per_submission": 29.996306447913714,
+      "prefix_execution_ms": 5944.690055854153,
+      "local_execution_ms": 12053.093812894076,
+      "executed_local_continuations": 47,
+      "admission_full_executions": 318,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 6,
+      "nonwinning_continuation_ms": 148.90380899305455,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 7062.440414999997,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 452788224,
+      "local_queue_wait_p95_ms": 60.08270079037174,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 238,
+    "service_pass": true,
+    "source_delta_vs_local": -0.6639733002521098,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-long",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 68.04691208526492,
+      "p95_ms": 266.52805368357804
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 163.43092208262533,
+        "p95_ms": 284.4208326467196
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.82,
+        "accuracy_among_completed": 0.82,
+        "p50_ms": 32.77009408338927,
+        "p95_ms": 35.98438802291639
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.812,
+        "accuracy_among_completed": 0.812,
+        "p50_ms": 168.11109909031074,
+        "p95_ms": 264.77505873190233
+      }
+    },
+    "source_ms": 29.539661125163548,
+    "work": {
+      "source_execution_ms": 17723.79667509813,
+      "source_execution_ms_per_submission": 29.539661125163548,
+      "prefix_execution_ms": 5867.115577915683,
+      "local_execution_ms": 11856.681097182445,
+      "executed_local_continuations": 20,
+      "admission_full_executions": 323,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 12,
+      "nonwinning_continuation_ms": 41.60540399607271,
+      "cancelled_local_jobs": 4,
+      "observed_helper_compute_ms": 6665.865050999999,
+      "unknown_helper_attempts": 6,
+      "attempted_activation_payload_bytes": 441548800,
+      "local_queue_wait_p95_ms": 38.06210365146398,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "196",
+          "197",
+          "198"
+        ],
+        "recovered": [
+          "196",
+          "197",
+          "198"
+        ],
+        "first_fresh_ms": 311.92374700913206
+      }
+    ],
+    "remote_wins": 259,
+    "service_pass": true,
+    "source_delta_vs_local": -1.1914559025899507,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-long",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.42441106319893,
+      "p95_ms": 33.50597298122011
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 31.087850060430355,
+        "p95_ms": 33.39001321292017
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.82,
+        "accuracy_among_completed": 0.82,
+        "p50_ms": 31.351087571238168,
+        "p95_ms": 32.86304506909801
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.812,
+        "accuracy_among_completed": 0.812,
+        "p50_ms": 31.68626705883071,
+        "p95_ms": 33.79425771709066
+      }
+    },
+    "source_ms": 30.7311170277535,
+    "work": {
+      "source_execution_ms": 18438.6702166521,
+      "source_execution_ms_per_submission": 30.7311170277535,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18438.6702166521,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.28573198214871803,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      }
+    ],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-long",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 63.177219082717784,
+      "p95_ms": 269.04721752653126
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 169.35187207127456,
+        "p95_ms": 276.77106663031736
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.82,
+        "accuracy_among_completed": 0.82,
+        "p50_ms": 32.1439820836531,
+        "p95_ms": 34.33520517719444
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.812,
+        "accuracy_among_completed": 0.812,
+        "p50_ms": 164.3529590801336,
+        "p95_ms": 278.5351771264686
+      }
+    },
+    "source_ms": 29.57499997059737,
+    "work": {
+      "source_execution_ms": 17744.999982358422,
+      "source_execution_ms_per_submission": 29.57499997059737,
+      "prefix_execution_ms": 5870.569758495549,
+      "local_execution_ms": 11874.430223862873,
+      "executed_local_continuations": 12,
+      "admission_full_executions": 325,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 6,
+      "nonwinning_continuation_ms": 35.639076988445595,
+      "cancelled_local_jobs": 7,
+      "observed_helper_compute_ms": 6726.231049,
+      "unknown_helper_attempts": 5,
+      "attempted_activation_payload_bytes": 439943168,
+      "local_queue_wait_p95_ms": 23.569889762438834,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "198"
+        ],
+        "recovered": [
+          "198"
+        ],
+        "first_fresh_ms": 306.20467200060375
+      }
+    ],
+    "remote_wins": 265,
+    "service_pass": true,
+    "source_delta_vs_local": -1.156117057156127,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-long",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 69.02779107622337,
+      "p95_ms": 237.91482466331215
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 164.52660057984758,
+        "p95_ms": 273.47866354102734
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.82,
+        "accuracy_among_completed": 0.82,
+        "p50_ms": 32.4171710817609,
+        "p95_ms": 35.5110408141627
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.812,
+        "accuracy_among_completed": 0.812,
+        "p50_ms": 173.8854685681872,
+        "p95_ms": 238.60439416457663
+      }
+    },
+    "source_ms": 29.12832872539487,
+    "work": {
+      "source_execution_ms": 17476.997235236922,
+      "source_execution_ms_per_submission": 29.12832872539487,
+      "prefix_execution_ms": 6221.813418873353,
+      "local_execution_ms": 11255.18381636357,
+      "executed_local_continuations": 10,
+      "admission_full_executions": 310,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 5,
+      "nonwinning_continuation_ms": 72.56435899762437,
+      "cancelled_local_jobs": 5,
+      "observed_helper_compute_ms": 6899.972874999999,
+      "unknown_helper_attempts": 5,
+      "attempted_activation_payload_bytes": 465633280,
+      "local_queue_wait_p95_ms": 21.772332448745146,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "195",
+          "196",
+          "197",
+          "198"
+        ],
+        "recovered": [
+          "195",
+          "196",
+          "197",
+          "198"
+        ],
+        "first_fresh_ms": 302.69224697258323
+      }
+    ],
+    "remote_wins": 282,
+    "service_pass": true,
+    "source_delta_vs_local": -1.6027883023586291,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "healthy",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 169.1805415757699,
+      "p95_ms": 272.28193117334735
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 169.1805415757699,
+        "p95_ms": 272.28193117334735
+      }
+    },
+    "source_ms": 28.48076897324063,
+    "work": {
+      "source_execution_ms": 17088.461383944377,
+      "source_execution_ms_per_submission": 28.48076897324063,
+      "prefix_execution_ms": 7985.635308083147,
+      "local_execution_ms": 9102.82607586123,
+      "executed_local_continuations": 7,
+      "admission_full_executions": 228,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 7,
+      "nonwinning_continuation_ms": 161.59667301690206,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 9261.201786000005,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 597295104,
+      "local_queue_wait_p95_ms": 26.893301203381263,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 369,
+    "service_pass": true,
+    "source_delta_vs_local": -2.199513224622933,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "healthy",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.407101574586704,
+      "p95_ms": 33.63720658235252
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 31.407101574586704,
+        "p95_ms": 33.63720658235252
+      }
+    },
+    "source_ms": 30.680282197863562,
+    "work": {
+      "source_execution_ms": 18408.169318718137,
+      "source_execution_ms_per_submission": 30.680282197863562,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18408.169318718137,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.38612766948062915,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "healthy",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 170.13221557135694,
+      "p95_ms": 267.80974307912396
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 170.13221557135694,
+        "p95_ms": 267.80974307912396
+      }
+    },
+    "source_ms": 28.735972371747874,
+    "work": {
+      "source_execution_ms": 17241.583423048723,
+      "source_execution_ms_per_submission": 28.735972371747874,
+      "prefix_execution_ms": 7592.451368953334,
+      "local_execution_ms": 9649.13205409539,
+      "executed_local_continuations": 9,
+      "admission_full_executions": 239,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 9,
+      "nonwinning_continuation_ms": 65.17288798931986,
+      "cancelled_local_jobs": 5,
+      "observed_helper_compute_ms": 9016.145664000007,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 579633152,
+      "local_queue_wait_p95_ms": 29.781939799431726,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 355,
+    "service_pass": true,
+    "source_delta_vs_local": -1.9443098261156884,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "healthy",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 172.2934115823591,
+      "p95_ms": 259.8790395146352
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 172.2934115823591,
+        "p95_ms": 259.8790395146352
+      }
+    },
+    "source_ms": 28.519258603046183,
+    "work": {
+      "source_execution_ms": 17111.55516182771,
+      "source_execution_ms_per_submission": 28.519258603046183,
+      "prefix_execution_ms": 8074.819331814069,
+      "local_execution_ms": 9036.73583001364,
+      "executed_local_continuations": 3,
+      "admission_full_executions": 223,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 3,
+      "nonwinning_continuation_ms": 61.32931003230624,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 9239.044867,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 605323264,
+      "local_queue_wait_p95_ms": 26.390594991971735,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 377,
+    "service_pass": true,
+    "source_delta_vs_local": -2.1610235948173795,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-short",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.196592579362914,
+      "p95_ms": 33.532098289288115
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 30.438602072536014,
+        "p95_ms": 32.92759601463331
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.72,
+        "accuracy_among_completed": 0.72,
+        "p50_ms": 30.598111072322354,
+        "p95_ms": 32.67022203654051
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 31.139866579906084,
+        "p95_ms": 33.50425633834675
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 30.84995358949527,
+        "p95_ms": 33.08768168644747
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.75,
+        "accuracy_among_completed": 0.75,
+        "p50_ms": 31.496129086008295,
+        "p95_ms": 33.21045433403924
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 31.640560089726932,
+        "p95_ms": 33.252014374011196
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8666666666666667,
+        "accuracy_among_completed": 0.8666666666666667,
+        "p50_ms": 31.842087584664114,
+        "p95_ms": 33.9715258218348
+      }
+    },
+    "source_ms": 30.408348355122143,
+    "work": {
+      "source_execution_ms": 18245.009013073286,
+      "source_execution_ms_per_submission": 30.408348355122143,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18245.009013073286,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.39669085963396344,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      }
+    ],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-short",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 67.54588159674313,
+      "p95_ms": 238.4302273974754
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 160.75834909861442,
+        "p95_ms": 233.0048711708514
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.72,
+        "accuracy_among_completed": 0.72,
+        "p50_ms": 32.1411250915844,
+        "p95_ms": 95.56331588682947
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 168.75120508484542,
+        "p95_ms": 238.68396522011608
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 32.328187095117755,
+        "p95_ms": 47.6912786485627
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.75,
+        "accuracy_among_completed": 0.75,
+        "p50_ms": 148.74452508229297,
+        "p95_ms": 262.97132457839325
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 32.74425359268207,
+        "p95_ms": 103.21784934640162
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8666666666666667,
+        "accuracy_among_completed": 0.8666666666666667,
+        "p50_ms": 172.89304958831053,
+        "p95_ms": 258.24375040683657
+      }
+    },
+    "source_ms": 29.25059871398844,
+    "work": {
+      "source_execution_ms": 17550.359228393063,
+      "source_execution_ms_per_submission": 29.25059871398844,
+      "prefix_execution_ms": 6027.778493240476,
+      "local_execution_ms": 11522.580735152587,
+      "executed_local_continuations": 27,
+      "admission_full_executions": 308,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 2,
+      "nonwinning_continuation_ms": 123.16011497750878,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 6596.573792999994,
+      "unknown_helper_attempts": 21,
+      "attempted_activation_payload_bytes": 462422016,
+      "local_queue_wait_p95_ms": 33.43241379479838,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "96",
+          "97",
+          "98"
+        ],
+        "recovered": [
+          "96",
+          "97",
+          "98"
+        ],
+        "first_fresh_ms": 311.229037004523
+      },
+      {
+        "interrupted": [
+          "248"
+        ],
+        "recovered": [
+          "248"
+        ],
+        "first_fresh_ms": 494.64895398705266
+      },
+      {
+        "interrupted": [
+          "396",
+          "397",
+          "398"
+        ],
+        "recovered": [
+          "396",
+          "397",
+          "398"
+        ],
+        "first_fresh_ms": 260.82696800585836
+      }
+    ],
+    "remote_wins": 267,
+    "service_pass": true,
+    "source_delta_vs_local": -1.1577496411337052,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-short",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 66.37931008299347,
+      "p95_ms": 262.59444647148484
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 158.69423959520645,
+        "p95_ms": 296.3768958230503
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.72,
+        "accuracy_among_completed": 0.72,
+        "p50_ms": 32.11928709060885,
+        "p95_ms": 76.11761983862375
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 154.20068208186422,
+        "p95_ms": 275.39685673400527
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 32.51232657930814,
+        "p95_ms": 36.067030383856036
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.75,
+        "accuracy_among_completed": 0.75,
+        "p50_ms": 161.55769910255913,
+        "p95_ms": 235.02540249028243
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 32.57556307653431,
+        "p95_ms": 96.45122282818188
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8666666666666667,
+        "accuracy_among_completed": 0.8666666666666667,
+        "p50_ms": 171.6308310860768,
+        "p95_ms": 270.0335122310207
+      }
+    },
+    "source_ms": 29.214251404579652,
+    "work": {
+      "source_execution_ms": 17528.55084274779,
+      "source_execution_ms_per_submission": 29.214251404579652,
+      "prefix_execution_ms": 5757.933162880363,
+      "local_execution_ms": 11770.617679867428,
+      "executed_local_continuations": 25,
+      "admission_full_executions": 323,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 9,
+      "nonwinning_continuation_ms": 99.65088096214458,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 6430.683502000001,
+      "unknown_helper_attempts": 12,
+      "attempted_activation_payload_bytes": 438337536,
+      "local_queue_wait_p95_ms": 33.2995979930274,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "96",
+          "97",
+          "98"
+        ],
+        "recovered": [
+          "96",
+          "97",
+          "98"
+        ],
+        "first_fresh_ms": 386.13148700096644
+      },
+      {
+        "interrupted": [
+          "243"
+        ],
+        "recovered": [
+          "243"
+        ],
+        "first_fresh_ms": 226.32649500155821
+      },
+      {
+        "interrupted": [
+          "396",
+          "397",
+          "398"
+        ],
+        "recovered": [
+          "396",
+          "397",
+          "398"
+        ],
+        "first_fresh_ms": 408.04255998227745
+      }
+    ],
+    "remote_wins": 257,
+    "service_pass": true,
+    "source_delta_vs_local": -1.194096950542491,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "disconnect-short",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 70.22196106845513,
+      "p95_ms": 250.7804643886628
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 168.85465307859704,
+        "p95_ms": 255.29730407142776
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.72,
+        "accuracy_among_completed": 0.72,
+        "p50_ms": 32.63603808591142,
+        "p95_ms": 103.09745378181101
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 167.53037707530893,
+        "p95_ms": 285.8808242672239
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 32.285902576404624,
+        "p95_ms": 94.41863104875661
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.75,
+        "accuracy_among_completed": 0.75,
+        "p50_ms": 164.94392059394158,
+        "p95_ms": 236.77476659504464
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.78,
+        "accuracy_among_completed": 0.78,
+        "p50_ms": 32.89459858206101,
+        "p95_ms": 35.17093608097639
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8666666666666667,
+        "accuracy_among_completed": 0.8666666666666667,
+        "p50_ms": 174.95746308122762,
+        "p95_ms": 232.23171053250547
+      }
+    },
+    "source_ms": 29.141719508964645,
+    "work": {
+      "source_execution_ms": 17485.031705378788,
+      "source_execution_ms_per_submission": 29.141719508964645,
+      "prefix_execution_ms": 6018.4784320008475,
+      "local_execution_ms": 11466.55327337794,
+      "executed_local_continuations": 18,
+      "admission_full_executions": 317,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 6,
+      "nonwinning_continuation_ms": 19.114613998681307,
+      "cancelled_local_jobs": 2,
+      "observed_helper_compute_ms": 6692.142462999999,
+      "unknown_helper_attempts": 11,
+      "attempted_activation_payload_bytes": 452788224,
+      "local_queue_wait_p95_ms": 34.99492854898555,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "94",
+          "95",
+          "96",
+          "97",
+          "98"
+        ],
+        "recovered": [
+          "94",
+          "95",
+          "96",
+          "97",
+          "98"
+        ],
+        "first_fresh_ms": 312.54377102595754
+      },
+      {
+        "interrupted": [
+          "245",
+          "246",
+          "247",
+          "248"
+        ],
+        "recovered": [
+          "245",
+          "246",
+          "247",
+          "248"
+        ],
+        "first_fresh_ms": 426.3866209948901
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": 263.37652700021863
+      }
+    ],
+    "remote_wins": 266,
+    "service_pass": true,
+    "source_delta_vs_local": -1.2666288461574986,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-long",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 137.47811858775094,
+      "p95_ms": 314.4562804547604
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 137.47811858775094,
+        "p95_ms": 314.4562804547604
+      }
+    },
+    "source_ms": 29.06144386831632,
+    "work": {
+      "source_execution_ms": 17436.866320989793,
+      "source_execution_ms_per_submission": 29.06144386831632,
+      "prefix_execution_ms": 6483.897650061408,
+      "local_execution_ms": 10952.968670928385,
+      "executed_local_continuations": 40,
+      "admission_full_executions": 289,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 5,
+      "nonwinning_continuation_ms": 58.323968027252704,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 7602.537212000006,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 499351552,
+      "local_queue_wait_p95_ms": 61.90952215983992,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 274,
+    "service_pass": true,
+    "source_delta_vs_local": -1.088250162477685,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-long",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 599,
+      "rejected": 1,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 0.9983333333333333,
+      "J": 0.8016666666666666,
+      "accuracy_among_completed": 0.8030050083472454,
+      "p50_ms": 145.30609908979386,
+      "p95_ms": 343.20269218878826
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 599,
+        "rejected": 1,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 0.9983333333333333,
+        "J": 0.8016666666666666,
+        "accuracy_among_completed": 0.8030050083472454,
+        "p50_ms": 145.30609908979386,
+        "p95_ms": 343.20269218878826
+      }
+    },
+    "source_ms": 29.293672711743664,
+    "work": {
+      "source_execution_ms": 17576.203627046198,
+      "source_execution_ms_per_submission": 29.293672711743664,
+      "prefix_execution_ms": 6834.090224001557,
+      "local_execution_ms": 10742.113403044641,
+      "executed_local_continuations": 39,
+      "admission_full_executions": 281,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 2,
+      "nonwinning_continuation_ms": 110.02021899912506,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 7656.571122999997,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 510590976,
+      "local_queue_wait_p95_ms": 62.929024192271754,
+      "timely_completions_per_arrival_second": 24.958333333333332,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 281,
+    "service_pass": false,
+    "source_delta_vs_local": -0.8560213190503418,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-long",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.008215082692914,
+      "p95_ms": 33.54459281836171
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 31.008215082692914,
+        "p95_ms": 33.54459281836171
+      }
+    },
+    "source_ms": 30.149694030794006,
+    "work": {
+      "source_execution_ms": 18089.816418476403,
+      "source_execution_ms_per_submission": 30.149694030794006,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18089.816418476403,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.39390739257214585,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9711,
+    "condition": "stall-long",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 145.38679458200932,
+      "p95_ms": 283.45447373721976
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8033333333333333,
+        "accuracy_among_completed": 0.8033333333333333,
+        "p50_ms": 145.38679458200932,
+        "p95_ms": 283.45447373721976
+      }
+    },
+    "source_ms": 28.967669942891614,
+    "work": {
+      "source_execution_ms": 17380.601965734968,
+      "source_execution_ms_per_submission": 28.967669942891614,
+      "prefix_execution_ms": 6705.991486844141,
+      "local_execution_ms": 10674.610478890827,
+      "executed_local_continuations": 37,
+      "admission_full_executions": 282,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 1,
+      "nonwinning_continuation_ms": 20.634690998122096,
+      "cancelled_local_jobs": 2,
+      "observed_helper_compute_ms": 7775.170661000005,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 510590976,
+      "local_queue_wait_p95_ms": 62.26086319657035,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 282,
+    "service_pass": true,
+    "source_delta_vs_local": -1.1820240879023913,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-long",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 152.16613680240698,
+      "p95_ms": 338.43929635622766
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 152.16613680240698,
+        "p95_ms": 338.43929635622766
+      }
+    },
+    "source_ms": 29.65198904144927,
+    "work": {
+      "source_execution_ms": 17791.19342486956,
+      "source_execution_ms_per_submission": 29.65198904144927,
+      "prefix_execution_ms": 6913.7397768499795,
+      "local_execution_ms": 10877.453648019582,
+      "executed_local_continuations": 41,
+      "admission_full_executions": 280,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 2,
+      "nonwinning_continuation_ms": 86.14772299188189,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 7831.4252,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 513802240,
+      "local_queue_wait_p95_ms": 65.1811859861482,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 281,
+    "service_pass": true,
+    "source_delta_vs_local": -1.0835095785538833,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-long",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 599,
+      "rejected": 1,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 0.9983333333333333,
+      "J": 0.7983333333333333,
+      "accuracy_among_completed": 0.7996661101836394,
+      "p50_ms": 151.4112982840743,
+      "p95_ms": 284.5042334025493
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 599,
+        "rejected": 1,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 0.9983333333333333,
+        "J": 0.7983333333333333,
+        "accuracy_among_completed": 0.7996661101836394,
+        "p50_ms": 151.4112982840743,
+        "p95_ms": 284.5042334025493
+      }
+    },
+    "source_ms": 29.2268842633833,
+    "work": {
+      "source_execution_ms": 17536.13055802998,
+      "source_execution_ms_per_submission": 29.2268842633833,
+      "prefix_execution_ms": 6810.021567711374,
+      "local_execution_ms": 10726.108990318608,
+      "executed_local_continuations": 36,
+      "admission_full_executions": 279,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 1,
+      "nonwinning_continuation_ms": 16.583858989179134,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 7725.334538000001,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 513802240,
+      "local_queue_wait_p95_ms": 64.74426810455039,
+      "timely_completions_per_arrival_second": 24.958333333333332,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 285,
+    "service_pass": false,
+    "source_delta_vs_local": -1.5086143566198515,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-long",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 31.474603776587173,
+      "p95_ms": 33.630174878635444
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 31.474603776587173,
+        "p95_ms": 33.630174878635444
+      }
+    },
+    "source_ms": 30.735498620003153,
+    "work": {
+      "source_execution_ms": 18441.29917200189,
+      "source_execution_ms_per_submission": 30.735498620003153,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18441.29917200189,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.2903146101743912,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-long",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 141.01364079397172,
+      "p95_ms": 316.8173020676477
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 141.01364079397172,
+        "p95_ms": 316.8173020676477
+      }
+    },
+    "source_ms": 29.337196939935286,
+    "work": {
+      "source_execution_ms": 17602.318163961172,
+      "source_execution_ms_per_submission": 29.337196939935286,
+      "prefix_execution_ms": 6670.882502949098,
+      "local_execution_ms": 10931.435661012074,
+      "executed_local_continuations": 42,
+      "admission_full_executions": 286,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 3,
+      "nonwinning_continuation_ms": 17.52602300257422,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 7832.942034999999,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 504168448,
+      "local_queue_wait_p95_ms": 58.83268778998164,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 273,
+    "service_pass": true,
+    "source_delta_vs_local": -1.398301680067867,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "healthy",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 31.316999811679125,
+      "p95_ms": 33.68096155609237
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 31.316999811679125,
+        "p95_ms": 33.68096155609237
+      }
+    },
+    "source_ms": 30.66862965589583,
+    "work": {
+      "source_execution_ms": 18401.1777935375,
+      "source_execution_ms_per_submission": 30.66862965589583,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18401.1777935375,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.39105298055801524,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9712,
+    "condition": "healthy",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 171.65146929619368,
+      "p95_ms": 262.0303308387519
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 171.65146929619368,
+        "p95_ms": 262.0303308387519
+      }
+    },
+    "source_ms": 28.25967529924431,
+    "work": {
+      "source_execution_ms": 16955.805179546587,
+      "source_execution_ms_per_submission": 28.25967529924431,
+      "prefix_execution_ms": 8117.657059658086,
+      "local_execution_ms": 8838.148119888501,
+      "executed_local_continuations": 5,
+      "admission_full_executions": 220,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 5,
+      "nonwinning_continuation_ms": 75.97397000063211,
+      "cancelled_local_jobs": 7,
+      "observed_helper_compute_ms": 9236.790545000003,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 610140160,
+      "local_queue_wait_p95_ms": 22.46660501696168,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 378,
+    "service_pass": true,
+    "source_delta_vs_local": -2.4089543566515204,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "healthy",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 169.19101629173383,
+      "p95_ms": 256.6220151493326
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 169.19101629173383,
+        "p95_ms": 256.6220151493326
+      }
+    },
+    "source_ms": 28.492083551633794,
+    "work": {
+      "source_execution_ms": 17095.250130980276,
+      "source_execution_ms_per_submission": 28.492083551633794,
+      "prefix_execution_ms": 8020.823201048188,
+      "local_execution_ms": 9074.426929932088,
+      "executed_local_continuations": 3,
+      "admission_full_executions": 227,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 3,
+      "nonwinning_continuation_ms": 94.23509798943996,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 9044.957466,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 598900736,
+      "local_queue_wait_p95_ms": 21.827177199884314,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 372,
+    "service_pass": true,
+    "source_delta_vs_local": -2.1765461042620373,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "healthy",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 171.23716429341584,
+      "p95_ms": 245.9415128454565
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 171.23716429341584,
+        "p95_ms": 245.9415128454565
+      }
+    },
+    "source_ms": 28.29702155572401,
+    "work": {
+      "source_execution_ms": 16978.212933434406,
+      "source_execution_ms_per_submission": 28.29702155572401,
+      "prefix_execution_ms": 8436.86581865768,
+      "local_execution_ms": 8541.347114776727,
+      "executed_local_continuations": 4,
+      "admission_full_executions": 211,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 4,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 9552.941467999988,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 624590848,
+      "local_queue_wait_p95_ms": 24.269883146916992,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 385,
+    "service_pass": true,
+    "source_delta_vs_local": -2.3716081001718194,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-long",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 62.946382313384674,
+      "p95_ms": 252.6925135694909
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.85,
+        "accuracy_among_completed": 0.85,
+        "p50_ms": 170.12209781387355,
+        "p95_ms": 245.95772303291588
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.7466666666666667,
+        "accuracy_among_completed": 0.7466666666666667,
+        "p50_ms": 32.74731679994147,
+        "p95_ms": 35.402912851714056
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.792,
+        "accuracy_among_completed": 0.792,
+        "p50_ms": 165.60678630776238,
+        "p95_ms": 268.3976890592021
+      }
+    },
+    "source_ms": 29.39117066945376,
+    "work": {
+      "source_execution_ms": 17634.702401672257,
+      "source_execution_ms_per_submission": 29.39117066945376,
+      "prefix_execution_ms": 6021.893267316045,
+      "local_execution_ms": 11612.809134356212,
+      "executed_local_continuations": 7,
+      "admission_full_executions": 320,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 3,
+      "nonwinning_continuation_ms": 116.55900604091585,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 6801.302999000001,
+      "unknown_helper_attempts": 3,
+      "attempted_activation_payload_bytes": 447971328,
+      "local_queue_wait_p95_ms": 21.82422298938032,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "196",
+          "197",
+          "198"
+        ],
+        "recovered": [
+          "196",
+          "197",
+          "198"
+        ],
+        "first_fresh_ms": 384.91829799022526
+      }
+    ],
+    "remote_wins": 276,
+    "service_pass": true,
+    "source_delta_vs_local": -1.4438862139165103,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-long",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 31.57432329317089,
+      "p95_ms": 33.82969905505888
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.85,
+        "accuracy_among_completed": 0.85,
+        "p50_ms": 31.214409304084256,
+        "p95_ms": 33.6395800448372
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.7466666666666667,
+        "accuracy_among_completed": 0.7466666666666667,
+        "p50_ms": 31.494889786699787,
+        "p95_ms": 33.64409724163124
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.792,
+        "accuracy_among_completed": 0.792,
+        "p50_ms": 31.780047793290578,
+        "p95_ms": 34.32179704832379
+      }
+    },
+    "source_ms": 30.83505688337027,
+    "work": {
+      "source_execution_ms": 18501.034130022163,
+      "source_execution_ms_per_submission": 30.83505688337027,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18501.034130022163,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.4155144604737866,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      }
+    ],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-long",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 66.19140930706635,
+      "p95_ms": 282.6948983478358
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.85,
+        "accuracy_among_completed": 0.85,
+        "p50_ms": 155.19849832344335,
+        "p95_ms": 306.4969967730575
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.7466666666666667,
+        "accuracy_among_completed": 0.7466666666666667,
+        "p50_ms": 32.59478682593908,
+        "p95_ms": 35.121804753725876
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.792,
+        "accuracy_among_completed": 0.792,
+        "p50_ms": 163.34194430965,
+        "p95_ms": 288.18683135614265
+      }
+    },
+    "source_ms": 29.944067008861264,
+    "work": {
+      "source_execution_ms": 17966.440205316758,
+      "source_execution_ms_per_submission": 29.944067008861264,
+      "prefix_execution_ms": 5270.889064995572,
+      "local_execution_ms": 12695.551140321186,
+      "executed_local_continuations": 18,
+      "admission_full_executions": 345,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 12,
+      "nonwinning_continuation_ms": 117.21050197957084,
+      "cancelled_local_jobs": 10,
+      "observed_helper_compute_ms": 6168.829775000001,
+      "unknown_helper_attempts": 4,
+      "attempted_activation_payload_bytes": 409436160,
+      "local_queue_wait_p95_ms": 36.72160455462287,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "188"
+        ],
+        "recovered": [],
+        "first_fresh_ms": 504.4964300177526
+      }
+    ],
+    "remote_wins": 242,
+    "service_pass": true,
+    "source_delta_vs_local": -0.8909898745090068,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-long",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 66.34707980265375,
+      "p95_ms": 244.13079710502643
+    },
+    "phases": {
+      "0-8": {
+        "submitted": 200,
+        "completed": 200,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.85,
+        "accuracy_among_completed": 0.85,
+        "p50_ms": 173.6902472912334,
+        "p95_ms": 243.33530697185776
+      },
+      "8-14": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.7466666666666667,
+        "accuracy_among_completed": 0.7466666666666667,
+        "p50_ms": 32.56870078621432,
+        "p95_ms": 35.269525613693986
+      },
+      "14-24": {
+        "submitted": 250,
+        "completed": 250,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.792,
+        "accuracy_among_completed": 0.792,
+        "p50_ms": 167.56772578810342,
+        "p95_ms": 259.5309460448334
+      }
+    },
+    "source_ms": 29.199786287839135,
+    "work": {
+      "source_execution_ms": 17519.871772703482,
+      "source_execution_ms_per_submission": 29.199786287839135,
+      "prefix_execution_ms": 6117.066008737311,
+      "local_execution_ms": 11402.805763966171,
+      "executed_local_continuations": 6,
+      "admission_full_executions": 314,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 2,
+      "nonwinning_continuation_ms": 33.56714898836799,
+      "cancelled_local_jobs": 1,
+      "observed_helper_compute_ms": 6775.240916999991,
+      "unknown_helper_attempts": 4,
+      "attempted_activation_payload_bytes": 459210752,
+      "local_queue_wait_p95_ms": 22.90359824837651,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "194",
+          "195"
+        ],
+        "recovered": [
+          "194",
+          "195"
+        ],
+        "first_fresh_ms": 290.426330990158
+      }
+    ],
+    "remote_wins": 282,
+    "service_pass": true,
+    "source_delta_vs_local": -1.6352705955311357,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-short",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 64.08688328519929,
+      "p95_ms": 247.21982325572753
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 167.2554227989167,
+        "p95_ms": 261.9433173080324
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 32.17328978644218,
+        "p95_ms": 77.08445635798847
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 169.22625330334995,
+        "p95_ms": 221.4195268927142
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.74,
+        "accuracy_among_completed": 0.74,
+        "p50_ms": 32.55605680169538,
+        "p95_ms": 70.9498137061018
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.81,
+        "accuracy_among_completed": 0.81,
+        "p50_ms": 159.76701231556945,
+        "p95_ms": 238.77199856215157
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.68,
+        "accuracy_among_completed": 0.68,
+        "p50_ms": 33.35530728509184,
+        "p95_ms": 38.14469700737391
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8133333333333334,
+        "accuracy_among_completed": 0.8133333333333334,
+        "p50_ms": 168.84516830032226,
+        "p95_ms": 255.47186480689558
+      }
+    },
+    "source_ms": 29.349866557992453,
+    "work": {
+      "source_execution_ms": 17609.91993479547,
+      "source_execution_ms_per_submission": 29.349866557992453,
+      "prefix_execution_ms": 6008.084806060651,
+      "local_execution_ms": 11601.83512873482,
+      "executed_local_continuations": 20,
+      "admission_full_executions": 315,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 3,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 2,
+      "observed_helper_compute_ms": 6485.514409000001,
+      "unknown_helper_attempts": 14,
+      "attempted_activation_payload_bytes": 452788224,
+      "local_queue_wait_p95_ms": 24.078170172288075,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "95",
+          "96",
+          "97",
+          "98"
+        ],
+        "recovered": [
+          "95",
+          "96",
+          "97",
+          "98"
+        ],
+        "first_fresh_ms": 332.13080902351066
+      },
+      {
+        "interrupted": [
+          "247",
+          "248"
+        ],
+        "recovered": [
+          "247",
+          "248"
+        ],
+        "first_fresh_ms": 381.0536380042322
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": 284.17352700489573
+      }
+    ],
+    "remote_wins": 265,
+    "service_pass": true,
+    "source_delta_vs_local": -1.3247133724022788,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-short",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 62.616183786303736,
+      "p95_ms": 237.40988982754055
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 165.1409787737066,
+        "p95_ms": 232.03628071787534
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 31.858484784606844,
+        "p95_ms": 92.3825718433363
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 144.30120078031905,
+        "p95_ms": 274.59825549740344
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.74,
+        "accuracy_among_completed": 0.74,
+        "p50_ms": 32.05552478902973,
+        "p95_ms": 35.11983009375399
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.81,
+        "accuracy_among_completed": 0.81,
+        "p50_ms": 165.93223728705198,
+        "p95_ms": 238.47561759321252
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.68,
+        "accuracy_among_completed": 0.68,
+        "p50_ms": 33.17733579024207,
+        "p95_ms": 36.74893223360413
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8133333333333334,
+        "accuracy_among_completed": 0.8133333333333334,
+        "p50_ms": 169.82647578697652,
+        "p95_ms": 238.79177327471552
+      }
+    },
+    "source_ms": 28.93211250906461,
+    "work": {
+      "source_execution_ms": 17359.267505438766,
+      "source_execution_ms_per_submission": 28.93211250906461,
+      "prefix_execution_ms": 5993.295746884542,
+      "local_execution_ms": 11365.971758554224,
+      "executed_local_continuations": 16,
+      "admission_full_executions": 313,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 6569.754701000002,
+      "unknown_helper_attempts": 14,
+      "attempted_activation_payload_bytes": 457605120,
+      "local_queue_wait_p95_ms": 21.09703526366502,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "96",
+          "97",
+          "98"
+        ],
+        "recovered": [
+          "96",
+          "97",
+          "98"
+        ],
+        "first_fresh_ms": 493.6700669932179
+      },
+      {
+        "interrupted": [
+          "249"
+        ],
+        "recovered": [
+          "249"
+        ],
+        "first_fresh_ms": 332.95510697644204
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": 495.49477599794045
+      }
+    ],
+    "remote_wins": 271,
+    "service_pass": true,
+    "source_delta_vs_local": -1.7424674213301223,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-short",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 64.16432581318077,
+      "p95_ms": 243.55642285227077
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 165.37833429174498,
+        "p95_ms": 244.94219950138358
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 32.09703079483006,
+        "p95_ms": 34.358959303062875
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 158.00337729160674,
+        "p95_ms": 270.1284481838229
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.74,
+        "accuracy_among_completed": 0.74,
+        "p50_ms": 32.94893128622789,
+        "p95_ms": 95.0851161862374
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.81,
+        "accuracy_among_completed": 0.81,
+        "p50_ms": 165.98789428826421,
+        "p95_ms": 252.09809675288847
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.68,
+        "accuracy_among_completed": 0.68,
+        "p50_ms": 33.05874679062981,
+        "p95_ms": 48.76224278268633
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8133333333333334,
+        "accuracy_among_completed": 0.8133333333333334,
+        "p50_ms": 170.40340827952605,
+        "p95_ms": 241.64804255997288
+      }
+    },
+    "source_ms": 29.355327178103227,
+    "work": {
+      "source_execution_ms": 17613.196306861937,
+      "source_execution_ms_per_submission": 29.355327178103227,
+      "prefix_execution_ms": 5906.539950083243,
+      "local_execution_ms": 11706.656356778694,
+      "executed_local_continuations": 18,
+      "admission_full_executions": 319,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 5,
+      "nonwinning_continuation_ms": 117.6619479956571,
+      "cancelled_local_jobs": 5,
+      "observed_helper_compute_ms": 6566.901965,
+      "unknown_helper_attempts": 11,
+      "attempted_activation_payload_bytes": 447971328,
+      "local_queue_wait_p95_ms": 25.369169759505866,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [
+          "99"
+        ],
+        "recovered": [
+          "99"
+        ],
+        "first_fresh_ms": 295.16285299905576
+      },
+      {
+        "interrupted": [
+          "246",
+          "247",
+          "248"
+        ],
+        "recovered": [
+          "246",
+          "247",
+          "248"
+        ],
+        "first_fresh_ms": 520.6248500035144
+      },
+      {
+        "interrupted": [
+          "397",
+          "398"
+        ],
+        "recovered": [
+          "397",
+          "398"
+        ],
+        "first_fresh_ms": 296.38198399334215
+      }
+    ],
+    "remote_wins": 266,
+    "service_pass": true,
+    "source_delta_vs_local": -1.3192527522915043,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "disconnect-short",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 31.486499807215296,
+      "p95_ms": 33.69940405100351
+    },
+    "phases": {
+      "0-4": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 30.70055480930023,
+        "p95_ms": 33.82563952327473
+      },
+      "4-6": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.84,
+        "accuracy_among_completed": 0.84,
+        "p50_ms": 31.13958681933582,
+        "p95_ms": 32.919397109071724
+      },
+      "6-10": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 31.077281309990212,
+        "p95_ms": 33.460802816262
+      },
+      "10-12": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.74,
+        "accuracy_among_completed": 0.74,
+        "p50_ms": 31.251528809661977,
+        "p95_ms": 33.35789840930374
+      },
+      "12-16": {
+        "submitted": 100,
+        "completed": 100,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.81,
+        "accuracy_among_completed": 0.81,
+        "p50_ms": 31.720568804303184,
+        "p95_ms": 33.567642272100784
+      },
+      "16-18": {
+        "submitted": 50,
+        "completed": 50,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.68,
+        "accuracy_among_completed": 0.68,
+        "p50_ms": 31.845842313487083,
+        "p95_ms": 33.3756477717543
+      },
+      "18-24": {
+        "submitted": 150,
+        "completed": 150,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8133333333333334,
+        "accuracy_among_completed": 0.8133333333333334,
+        "p50_ms": 31.961617307388224,
+        "p95_ms": 34.18892420013435
+      }
+    },
+    "source_ms": 30.67457993039473,
+    "work": {
+      "source_execution_ms": 18404.74795823684,
+      "source_execution_ms_per_submission": 30.67457993039473,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18404.74795823684,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.35932039609178895,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      },
+      {
+        "interrupted": [],
+        "recovered": [],
+        "first_fresh_ms": null
+      }
+    ],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-short",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 137.21866378909908,
+      "p95_ms": 295.8295491247554
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 137.21866378909908,
+        "p95_ms": 295.8295491247554
+      }
+    },
+    "source_ms": 29.86935447018671,
+    "work": {
+      "source_execution_ms": 17921.612682112027,
+      "source_execution_ms_per_submission": 29.86935447018671,
+      "prefix_execution_ms": 6142.932601185748,
+      "local_execution_ms": 11778.680080926279,
+      "executed_local_continuations": 49,
+      "admission_full_executions": 311,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 7,
+      "nonwinning_continuation_ms": 76.9190940191038,
+      "cancelled_local_jobs": 4,
+      "observed_helper_compute_ms": 7198.919755999999,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 464027648,
+      "local_queue_wait_p95_ms": 85.33896341104993,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 244,
+    "service_pass": true,
+    "source_delta_vs_local": -0.8577337578753941,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-short",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 31.470475805690512,
+      "p95_ms": 33.78133230871754
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 31.470475805690512,
+        "p95_ms": 33.78133230871754
+      }
+    },
+    "source_ms": 30.727088228062104,
+    "work": {
+      "source_execution_ms": 18436.252936837263,
+      "source_execution_ms_per_submission": 30.727088228062104,
+      "prefix_execution_ms": 0,
+      "local_execution_ms": 18436.252936837263,
+      "executed_local_continuations": 0,
+      "admission_full_executions": 0,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 0,
+      "nonwinning_continuation_ms": 0,
+      "cancelled_local_jobs": 0,
+      "observed_helper_compute_ms": 0,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 0,
+      "local_queue_wait_p95_ms": 0.4209144288324751,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 0,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0,
+    "efficiency_pass": false
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-short",
+    "variant": "fixed-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 114.90719481662381,
+      "p95_ms": 323.5274969963939
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 114.90719481662381,
+        "p95_ms": 323.5274969963939
+      }
+    },
+    "source_ms": 29.904648804707296,
+    "work": {
+      "source_execution_ms": 17942.78928282438,
+      "source_execution_ms_per_submission": 29.904648804707296,
+      "prefix_execution_ms": 5881.023988447851,
+      "local_execution_ms": 12061.765294376528,
+      "executed_local_continuations": 54,
+      "admission_full_executions": 320,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 11,
+      "nonwinning_continuation_ms": 118.32464407780208,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 6895.495919000003,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 449576960,
+      "local_queue_wait_p95_ms": 75.22011537803338,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 232,
+    "service_pass": true,
+    "source_delta_vs_local": -0.8224394233548082,
+    "efficiency_pass": true
+  },
+  {
+    "seed": 9712,
+    "condition": "stall-short",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8,
+      "accuracy_among_completed": 0.8,
+      "p50_ms": 135.39891479013022,
+      "p95_ms": 337.89237932651304
+    },
+    "phases": {
+      "0-24": {
+        "submitted": 600,
+        "completed": 600,
+        "rejected": 0,
+        "expired": 0,
+        "failed": 0,
+        "deadline_completion_rate": 1.0,
+        "J": 0.8,
+        "accuracy_among_completed": 0.8,
+        "p50_ms": 135.39891479013022,
+        "p95_ms": 337.89237932651304
+      }
+    },
+    "source_ms": 29.511529872737203,
+    "work": {
+      "source_execution_ms": 17706.917923642322,
+      "source_execution_ms_per_submission": 29.511529872737203,
+      "prefix_execution_ms": 6535.088117787382,
+      "local_execution_ms": 11171.82980585494,
+      "executed_local_continuations": 40,
+      "admission_full_executions": 293,
+      "capacity_full_executions": 0,
+      "capacity_suffix_executions": 0,
+      "continuations_with_observed_timely_remote_result": 2,
+      "nonwinning_continuation_ms": 76.87386000179686,
+      "cancelled_local_jobs": 3,
+      "observed_helper_compute_ms": 7515.682717000003,
+      "unknown_helper_attempts": 0,
+      "attempted_activation_payload_bytes": 492929024,
+      "local_queue_wait_p95_ms": 57.83229646040124,
+      "timely_completions_per_arrival_second": 25.0,
+      "scope": "Host-return execution durations, not pure GPU busy time or energy; payload excludes framing/retransmissions; timely remote redundancy is hindsight only."
+    },
+    "cuts": [],
+    "remote_wins": 269,
+    "service_pass": true,
+    "source_delta_vs_local": -1.2155583553249016,
+    "efficiency_pass": true
+  }
+]

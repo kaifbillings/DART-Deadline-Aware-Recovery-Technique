@@ -1,0 +1,183 @@
+{
+  "report_sha256": "080947ca0b5d6666c3565c3b4056c790e40cbb9fe1c52c7dea5bb1822dd26120",
+  "report_path": "final-v1-measured-A/9511-disconnect-dart-reserved.json",
+  "source_start": 172589.041629141,
+  "fault_events": [
+    {
+      "scheduled_offset": 8,
+      "actual_offset": 8.000813378021121,
+      "unavailable": true
+    },
+    {
+      "scheduled_offset": 14,
+      "actual_offset": 14.000271907018032,
+      "unavailable": false
+    }
+  ],
+  "request": {
+    "request_id": "195",
+    "arrival": 172596.8747309815,
+    "actual_submission": 172596.874955619,
+    "deadline": 172597.3747309815,
+    "label": 57,
+    "image_id": "val/n01735189/ILSVRC2012_val_00041743.JPEG",
+    "pending_at_arrival": 1,
+    "remote_live_at_arrival": 1,
+    "activation_bytes_at_arrival": 1605632,
+    "helper_available_at_arrival": true,
+    "helper_generation": 1,
+    "attempts": [
+      {
+        "path": "remote",
+        "started": 172596.89740656,
+        "ended": 172597.04330939,
+        "prediction": null,
+        "error": "Connection closed during frame",
+        "compute_ms": null
+      },
+      {
+        "started": 172597.063869691,
+        "ended": 172597.089623852,
+        "queued_at": 172597.048388687,
+        "dispatched": 172597.063405231,
+        "dispatch_delay_ms": 0.4644599976018071,
+        "prediction": 57,
+        "compute_ms": 25.75416100444272,
+        "path": "local",
+        "execution_kind": "suffix_recovery"
+      }
+    ],
+    "queue_samples": [
+      {
+        "time": 172597.047947396,
+        "estimate": 0.023159803316666505,
+        "arrival_reserve_seconds": 0.06739214462082599
+      }
+    ],
+    "early_admission": {
+      "route": "split",
+      "reasons": [],
+      "local_mode_before": false,
+      "local_mode_after": false,
+      "time": 172596.874815743,
+      "pending": 1,
+      "remote_live": 1,
+      "remote_committed": 1,
+      "activation_used": 1605632,
+      "activation_reserved": 0,
+      "activation_required": 1605632,
+      "activation_limit": 16777216,
+      "helper_available": true,
+      "queue_seconds": 0.0,
+      "recovery_debt_seconds": 0.05747650674369651,
+      "recovery_debt_request_ids": [
+        "194"
+      ],
+      "budget_seconds": {
+        "now": 172596.874815743,
+        "deadline": 172597.33473098153,
+        "queue": 0.05747650674369651,
+        "overhead": 0.0032889745595457392,
+        "guard": 0.0014170519969193265
+      },
+      "split_feasible": true,
+      "full_feasible": true,
+      "split_compute_seconds": 0.0911725790541095,
+      "full_compute_seconds": 0.05018437249440467,
+      "scheduling": "per_request",
+      "aggregate_budget_diagnostic_only": true,
+      "split_schedule": {
+        "now": 172596.874848192,
+        "feasible": true,
+        "steps": [
+          {
+            "request_id": "194",
+            "stage": "suffix",
+            "start": 172596.874848192,
+            "finish": 172596.9370307253,
+            "cost": 0.05747650674369651,
+            "deadline": 172597.33473098153,
+            "active": false,
+            "slack": 0.39770025623147376
+          },
+          {
+            "request_id": "195",
+            "stage": "prefix",
+            "start": 172596.9370307253,
+            "finish": 172596.97543282417,
+            "cost": 0.033696072310412994,
+            "deadline": 172597.3747309815,
+            "active": false,
+            "slack": 0.39929815733921714
+          },
+          {
+            "request_id": "195",
+            "stage": "suffix",
+            "start": 172596.97543282417,
+            "finish": 172597.03761535746,
+            "cost": 0.05747650674369651,
+            "deadline": 172597.3747309815,
+            "active": false,
+            "slack": 0.3371156240464188
+          }
+        ],
+        "first_violation": null,
+        "overhead": 0.0032889745595457392,
+        "guard": 0.0014170519969193265,
+        "active_budget_overrun": false
+      },
+      "full_schedule": {
+        "now": 172596.874889505,
+        "feasible": true,
+        "steps": [
+          {
+            "request_id": "194",
+            "stage": "suffix",
+            "start": 172596.874889505,
+            "finish": 172596.9370720383,
+            "cost": 0.05747650674369651,
+            "deadline": 172597.33473098153,
+            "active": false,
+            "slack": 0.3976589432277251
+          },
+          {
+            "request_id": "195",
+            "stage": "full",
+            "start": 172596.9370720383,
+            "finish": 172596.99196243734,
+            "cost": 0.05018437249440467,
+            "deadline": 172597.3747309815,
+            "active": false,
+            "slack": 0.38276854416471906
+          }
+        ],
+        "first_violation": null,
+        "overhead": 0.0032889745595457392,
+        "guard": 0.0014170519969193265,
+        "active_budget_overrun": false
+      }
+    },
+    "prefix_attempt": {
+      "started": 172596.875334892,
+      "ended": 172596.893509724,
+      "queued_at": 172596.874974243,
+      "dispatched": 172596.875188969,
+      "dispatch_delay_ms": 0.1459230261389166
+    },
+    "prefix_start": 172596.875334892,
+    "prefix_end": 172596.893509724,
+    "injected_response_hold_ms": 0,
+    "activation_payload_bytes": 1605632,
+    "recovery_trigger_reason": "policy_timer",
+    "policy_trigger": 172596.896854386,
+    "pending_at_recovery": 5,
+    "trigger_lateness_ms": 151.09301000484265,
+    "planned_trigger": 172596.896854386,
+    "actual_trigger": 172597.047947396,
+    "status": "completed",
+    "prediction": 57,
+    "completion": 172597.089623852,
+    "winner": "local",
+    "duplicate_results": 0
+  }
+}

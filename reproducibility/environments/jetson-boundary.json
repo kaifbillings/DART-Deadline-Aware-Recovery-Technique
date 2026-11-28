@@ -1,0 +1,23 @@
+{
+  "provenance": "results\\boundary-confirm-A\\25-500-10011-healthy-local.json",
+  "report_sha256": "b5102732f6f8b3eb90b4b757a029e37957cb1c1cc1f788752ab5e563b970f3cd",
+  "environment": {
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "hostname": "kaibillings",
+    "machine": "aarch64",
+    "torch": "2.12.1+cu132",
+    "torchvision": "0.27.1+cu132",
+    "device": "cuda",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "mps_available": false,
+    "mps_fallback_env": "unset",
+    "cuda_device": "Orin",
+    "threads": 1,
+    "precision": "float32",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026\n# KERNEL_VARIANT: oot\nTARGET_USERSPACE_LIB_DIR=nvidia\nTARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia\n",
+    "git_revision": "a314b519b7300e0c0ea0d184526bb2398006b9c0",
+    "git_dirty": true
+  }
+}

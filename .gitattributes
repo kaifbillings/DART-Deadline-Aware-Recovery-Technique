@@ -6,3 +6,23 @@ configs/studies/admission-v6/** -text
 configs/studies/admission-v7/** -text
 configs/studies/admission-v8/** -text
 configs/studies/final-v1/** -text
+configs/studies/timer-confirm-v1/** -text
+configs/studies/boundary-confirm-v1/** -text
+src/dart/*.py -text
+scripts/run_final_v1.py -text
+scripts/run_timer_confirmation.py -text
+scripts/run_boundary_confirmation.py -text
+reproducibility/** -text
+# Preserve the exact bytes inventoried in the reproducibility source snapshot.
+README.md -text
+.gitignore -text
+.gitattributes -text
+pyproject.toml -text
+requirements-*.txt -text
+tests/*.py -text
+docs/DATASET.md -text
+docs/JETSON_SETUP.md -text
+docs/DEVICE_SETUP.md -text
+reports/boundary-confirm-v1/** -text
+reports/timer-confirm-v1/** -text
+reports/final-v1-results/** -text

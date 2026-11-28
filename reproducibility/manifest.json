@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "title": "Operating Limits of Reserved Recovery reproducibility package",
+  "prepared": "2026-11-26",
+  "public_release": false,
+  "files": {
+    ".gitattributes": "480e9f4b8fda0bea011bf5f03267eb5ac56530ba8bf24d37591396d263800ea5",
+    ".gitignore": "f0e3d4e922cdf785cfeb583c046da8806958f5a5b60a312355c0b9db297fefb2",
+    "configs/frozen/imagenet-partitions-v1/calibration.json": "dbd18199e6c4e4d253201994980bfc31f051e93181dbc9b2c88b6ef56579c64c",
+    "configs/frozen/imagenet-partitions-v1/development.json": "fea9a36955dbcf8d750b0a90511d8c0edaaab0d08a2768ac1bf6392b23df1b88",
+    "configs/frozen/imagenet-partitions-v1/evaluation.json": "a5a3bc9c3db5b660306c3f5524c9cc95192c19c039eb2da1fbd975c45d2a26b8",
+    "configs/frozen/imagenet-partitions-v1/index.json": "af6f16296e4ca88960727d142598f02d8eb2a793e1f45eb0b2907b90ede78582",
+    "configs/frozen/imagenet-partitions-v1/prior-image-exposure.json": "a723dc5a65c918a2e832fb435659c40c003c720503476689873fa4bd86852db1",
+    "configs/frozen/imagenet-partitions-v1/tuning.json": "c21ccc1ad9f317b663eb3610786d3bca27fd8067ce5b86aa32d4d6092fd7eb03",
+    "configs/frozen/orin-reserved-v8/profile-controller.json": "4c37865c5a24001ca0bda65747589d5f764f3f2b4f6849b7dee2f8f04787f732",
+    "configs/frozen/orin-reserved-v8/profile.json": "611abd1dfa8600e3944707d423fb88fcffb91baa9c12a7412ca8a70ee511516d",
+    "configs/studies/boundary-confirm-v1/10011.json": "9725acc6af0b8af8686f19c2fb1e5eb8d944b2d498f2f27008965a3fa8b648b0",
+    "configs/studies/boundary-confirm-v1/10012.json": "c7994498b103030a447f9912f90199fae2fa658339a315d39f76b772586309e1",
+    "configs/studies/boundary-confirm-v1/10021.json": "a3e22e0b2f0a59e23092f59992d88ea3b2063bf046b1ae1ad13e02f6116bfb8e",
+    "configs/studies/boundary-confirm-v1/10022.json": "857e591217e05998569b67bf77b2e3534e8b689983485dd382e0d75f326683ff",
+    "configs/studies/boundary-confirm-v1/images.txt": "5464484c8724c7048cab74e3b846a84d6068fbfbba3537c88a10cf548068fd20",
+    "configs/studies/boundary-confirm-v1/protocol.json": "2b34b852fa11ec5cc84a1d7939226def38fbab6c2308f56ef9dc148dab57d07e",
+    "configs/studies/final-v1/protocol.json": "079cf8a093999da8614d260c0a52c155de888eae955c35a76414efa28b794983",
+    "configs/studies/timer-confirm-v1/9711.json": "ce8f799c97fbec9bf82de6ee12df70519f62d21d932b98f404f7039e38f6ae68",
+    "configs/studies/timer-confirm-v1/9712.json": "5de742319c0460937a0814f78a40d5bf22667a4416929d2a52226e4006d62f32",
+    "configs/studies/timer-confirm-v1/9721.json": "f7f43a33de55dedcc481522760fdc4682754ad52370850ba995f5bf6d3c6ff8b",
+    "configs/studies/timer-confirm-v1/9722.json": "0f8956fa3dddeeac70ae33f88617e8400a5bcb31913a753e3c9540be2b959b0c",
+    "configs/studies/timer-confirm-v1/images.txt": "99fd8e09c0f133f8cace5e3d506e75c54838ec671377dcc70b7bdd57532a2ba3",
+    "configs/studies/timer-confirm-v1/protocol.json": "c74ca8fb03cc6a8d7438bc2afa7fbd7c3a030d6acc378d7cb7d30ba45c658e28",
+    "docs/DATASET.md": "a6e15bae96f5c76369862fe0052310eb2167e8d894ab8d2f092e03ff5670165f",
+    "docs/DEVICE_SETUP.md": "736bd44d99438cba576858f6d5086ae03f4edc4a6e729707d4a38e5c74217bbb",
+    "docs/JETSON_SETUP.md": "f1f685d64246aae9f8287b2acbd66cc54a8e82b036aa52f95b98c063b12b285f",
+    "pyproject.toml": "28b01799fefd5175fa72e8ff1f7d7a6eaf274b7c004a10f23ab02a4f5d31a3d3",
+    "README.md": "02d0f017624ec35a93ed8ab0dc01d8ab59c3b58a3f9dbdad5035806a0967b3fb",
+    "reports/boundary-confirm-v1/RESULTS.md": "d0e24abfc920a24d498788d7b3b50ac8bd35ec22113522816bea6d695f895072",
+    "reports/final-v1-results/helper-A-startup-failure.json": "d5c424f13345595a9420f331aa32c965721c0fc6ef7ceb85069de58faf41ac98",
+    "reports/final-v1-results/helper-A.json": "d5c424f13345595a9420f331aa32c965721c0fc6ef7ceb85069de58faf41ac98",
+    "reports/final-v1-results/helper-B-startup-failure.json": "d5c424f13345595a9420f331aa32c965721c0fc6ef7ceb85069de58faf41ac98",
+    "reports/final-v1-results/helper-B.json": "d5c424f13345595a9420f331aa32c965721c0fc6ef7ceb85069de58faf41ac98",
+    "reports/final-v1-results/README.md": "4a8816e7dd38a5c508263c987bc617868674c0c9f7283af618e9d844ce54fa55",
+    "reports/final-v1-results/summary.json": "6e534814686de61ab3c23780c6bdceaf67ae5dfe9e66a77d1b777f115e6d800d",
+    "reports/timer-confirm-v1/RESULTS.md": "64b4e871f9732db54df6c7441ef037ecce4efe5063a5f5e3fb650d22174c899b",
+    "reproducibility/audit_raw.py": "b69c49af106e5cfe3ce38d08651ab5f2b9dbd7c30f1b61cb86e701f681e66201",
+    "reproducibility/check_images.py": "e08e436c22df07eb8d6f7080d53d156f65ced8e76f0929563b1b0ad1d448c115",
+    "reproducibility/environments/jetson-boundary.json": "e74dbcd78bee94f8cb61cdf16eab90fd57e861888bd9fff1d9e969d1281b390e",
+    "reproducibility/environments/mac-setup.json": "3ded11697735b92481bc35cd00d51b4b982bfabf7616406b301ca8fc4ee79f30",
+    "reproducibility/ENVIRONMENTS.md": "5a52b9e78deb2550e2f29ff13320e51378746b79c36381811d8e3f35b195786f",
+    "reproducibility/evidence/boundary/A.json": "7faffd4a2e85981cff9e17d3189341247b3bd986171db0ff9f2b98fd273d0966",
+    "reproducibility/evidence/boundary/B.json": "deb4e9216ba87cef4e33c8b2fc534564c46b5725fde33618f7c8f043aab14ad9",
+    "reproducibility/evidence/initial/A.json": "a70c7de7f4f3baa77e478d12d496b632612bdc4134a27e194b6e783cf26c5b55",
+    "reproducibility/evidence/initial/B.json": "c8a6f30ad895631de07ec8b382f007cb4698073a7b165e1d9e7bc408c1718106",
+    "reproducibility/evidence/request195.json": "889f445774ebc6629ce6cb083f5ce85602a3ecd4b1d4205e2f36212e2f3230fc",
+    "reproducibility/evidence/timer/A.json": "699a1fbccbe51932b9390a2b10476499fc5758c932c69383d059b0af194a2f8d",
+    "reproducibility/evidence/timer/B.json": "f113a93e09d69211f99ebc1c7a1b2caa632acbfe8d9b79624437c1b3d48dd0b7",
+    "reproducibility/HARDWARE.md": "7567590bff7cdd19014d3c01a1c1ae66e9119283330b95a53e103b71fc968069",
+    "reproducibility/README.md": "3e8288327d5e7489e3249c19620d40c1ef85e4d9708bc3650db2c73a407d9d85",
+    "reproducibility/RELEASE.md": "1f5831d2b45c9c6a5d14d2529d04c70e10fc9f8ed7ff1eb9f986a791a9655978",
+    "reproducibility/reproduce.py": "6a4a94f363764483c7defa82e6caee8008f48345aed9a19336cd65795498ca62",
+    "reproducibility/requirements-analysis.txt": "909f3b7f4602549811959b7ec6c5753829e865a6e072f00881397be603e50d13",
+    "reproducibility/requirements-mac.txt": "5922f92a9e106058636838f2aaf4d402a5e84e3742dd1a36879e878f30f6d679",
+    "reproducibility/tests/test_reproduction.py": "3651370712bfb2007fdc0fd109e33427be59ef39429c7c1939f015ddc977dd7c",
+    "reproducibility/VALIDATION.md": "1269ec911958a34af3bac121a079ddb0c8bc8e66afa900cbd8243642db7b0e91",
+    "requirements-cpu.txt": "fccd317fb2b55ea37549a6b721f9c248a5cfbc69732a138ef4acaedce89dbee7",
+    "requirements-jetson-jp72.txt": "372a3ef8a1dab1b1a6cba17cf93b424e5feb4b65ebdf80ab9e91e10328b4b7c3",
+    "scripts/run_boundary_confirmation.py": "ab4b1752c1b488353d5cc41630391f703e3e567d184f62a81e63c241ec53af39",
+    "scripts/run_final_v1.py": "806dad186a66908d0f45d8291a71bc130c9feb60b9775c5aae33e9662281046d",
+    "scripts/run_timer_confirmation.py": "bd5719509a015741b9df2b90ac303e784a73d21dc56d428833f9adfb50db8247",
+    "src/dart/__init__.py": "6d13e0ac5de259b9b9726e635894be72aaa7a4f5264d6fa11fa4c6c4cded320c",
+    "src/dart/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/dart/admission.py": "b91e57182e0b27f625d0b748d81c42f7585b0794dffb01bc046379a8df998e7d",
+    "src/dart/analysis.py": "6a28716e515fdc5351c220344e63f8b8b26265745f87fbb6bfb3d0ce5020af45",
+    "src/dart/calibrate.py": "a3572e107ac5db60ef17204ffcc0ed7ad6a102eb755d7619ee6dfcbff98afbc4",
+    "src/dart/cli.py": "dff30c838da9566da9873330a503c6f59325e5ac41a675e7b166c0a434b21e9b",
+    "src/dart/connectivity.py": "5abfef0faa5d1d8959bddf93a72edfd2a3758ce09dbd4e438c283e774b857c00",
+    "src/dart/dataset.py": "5e9e94536ab4f9bed805af2c61a2d2760d3f2b72908b8188ea5d94efcee0bd4d",
+    "src/dart/experiment.py": "85c22b6048590178737775501e78489f061f3367b14320ff95927ac9957c904b",
+    "src/dart/faults.py": "a063e7fc4de669cc28e27b0570583783b9bbb660a4338b751dc803faa5c006d6",
+    "src/dart/freeze_settings.py": "51804b885f083d770e9161b4cf6e4c9a6a84bf6a1d06ce808ec9ecd0d3a0360c",
+    "src/dart/lifecycle.py": "79e68fee5bde234180c8f8276cfd26c0155ef486699216b5dffa1ba3b34b6647",
+    "src/dart/loaded_calibrate.py": "17832b267f9d89a7efd9f14b8a348b08f85d317b3e626ee13db270680a1d393f",
+    "src/dart/models.py": "99738704458b91da3d0f0182aa4565bc607ca93b253956e44d65a79ae4c7ec06",
+    "src/dart/partitions.py": "1bdaea0f51a6a87d1c032e1912f1b16d1cc872949620c8a8c40e0280698f9ac6",
+    "src/dart/planning.py": "643c182504fc854edccd357744687a22d4d0dc3308c516470db8994fa5640995",
+    "src/dart/policies.py": "3f4ead196304c3ac71eb12b3701f1bc50ad7304067aaf38303156fb79bd5b1de",
+    "src/dart/profile.py": "998698f01d4b1dc9110e16ca5551caf8032dc73969381f951300bf9cc2b564b1",
+    "src/dart/protocol.py": "50e59e1e722468fcba64bebc134f3ecdfdf2abb9e21dade4d503f9ad28ee0f6a",
+    "src/dart/queued.py": "67d3b0fab2a924759fbc8f96ec9180ea7d536c3be5bdf9f19fa6ba60d796be62",
+    "src/dart/recovery.py": "ed4217f8dad40613b1b70a59b3c7a7e6f9e9be04854a64e162b5a186f18aebcf",
+    "src/dart/runtime.py": "979ee58d1e7dcad0c4925a23f574b43b2720a16f38fbbe3eb0bd8b6feb652efc",
+    "src/dart/scheduling.py": "da8228cf91a3a89da6afe00ee17eefc26bc033f46f946efef029c00be1c48e63",
+    "src/dart/service.py": "86907643fae1f25b6c09c6d0c9da8ae72a6bd9dc4020a30ba3aec1c15ce9a222",
+    "src/dart/settings.py": "b430783032f9af32d5599fd64c85d8af5d2556d7e3c61c10e9431da7b1a4b25c",
+    "src/dart/study.py": "1b51ded8fb79fa5a32f9c77284cfb4452b4de85698b0368077bb97a70d02088c",
+    "src/dart/work_metrics.py": "110a754adf0e4a7e4c0a88297950e70dcd25e8d6e730d281a9f9013d72964689",
+    "tests/test_admission.py": "95d3a07fed8a811eaa21b00e428c923ed49e32bdbb6f69167ddb5ba23728e31a",
+    "tests/test_connectivity.py": "5cecd98eed1fb87bcc6719361edfe7efa248d9f3c57c759cefb725261aa1a8e5",
+    "tests/test_dataset.py": "979a43e37205ed5f60d4e646460cbdda293850a3b2dd243c1f86d4ae6e3cdcf7",
+    "tests/test_early_admission.py": "1794362f7a1ab4e09978b95158b7aca27e9d3a2a4876b926408fe8d05e97e0b8",
+    "tests/test_experiment.py": "9147d8827963d3057a145606d8cfa83c013afda52da65a99f137cf1cf2906d77",
+    "tests/test_freeze.py": "d99ee62a00077346c9e04e03151ce01f9f4ff3d6c7dda57915ccd9f5009cba8c",
+    "tests/test_models_service.py": "1d6f8f8789b9d88aa034d0f95f05a82c65b5ec4bdbdc4f5abd2449dde003484d",
+    "tests/test_planning.py": "0c324c34cbeba940d8fe3bbc7b1ad3552deaec666bbdb9c34f2681c7f69d7e40",
+    "tests/test_protocol.py": "2eab272c7d09867803bce449e76779e2fe4404dd8554b30a48b5eb5129580525",
+    "tests/test_queued.py": "324b8b2b8523e02b960c01b65c0035759f724079ca6a7bff04b406ca35b9b311",
+    "tests/test_recovery_core.py": "d9364db3f765373a980d5dc7d739f4891790a4a5e60393a51101809d19ec52b6",
+    "tests/test_recovery_integration.py": "126ad7509b3a1b2081eeb0dff43caf356b68f63591b0207f154dea50ceaaecf2",
+    "tests/test_reserved_recovery.py": "cb54f676457d496f2fd4a7febdaf85ccac5abff9bafc4947ef86e16501eba680",
+    "tests/test_scheduling.py": "b4760bfab0a1d921a16ac9e37b87b0d52d89b362f6b5da067c1ed1981dd2aebe",
+    "tests/test_study.py": "b729c652f8fb18f459fbcd8dbfd4d80b374186fd0802bc5f51602f9fc738f268"
+  },
+  "raw_assets": [
+    {
+      "name": "boundary-confirm-both.tar.gz",
+      "stage": "boundary",
+      "bytes": 68181134,
+      "sha256": "44900557a6e798a7d1a9c6082fad9382c5a4a4b6164fd647954ac688b4787ab9",
+      "sessions": [
+        {
+          "prefix": "boundary-confirm-A",
+          "seeds": [
+            10011,
+            10012
+          ]
+        },
+        {
+          "prefix": "boundary-confirm-B",
+          "seeds": [
+            10021,
+            10022
+          ]
+        }
+      ]
+    },
+    {
+      "name": "timer-confirm-both.tar.gz",
+      "stage": "timer",
+      "bytes": 21174860,
+      "sha256": "d629b96bd1fffa539e032d1f8e8ea4afefb1e095939f9fb12c2781fe2b6422de",
+      "sessions": [
+        {
+          "prefix": "timer-confirm-A",
+          "seeds": [
+            9711,
+            9712
+          ]
+        },
+        {
+          "prefix": "timer-confirm-B",
+          "seeds": [
+            9721,
+            9722
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-v1-session-A.tar.gz",
+      "stage": "initial",
+      "bytes": 6529048,
+      "sha256": "945c2278a763de7abd0e7368cdf842a5d35d01dcf57a747e1aaad734db011ac5",
+      "sessions": [
+        {
+          "prefix": "final-v1-measured-A",
+          "seeds": [
+            9511,
+            9512
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-v1-session-B.tar.gz",
+      "stage": "initial",
+      "bytes": 6538929,
+      "sha256": "51cecd3abd6cccec19324acfedd561a1f352206d93ff6a8b03cfee1aff29415d",
+      "sessions": [
+        {
+          "prefix": "final-v1-restart-B",
+          "seeds": [
+            9521,
+            9522
+          ]
+        }
+      ]
+    }
+  ]
+}

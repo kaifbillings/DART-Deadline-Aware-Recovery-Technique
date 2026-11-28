@@ -3,7 +3,23 @@
 Research prototype for deadline-aware local continuation of split inference.
 Intended devices: **Jetson Orin Nano Super source + Apple M4 MacBook Pro helper**.
 
-## Current scope
+## Current paper and reproducibility
+
+The completed study measures how offered load and deadline change the success of
+reserved recovery on the Jetson Orin Nano Super and Apple M4 MacBook Pro.
+Start with the [reproducibility package](reproducibility/README.md) to regenerate
+all manuscript tables and figures without hardware or ImageNet. It includes
+frozen protocols, environment setup, a raw-trace audit and hardware rerun commands.
+The operating-point confirmation contains 240 trials and 153,600 submissions.
+The package is prepared locally; public release assets are not yet published.
+
+## Historical development record
+
+The sections below record earlier milestones and superseded pending statuses.
+For the current scientific claims and replication instructions, use the package
+above and the [boundary results](reports/boundary-confirm-v1/RESULTS.md).
+
+### Initial scaffold scope
 
 Milestone 1 scaffold: explicit checkpoint/preprocessing, complete ResNet stage
 splits, FP32 tensor transport, local-versus-remote logit comparison, environment

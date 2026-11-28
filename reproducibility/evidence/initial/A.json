@@ -1,0 +1,1885 @@
+[
+  {
+    "report_sha256": "b5c236d559433a34e5155659e132246de31b0e70e7536cd24a9276bb4f1e74e9",
+    "seed": 9511,
+    "condition": "healthy",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 148.14315146941226,
+      "p95_ms": 310.4346803011139
+    },
+    "source_ms": 29.30852201456825,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 148.05277895356994,
+          "p95_ms": 309.7222639102256
+        },
+        "source_ms": 29.28413714413182
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 81.15288746193983,
+          "p95_ms": 337.47708546725335
+        },
+        "source_ms": 29.25810712661284
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 159.1476504545426,
+          "p95_ms": 280.65225491882296
+        },
+        "source_ms": 29.35827884369064
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": -1.148379386916833
+  },
+  {
+    "report_sha256": "69821a5dded8fd414aa8da20f4ed5ce23baca6e822be078872edd29d7e6f6d49",
+    "seed": 9511,
+    "condition": "healthy",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 31.32429347897414,
+      "p95_ms": 33.74725507455878
+    },
+    "source_ms": 30.456901401485084,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 30.926935491152108,
+          "p95_ms": 33.32785809034249
+        },
+        "source_ms": 30.17598602164071
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 31.084827496670187,
+          "p95_ms": 33.42100775771541
+        },
+        "source_ms": 30.33159852648775
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 31.662358494941145,
+          "p95_ms": 34.119176492094994
+        },
+        "source_ms": 30.756815430358984
+      }
+    },
+    "peaks": [
+      2,
+      0,
+      0
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0
+  },
+  {
+    "report_sha256": "07dca5c3c735e7a099f676711a49dc6804a078eea92dc4d09d973138d2819b7a",
+    "seed": 9511,
+    "condition": "healthy",
+    "variant": "dart-eager",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 156.31614945596084,
+      "p95_ms": 212.74848155444485
+    },
+    "source_ms": 32.72946974931983,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 148.69478896434885,
+          "p95_ms": 207.37690042151368
+        },
+        "source_ms": 32.187956216948805
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 153.96048895490821,
+          "p95_ms": 211.48763292148942
+        },
+        "source_ms": 32.6939815406998
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 163.97426795447245,
+          "p95_ms": 214.82116627157666
+        },
+        "source_ms": 33.183973500388674
+      }
+    },
+    "peaks": [
+      6,
+      5,
+      9633792
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 2.272568347834749
+  },
+  {
+    "report_sha256": "df9e7e2010662056bb4362a394ab10e06a2cce948e27c12fff9a95e8a8248dd2",
+    "seed": 9511,
+    "condition": "healthy",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 137.50314847857226,
+      "p95_ms": 308.01054545881925
+    },
+    "source_ms": 29.532753635624733,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 119.78643148904666,
+          "p95_ms": 311.2062959276954
+        },
+        "source_ms": 28.91038284797105
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 148.13277948996983,
+          "p95_ms": 313.46984743722714
+        },
+        "source_ms": 29.776630414611038
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 150.4211469728034,
+          "p95_ms": 288.9992239230196
+        },
+        "source_ms": 29.8843241983559
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": -0.9241477658603507
+  },
+  {
+    "report_sha256": "080947ca0b5d6666c3565c3b4056c790e40cbb9fe1c52c7dea5bb1822dd26120",
+    "seed": 9511,
+    "condition": "disconnect",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 59.770530977402814,
+      "p95_ms": 298.62330238247523
+    },
+    "source_ms": 30.15925251801188,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 147.4499319883762,
+          "p95_ms": 302.36300458927866
+        },
+        "source_ms": 29.27383113405085
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 32.610577982268296,
+          "p95_ms": 36.01758312433958
+        },
+        "source_ms": 30.859870873973705
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 106.19915448478423,
+          "p95_ms": 315.8189374473294
+        },
+        "source_ms": 30.447218611603603
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 4,
+    "interrupted": [
+      "195",
+      "196",
+      "197",
+      "198"
+    ],
+    "recovered": [
+      "195",
+      "196",
+      "197",
+      "198"
+    ],
+    "first_fresh_ms": 397.56253399536945,
+    "service_pass": true,
+    "source_delta_vs_local": -0.6056797544200272
+  },
+  {
+    "report_sha256": "17c743ce62422ec92a0ebd37a9cde7f8bd05cca386b64855c814c39a4ff147ba",
+    "seed": 9511,
+    "condition": "disconnect",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 62.20681646664161,
+      "p95_ms": 285.2489680182771
+    },
+    "source_ms": 30.073058274720097,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 155.79904496553354,
+          "p95_ms": 282.56036883540213
+        },
+        "source_ms": 29.43704087927472
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 32.554549965425394,
+          "p95_ms": 35.09740062581841
+        },
+        "source_ms": 31.00406377071825
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 150.60032447217964,
+          "p95_ms": 305.8710071723908
+        },
+        "source_ms": 30.023268893477507
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 4,
+    "interrupted": [
+      "194",
+      "195",
+      "196",
+      "197"
+    ],
+    "recovered": [
+      "194",
+      "195",
+      "196",
+      "197"
+    ],
+    "first_fresh_ms": 389.58680001087487,
+    "service_pass": true,
+    "source_delta_vs_local": -0.6918739977118094
+  },
+  {
+    "report_sha256": "ca5064b4adbdc0283e0fd561249df85bc167cca0dcb864c6fbd67d4fcbf35ae9",
+    "seed": 9511,
+    "condition": "disconnect",
+    "variant": "dart-eager",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 132.17746997543145,
+      "p95_ms": 216.19079026568212
+    },
+    "source_ms": 32.846014476187214,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 151.37035997759085,
+          "p95_ms": 214.82644477073333
+        },
+        "source_ms": 32.92097048382857
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 32.56312197481748,
+          "p95_ms": 35.174458923574996
+        },
+        "source_ms": 31.375419693649746
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 167.4947514984524,
+          "p95_ms": 221.2062648148276
+        },
+        "source_ms": 33.66840653959662
+      }
+    },
+    "peaks": [
+      6,
+      5,
+      9633792
+    ],
+    "remote_errors": 4,
+    "interrupted": [
+      "197",
+      "198"
+    ],
+    "recovered": [
+      "197",
+      "198"
+    ],
+    "first_fresh_ms": 518.8135069911368,
+    "service_pass": true,
+    "source_delta_vs_local": 2.081082203755308
+  },
+  {
+    "report_sha256": "b9956ca81c8b075fa202fcb7436ca78d1f19373d4c6a772af2aece3340b3c2b8",
+    "seed": 9511,
+    "condition": "disconnect",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 31.513657479081303,
+      "p95_ms": 33.467261331679765
+    },
+    "source_ms": 30.764932272431906,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 31.181059996015392,
+          "p95_ms": 33.17298792680958
+        },
+        "source_ms": 30.4931196164398
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 31.49179249885492,
+          "p95_ms": 32.94826646888396
+        },
+        "source_ms": 30.564735447599862
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 31.771170994034037,
+          "p95_ms": 33.78348342666868
+        },
+        "source_ms": 31.10250049212482
+      }
+    },
+    "peaks": [
+      2,
+      0,
+      0
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0
+  },
+  {
+    "report_sha256": "2fe242383728373028a45fa8bba66f4ef39cb09b9e5ac7c80b82a1378ccc1b25",
+    "seed": 9511,
+    "condition": "reply_stall",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 83.13130895840004,
+      "p95_ms": 315.8758236066205
+    },
+    "source_ms": 30.48057297341681,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 151.37865995347966,
+          "p95_ms": 308.289344413788
+        },
+        "source_ms": 28.925499096076237
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 60.02405197068583,
+          "p95_ms": 325.9333223570138
+        },
+        "source_ms": 32.032140452065505
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 83.13130895840004,
+          "p95_ms": 309.81854752026265
+        },
+        "source_ms": 30.793691588100046
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.11827427175982663
+  },
+  {
+    "report_sha256": "617805a3807c3f150f639f51c5e4321a51926572668242a9f67ca6432ed722f6",
+    "seed": 9511,
+    "condition": "reply_stall",
+    "variant": "dart-eager",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 147.6483754668152,
+      "p95_ms": 215.1306520900107
+    },
+    "source_ms": 33.087601849256316,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 153.8305464637233,
+          "p95_ms": 209.72228772443486
+        },
+        "source_ms": 33.06461671600118
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 73.99163297668565,
+          "p95_ms": 205.91411626228364
+        },
+        "source_ms": 31.681441034112748
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 163.11502797179855,
+          "p95_ms": 217.26878017361742
+        },
+        "source_ms": 33.949686444946565
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      9633792
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 2.725303147599334
+  },
+  {
+    "report_sha256": "8805d48f869983b2336b158d2d0fab591c1638872243d547de0d609fc09dc872",
+    "seed": 9511,
+    "condition": "reply_stall",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 31.166628003120422,
+      "p95_ms": 33.706350265129004
+    },
+    "source_ms": 30.362298701656982,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 30.831367999780923,
+          "p95_ms": 33.38450264564017
+        },
+        "source_ms": 30.066661339078564
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 31.139936996623874,
+          "p95_ms": 33.62085038534133
+        },
+        "source_ms": 30.329220319593635
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 31.475372481509112,
+          "p95_ms": 33.90471470338525
+        },
+        "source_ms": 30.618655620957725
+      }
+    },
+    "peaks": [
+      2,
+      0,
+      0
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0
+  },
+  {
+    "report_sha256": "72f3aebc3cad42dc0e9200129ed867671204d6355c2f2941267691698908da30",
+    "seed": 9511,
+    "condition": "reply_stall",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.7766666666666666,
+      "accuracy_among_completed": 0.7766666666666666,
+      "p50_ms": 86.65482848300599,
+      "p95_ms": 360.4009704722557
+    },
+    "source_ms": 30.156711113086203,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.745,
+          "accuracy_among_completed": 0.745,
+          "p50_ms": 90.8829880063422,
+          "p95_ms": 342.97319471806986
+        },
+        "source_ms": 28.801465203869157
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.78,
+          "accuracy_among_completed": 0.78,
+          "p50_ms": 83.81669147638604,
+          "p95_ms": 400.2971516922116
+        },
+        "source_ms": 32.42992931375435
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.8,
+          "accuracy_among_completed": 0.8,
+          "p50_ms": 127.216259483248,
+          "p95_ms": 318.5034212263416
+        },
+        "source_ms": 29.87697692005895
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": -0.2055875885707792
+  },
+  {
+    "report_sha256": "6189a93290a40e9c9b381c5bf8a965854900c6ef6d5ae103464668e63b3f1caf",
+    "seed": 9512,
+    "condition": "reply_stall",
+    "variant": "dart-eager",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 149.2998799221823,
+      "p95_ms": 212.33289162773872
+    },
+    "source_ms": 32.68512771911143,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 152.9496024159016,
+          "p95_ms": 209.26316725672223
+        },
+        "source_ms": 32.69459600953269
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 74.48938189190812,
+          "p95_ms": 205.5677409443887
+        },
+        "source_ms": 31.30697722643769
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 163.62542890419718,
+          "p95_ms": 216.46779206348583
+        },
+        "source_ms": 33.50444338237867
+      }
+    },
+    "peaks": [
+      6,
+      5,
+      9633792
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 2.2829044089303316
+  },
+  {
+    "report_sha256": "fb60c898041418e3a8ad2627cd6e016a5ff878493e6d1873ce9c2eafed1d7fe6",
+    "seed": 9512,
+    "condition": "reply_stall",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.192186899716035,
+      "p95_ms": 33.85652198630851
+    },
+    "source_ms": 30.402223310181096,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 30.696085406816565,
+          "p95_ms": 33.85652198630851
+        },
+        "source_ms": 29.948976999294246
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 31.189461413305253,
+          "p95_ms": 34.04684075212572
+        },
+        "source_ms": 30.324913746638533
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 31.625642892322503,
+          "p95_ms": 33.74074095336255
+        },
+        "source_ms": 30.81120609701611
+      }
+    },
+    "peaks": [
+      2,
+      0,
+      0
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0
+  },
+  {
+    "report_sha256": "4473e1332463b80d43a1c8d6ed67c9c61281bc95260962a8f228f1d46b4c9f7a",
+    "seed": 9512,
+    "condition": "reply_stall",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 599,
+      "rejected": 1,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 0.9983333333333333,
+      "J": 0.8016666666666666,
+      "accuracy_among_completed": 0.8030050083472454,
+      "p50_ms": 86.01130338502117,
+      "p95_ms": 352.81547899940057
+    },
+    "source_ms": 30.032811258424772,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 140.8043488918338,
+          "p95_ms": 301.2288255442399
+        },
+        "source_ms": 29.1231353697367
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 149,
+          "rejected": 1,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 0.9933333333333333,
+          "J": 0.8333333333333334,
+          "accuracy_among_completed": 0.8389261744966443,
+          "p50_ms": 62.98968038754538,
+          "p95_ms": 399.57913519465365
+        },
+        "source_ms": 31.75249255495146
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 149.32624640641734,
+          "p95_ms": 309.4682813840335
+        },
+        "source_ms": 29.728743191459216
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      9633792
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": false,
+    "source_delta_vs_local": -0.3694120517563242
+  },
+  {
+    "report_sha256": "c3bb6ea1eaf8b74e71515ffeddc288b6b4046f73b64509c859f9baba1ab45b20",
+    "seed": 9512,
+    "condition": "reply_stall",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 92.54069639428053,
+      "p95_ms": 307.4992502341046
+    },
+    "source_ms": 29.977045554163244,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 145.18445689463988,
+          "p95_ms": 303.03006900503533
+        },
+        "source_ms": 28.724739145254716
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 57.18532890023198,
+          "p95_ms": 332.3461608160868
+        },
+        "source_ms": 31.716249467572197
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 125.61582538182847,
+          "p95_ms": 284.2873857924132
+        },
+        "source_ms": 29.935368333244696
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": -0.42517775601785246
+  },
+  {
+    "report_sha256": "aeb4dd3c54153b7229f439cf8d65004c67bcea32345e2abced238afe27cc9fca",
+    "seed": 9512,
+    "condition": "disconnect",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 60.15515040780883,
+      "p95_ms": 293.538945246837
+    },
+    "source_ms": 29.96562200113355,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 146.1308744037524,
+          "p95_ms": 286.319546114828
+        },
+        "source_ms": 28.80325687219738
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 32.73272891237866,
+          "p95_ms": 34.34737494098954
+        },
+        "source_ms": 31.29470423484842
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 114.01966790435836,
+          "p95_ms": 337.3254253543562
+        },
+        "source_ms": 30.09806476405356
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      9633792
+    ],
+    "remote_errors": 5,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": 461.31619199877605,
+    "service_pass": true,
+    "source_delta_vs_local": -0.6560385827227329
+  },
+  {
+    "report_sha256": "47bd5d7f60ccb86f5fe487f763e5dcd16c8fd3c801939f97ac005d0d4adca92a",
+    "seed": 9512,
+    "condition": "disconnect",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.338453394710086,
+      "p95_ms": 33.57405186543474
+    },
+    "source_ms": 30.621660583856283,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 30.825508409179747,
+          "p95_ms": 33.08438264502911
+        },
+        "source_ms": 30.133562995761167
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 31.295673397835344,
+          "p95_ms": 32.947229164710734
+        },
+        "source_ms": 30.518310973614764
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 31.810575907002203,
+          "p95_ms": 34.08561231481144
+        },
+        "source_ms": 31.074148420477286
+      }
+    },
+    "peaks": [
+      2,
+      0,
+      0
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0
+  },
+  {
+    "report_sha256": "68e0d918f9dc204eed598b55c3c6bec3af111ff892b030b2222d30c636ce008c",
+    "seed": 9512,
+    "condition": "disconnect",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 61.196968410513364,
+      "p95_ms": 286.7012021684785
+    },
+    "source_ms": 30.489768065308454,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 139.55313290352933,
+          "p95_ms": 299.0594999151652
+        },
+        "source_ms": 29.67560536795645
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 32.662421916029416,
+          "p95_ms": 34.69633475324372
+        },
+        "source_ms": 31.360003633696277
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 126.88782390614506,
+          "p95_ms": 290.45010941626964
+        },
+        "source_ms": 30.618956882157363
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 2,
+    "interrupted": [
+      "194",
+      "195"
+    ],
+    "recovered": [
+      "194",
+      "195"
+    ],
+    "first_fresh_ms": 467.78649001498707,
+    "service_pass": true,
+    "source_delta_vs_local": -0.13189251854782924
+  },
+  {
+    "report_sha256": "bf08b9ff6b37a7d9e595c85b93f9ecdfb0004972ad401ede881be1cccfd1573e",
+    "seed": 9512,
+    "condition": "disconnect",
+    "variant": "dart-eager",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 132.87739841325674,
+      "p95_ms": 211.4077581485617
+    },
+    "source_ms": 32.81013250753555,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 151.41710390162189,
+          "p95_ms": 205.7514991640346
+        },
+        "source_ms": 32.80140785136609
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 32.325940890586935,
+          "p95_ms": 35.10636479768436
+        },
+        "source_ms": 30.86537917338622
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 168.0986618885072,
+          "p95_ms": 218.72905266209267
+        },
+        "source_ms": 33.983964232960716
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      9633792
+    ],
+    "remote_errors": 2,
+    "interrupted": [
+      "194",
+      "195"
+    ],
+    "recovered": [],
+    "first_fresh_ms": 496.4434040011838,
+    "service_pass": true,
+    "source_delta_vs_local": 2.1884719236792662
+  },
+  {
+    "report_sha256": "e3666f99cead5baa43f42c7e1957b25c2496fe8376a591c4cf37e3fca8668e94",
+    "seed": 9512,
+    "condition": "healthy",
+    "variant": "dart-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 157.56276588945184,
+      "p95_ms": 303.07137549389154
+    },
+    "source_ms": 29.806810255540768,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 143.62933188385796,
+          "p95_ms": 311.6603243353893
+        },
+        "source_ms": 29.511895827017725
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 159.29923037765548,
+          "p95_ms": 316.1484381678747
+        },
+        "source_ms": 30.41396063286811
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 162.56734188937116,
+          "p95_ms": 275.5450920885778
+        },
+        "source_ms": 29.678451571962796
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      8028160
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": -0.70798036652074
+  },
+  {
+    "report_sha256": "5310ec4032929fb0f8d86eeae090766f28c22f4b8e0c4d6bd10c05222710a7bf",
+    "seed": 9512,
+    "condition": "healthy",
+    "variant": "adaptive-reserved",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 165.33730989613105,
+      "p95_ms": 283.8412586599588
+    },
+    "source_ms": 29.420252550189616,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 150.20531791378744,
+          "p95_ms": 284.09099380951363
+        },
+        "source_ms": 28.72769900088315
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 161.9809109106427,
+          "p95_ms": 292.70323965902185
+        },
+        "source_ms": 28.936779632155474
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 168.876172407181,
+          "p95_ms": 276.4954366532038
+        },
+        "source_ms": 30.264379140455276
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      9633792
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": -1.0945380718718916
+  },
+  {
+    "report_sha256": "7281e44232625eed2073aab54ddad58a25428aac444b5fa3e90aafe807fa9c76",
+    "seed": 9512,
+    "condition": "healthy",
+    "variant": "local",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 31.192922906484455,
+      "p95_ms": 33.722237558686174
+    },
+    "source_ms": 30.514790622061508,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 30.747424883884378,
+          "p95_ms": 33.5949426429579
+        },
+        "source_ms": 30.10596847467241
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 30.934331894968636,
+          "p95_ms": 33.67797515093116
+        },
+        "source_ms": 30.402855334298994
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 31.53870190726593,
+          "p95_ms": 33.80008480453398
+        },
+        "source_ms": 30.90900951263029
+      }
+    },
+    "peaks": [
+      2,
+      0,
+      0
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 0.0
+  },
+  {
+    "report_sha256": "5a906b72aca1c03ce5734acdde01b553eec662e6b4e71de764d4593cf81c031a",
+    "seed": 9512,
+    "condition": "healthy",
+    "variant": "dart-eager",
+    "summary": {
+      "submitted": 600,
+      "completed": 600,
+      "rejected": 0,
+      "expired": 0,
+      "failed": 0,
+      "deadline_completion_rate": 1.0,
+      "J": 0.8033333333333333,
+      "accuracy_among_completed": 0.8033333333333333,
+      "p50_ms": 157.77516338857822,
+      "p95_ms": 208.6874999527936
+    },
+    "source_ms": 32.57636962574907,
+    "phases": {
+      "before": {
+        "score": {
+          "submitted": 200,
+          "completed": 200,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.775,
+          "accuracy_among_completed": 0.775,
+          "p50_ms": 150.28522087959573,
+          "p95_ms": 204.92856727214527
+        },
+        "source_ms": 32.07688754511764
+      },
+      "during": {
+        "score": {
+          "submitted": 150,
+          "completed": 150,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.84,
+          "accuracy_among_completed": 0.84,
+          "p50_ms": 160.25666290079243,
+          "p95_ms": 207.00082239200128
+        },
+        "source_ms": 32.61528587473246
+      },
+      "after": {
+        "score": {
+          "submitted": 250,
+          "completed": 250,
+          "rejected": 0,
+          "expired": 0,
+          "failed": 0,
+          "deadline_completion_rate": 1.0,
+          "J": 0.804,
+          "accuracy_among_completed": 0.804,
+          "p50_ms": 163.94608488189988,
+          "p95_ms": 213.49925389076816
+        },
+        "source_ms": 32.95260554086417
+      }
+    },
+    "peaks": [
+      7,
+      5,
+      9633792
+    ],
+    "remote_errors": 0,
+    "interrupted": [],
+    "recovered": [],
+    "first_fresh_ms": null,
+    "service_pass": true,
+    "source_delta_vs_local": 2.0615790036875588
+  }
+]

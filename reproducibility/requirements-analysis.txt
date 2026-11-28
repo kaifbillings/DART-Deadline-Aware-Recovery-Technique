@@ -1,0 +1,3 @@
+# Tested for this analysis package; no PyTorch or GPU required.
+numpy==2.5.5
+matplotlib==3.11.2
